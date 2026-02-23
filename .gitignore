@@ -1,0 +1,16 @@
+# Fichiers générés par LaTeX
+*.aux
+*.log
+*.synctex.gz
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+
+# Garder le dossier images
+!images/
+!images/**
