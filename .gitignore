@@ -11,6 +11,5 @@
 *.bbl
 *.blg
 
-# Garder le dossier images
-!images/
-!images/**
+# Exclure les images lourdes
+images/
