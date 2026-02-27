@@ -7,13 +7,22 @@
 \usepackage{multirow}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage{setspace}      % interligne
+\usepackage{indentfirst}   % retrait première ligne même après titre
 
-\geometry{top=1cm, bottom=1cm, left=2cm, right=2cm}
+\geometry{top=2.5cm, bottom=2.5cm, left=3cm, right=2cm}
 \graphicspath{{images/}}
+
+\setlength{\parindent}{0.5cm}   % retrait première ligne
+\setlength{\parskip}{6pt}       % espacement entre paragraphes
+\onehalfspacing                  % interligne 1.5
+
 \pagestyle{empty}
 
 \begin{document}
 
 \include{page_garde}
+\include{dedicace_Amine}
+\include{remerciements}
 
 \end{document}
