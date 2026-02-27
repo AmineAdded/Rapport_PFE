@@ -7,22 +7,60 @@
 \usepackage{multirow}
 \usepackage{array}
 \usepackage{enumitem}
-\usepackage{setspace}      % interligne
-\usepackage{indentfirst}   % retrait première ligne même après titre
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage[french]{babel}
+\usepackage[hidelinks]{hyperref}
 
 \geometry{top=2.5cm, bottom=2.5cm, left=3cm, right=2cm}
 \graphicspath{{images/}}
 
-\setlength{\parindent}{0.5cm}   % retrait première ligne
-\setlength{\parskip}{6pt}       % espacement entre paragraphes
-\onehalfspacing                  % interligne 1.5
+\setlength{\parindent}{0.5cm}
+\setlength{\parskip}{6pt}
+\setstretch{1.5}
 
-\pagestyle{empty}
+% Style numéro en bas à droite
+\fancypagestyle{main}{
+  \fancyhf{}
+  \fancyfoot[R]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% Points de suite pour chapitres + espacements TOC
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{8pt}
+\setlength{\cftbeforesecskip}{4pt}
+\setlength{\cftbeforetoctitleskip}{-1cm}
+\setlength{\cftaftertoctitleskip}{0.8cm}
 
 \begin{document}
 
+% Pages sans numérotation
+\pagestyle{empty}
 \include{page_garde}
 \include{dedicace_Amine}
 \include{remerciements}
+
+% TOC sans numérotation
+\pagestyle{empty}
+\renewcommand{\contentsname}{\begin{center}\fontsize{24}{28.8}\selectfont\textbf{Table des matières}\end{center}}
+\tableofcontents
+\thispagestyle{empty}
+\newpage
+\renewcommand{\listfigurename}{\begin{center}\fontsize{24}{28.8}\selectfont\textbf{Table des figures}\end{center}}
+\listoffigures
+\thispagestyle{empty}
+\newpage
+\renewcommand{\listtablename}{\begin{center}\fontsize{24}{28.8}\selectfont\textbf{Liste des tableaux}\end{center}}
+\listoftables
+\thispagestyle{empty}
+
+% Numérotation commence ici
+\newpage
+\pagestyle{main}
+\setcounter{page}{1}
+\input{introduction_generale}
 
 \end{document}
