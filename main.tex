@@ -35,6 +35,24 @@
 \setlength{\cftbeforetoctitleskip}{-1cm}
 \setlength{\cftaftertoctitleskip}{0.8cm}
 
+% LOF - Liste des figures
+\setlength{\cftbeforeloftitleskip}{-1cm}
+\setlength{\cftafterloftitleskip}{0.8cm}
+\renewcommand{\cftfigleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftfigpresnum}{Figure }
+\renewcommand{\cftfigaftersnum}{ :}
+\setlength{\cftfignumwidth}{5em}
+\setlength{\cftbeforefigskip}{6pt}
+
+% LOT - Liste des tableaux
+\setlength{\cftbeforelottitleskip}{-1cm}
+\setlength{\cftafterlottitleskip}{0.8cm}
+\renewcommand{\cfttableader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cfttabpresnum}{Tableau }
+\renewcommand{\cfttabaftersnum}{ :}
+\setlength{\cfttabnumwidth}{6em}
+\setlength{\cftbeforetabskip}{6pt}
+
 \begin{document}
 
 % Pages sans numérotation
