@@ -133,16 +133,357 @@ Notre solution se distingue par sa capacité à offrir une vision globale et en 
 \addcontentsline{toc}{section}{III. Méthodologie de travail}
 {\fontsize{16}{20}\selectfont \textbf{III. Méthodologie de travail}}
 
+\vspace{0.4cm}
+
+\phantomsection
+\addcontentsline{toc}{subsection}{III.1 Méthodologie de modélisation et de conception}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{1. Méthodologie de modélisation et de conception}}
+
 \vspace{0.3cm}
 
-Pour mener à bien ce projet, nous avons adopté la méthodologie agile \textbf{Scrum}, qui favorise un développement itératif et incrémental. Cette approche nous a permis de planifier le travail en sprints successifs, d'ajuster les priorités en fonction des retours obtenus et de livrer des fonctionnalités testables à chaque itération. La collaboration étroite avec les parties prenantes, notamment l'encadrant d'entreprise et les équipes utilisatrices, a constitué un pilier central de notre démarche.
+Pour la modélisation et la conception de notre application, nous avons opté pour le langage \textbf{UML (Unified Modeling Language)}. UML est un standard reconnu qui offre un ensemble de diagrammes permettant de représenter visuellement les différentes dimensions d'un système logiciel, de sa structure statique à ses comportements dynamiques.
+
+Le recours à UML dans ce projet nous a permis de :
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
+  \item \textbf{Identification des exigences métiers} : L'utilisation des diagrammes de cas d'utilisation a permis de traduire les besoins des utilisateurs en fonctionnalités concrètes, tout en délimitant précisément le périmètre d'action de chaque intervenant.
+  \item \textbf{Structurer l'architecture} : Les diagrammes de classes et de séquence ont facilité la définition de l'architecture applicative, en clarifiant les relations entre les composants et les flux de données.
+  \item \textbf{Standardisation des échanges} : En adoptant le formalisme UML, nous avons instauré un langage visuel universel. Cela a facilité le dialogue entre l'équipe technique et les parties prenantes, minimisant ainsi les erreurs d'interprétation dès les premières phases du projet.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\textwidth]{logo_uml.png}
+  \caption{Logo UML}
+\end{figure}
+
+\vspace{0.4cm}
+
+\phantomsection
+\addcontentsline{toc}{subsection}{III.2 Méthodologie de travail}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{2. Méthodologie de travail}}
+
+\vspace{0.3cm}
+
+La gestion de ce projet a été orchestrée suivant la démarche Agile Scrum. Cette organisation en sprints a favorisé une livraison graduelle de la solution, réduisant l'effet 'tunnel' et sécurisant la qualité des livrables. En privilégiant l'incrémentation, nous avons maintenu un canal de communication ouvert avec les acteurs du projet, garantissant que chaque brique développée apporte une valeur ajoutée directe et validée.
+\vspace{0.3cm}
+
+\hspace{1cm}{\fontsize{13}{16}\selectfont \textbf{2.1. \quad Choix méthodologique (Scrum)}}
+
+\vspace{0.3cm}
+
+Scrum a été retenu pour plusieurs raisons fondamentales :
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
+  \item \textbf{Flexibilité} : Scrum offre la capacité de s'adapter aux changements de besoins en cours de développement, ce qui est indispensable dans un projet dont le périmètre peut évoluer.
+  \item \textbf{Transparence} : Les cérémonies régulières telles que les daily stand-ups et les revues de sprint garantissent une communication fluide au sein de l'équipe et avec les encadrants.
+  \item \textbf{Livraison continue} : L'organisation en sprints successifs permet de valider les fonctionnalités de manière progressive et de détecter rapidement les anomalies.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\hspace{1cm}{\fontsize{13}{16}\selectfont \textbf{2.2. \quad Pourquoi Scrum ?}}
+
+\vspace{0.3cm}
+
+Scrum s'est révélé particulièrement adapté à notre contexte en raison de sa capacité à structurer le travail en équipe tout en maintenant un rythme de développement soutenu. Il nous a également permis de :
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
+  \item \textbf{Maximiser la valeur livrée} : En priorisant les fonctionnalités selon leur importance métier, chaque sprint apporte une valeur concrète et mesurable.
+  \item \textbf{Suivi et amélioration} : Les tests effectués à chaque itération et les retours réguliers des encadrants ont contribué à maintenir un niveau de qualité élevé tout au long du développement.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\hspace{1cm}{\fontsize{13}{16}\selectfont \textbf{2.3. \quad Rôles des équipes Scrum}}
+
+\vspace{0.3cm}
+
+Dans le cadre de ce projet, les rôles Scrum ont été définis comme suit :
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
+  \item \textbf{Product Owner} : Chargé de définir les priorités fonctionnelles et de gérer le backlog produit, ce rôle a été assuré par \textbf{Monsieur Ramzi Hosni}, notre encadrant en entreprise chez AsteelFlash Tunisie.
+  \item \textbf{Scrum Master} : Garant du bon déroulement des cérémonies Scrum et facilitateur pour lever les obstacles rencontrés par l'équipe, ce rôle a été tenu par \textbf{Madame Anissa Chalouah}, notre encadrante académique à l'ISET de Bizerte.
+  \item \textbf{Équipe de développement} : Composée des deux développeurs que nous sommes, nous avons pris en charge l'intégralité des tâches techniques, de la conception à l'implémentation et aux tests des fonctionnalités.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{scrum_equipe.png}
+  \caption{Équipe Scrum}
+\end{figure}
+\vspace{0.3cm}
+
+Cette organisation a favorisé une collaboration efficace entre les différentes parties prenantes et a contribué à la réussite du projet dans les délais impartis.
+\vspace{0.6cm}
 
 \vspace{0.6cm}
 
 \phantomsection
-\addcontentsline{toc}{section}{Conclusion}
-{\fontsize{16}{20}\selectfont \textbf{Conclusion}}
+\addcontentsline{toc}{section}{IV. Environnement de développement}
+{\fontsize{16}{20}\selectfont \textbf{IV. Environnement de développement}}
+
+\vspace{0.4cm}
+
+Pour mener à bien ce projet, un environnement de développement adapté a été mis en place. Cet environnement comprend à la fois des ressources matérielles, des outils logiciels et des technologies modernes pour assurer une conception, un développement et un déploiement efficaces.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{scrum_process.png}
+  \caption{Processus Scrum}
+\end{figure}
+\vspace{0.4cm}
+
+\phantomsection
+\addcontentsline{toc}{subsection}{IV.1 Environnement matériel}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{1. Environnement matériel}}
 
 \vspace{0.3cm}
 
-Ce premier chapitre nous a permis de poser le cadre général de notre projet en présentant l'entreprise d'accueil, en analysant les limites du système existant et en introduisant la solution que nous avons développée. Le chapitre suivant sera consacré à l'analyse détaillée des besoins fonctionnels et non fonctionnels de l'application.
+Le développement de ce projet a été réalisé sur deux ordinateurs portables dotés des caractéristiques suivantes :
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{pc_amine.png}
+  \caption{Configuration du PC d'Amine}
+\end{figure}
+
+
+\vspace{0.4cm}
+
+\phantomsection
+\addcontentsline{toc}{subsection}{IV.2 Outils logiciels}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{2. Outils logiciels}}
+
+\vspace{0.3cm}
+
+Les outils suivants ont été utilisés tout au long du cycle de développement :
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=10pt, label=\textbullet]
+
+  \item \textbf{Visual Studio} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=1.5cm]{vs.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Environnement de développement intégré principal, utilisé pour le développement du backend en ASP.NET et C\#, grâce à ses fonctionnalités avancées de débogage et d'intégration.
+  \end{minipage}
+
+  \item \textbf{Visual Studio Code} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=1.5cm]{vscode.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Éditeur de code léger et polyvalent, employé pour le développement Python/Flask et la gestion des fichiers de configuration, grâce à sa légèreté et à ses nombreuses extensions.
+  \end{minipage}
+
+  \item \textbf{Postman} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=1.5cm]{postman.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Utilisé pour tester les API REST développées, permettant de valider les endpoints et de vérifier les échanges entre le frontend et le backend grâce à son interface intuitive.
+  \end{minipage}
+
+  \item \textbf{Draw.io} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=1.5cm]{drawio.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Employé pour la conception des diagrammes UML (cas d'utilisation, classes, séquences), en raison de sa simplicité d'utilisation et de sa gratuité.
+  \end{minipage}
+
+  \item \textbf{Balsamiq} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=1.5cm]{balsamiq.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Utilisé pour la réalisation des wireframes, permettant de modéliser rapidement les interfaces utilisateur avant leur implémentation et de les valider avec les parties prenantes.
+  \end{minipage}
+
+  \item \textbf{Stitch} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=2cm]{stitch.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Employé pour la conception des maquettes graphiques haute fidélité, offrant une vision précise du rendu final des interfaces avant le développement.
+  \end{minipage}
+
+  \item \textbf{Git \& GitHub} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=0.7cm]{git.png}
+    \hspace{0.1cm}
+    \includegraphics[width=0.7cm]{github.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Utilisés pour la gestion des versions et la collaboration, permettant le suivi des modifications du code source et le travail en parallèle sur les différentes fonctionnalités du projet.
+  \end{minipage}
+
+  \item \textbf{Jira} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=1.5cm]{jira.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Plateforme de gestion de projet Agile utilisée pour la planification des sprints, le suivi des tâches et la gestion du backlog produit en accord avec la méthodologie Scrum.
+  \end{minipage}
+  % \vspace{2.9cm}
+  \item \textbf{Kaggle} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=1.5cm]{kaggle.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Plateforme exploitée pour l'entraînement du modèle \textbf{PaddleOCR}, en tirant profit de sa puissance de calcul GPU et de ses notebooks collaboratifs accessibles en ligne.
+  \end{minipage}
+
+  \item \textbf{Power Automate} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=2cm]{powerautomate.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Outil d'automatisation Microsoft utilisé pour l'envoi d'alertes automatiques au service IT lorsqu'un équipement atteint son seuil critique de stock, sans intervention humaine.
+  \end{minipage}
+
+   \vspace{2.8cm}
+  \item \textbf{LaTeX} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=1.5cm]{latex.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Choisi pour la rédaction de ce rapport afin de garantir une mise en page professionnelle, une gestion précise des références bibliographiques et une cohérence typographique irréprochable.
+  \end{minipage}
+
+\end{itemize}
+
+\vspace{0.4cm}
+
+\phantomsection
+\addcontentsline{toc}{subsection}{IV.3 Technologies utilisées}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{3. Technologies utilisées}}
+
+\vspace{0.3cm}
+
+Les technologies suivantes ont été sélectionnées pour leur adéquation aux besoins du projet et leur capacité à fournir une solution moderne, performante et maintenable :
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=10pt, label=\textbullet]
+
+  \item \textbf{ASP.NET} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=1.5cm]{aspnet.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Framework backend principal, choisi pour sa robustesse, sa sécurité et son intégration native avec l'écosystème Microsoft, permettant de développer des API REST fiables et performantes.
+  \end{minipage}
+
+  \item \textbf{C\#} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=1.5cm]{csharp.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Langage de programmation utilisé avec ASP.NET, reconnu pour sa rigueur typologique, sa lisibilité et ses performances dans le développement d'applications d'entreprise.
+  \end{minipage}
+
+  \item \textbf{Blazor} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=1.5cm]{blazor.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Framework frontend Microsoft permettant de développer des interfaces web interactives en C\#, offrant une cohérence technologique complète avec le backend ASP.NET.
+  \end{minipage}
+
+  \item \textbf{Python} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=1.5cm]{python.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Langage utilisé pour le développement du module OCR et des traitements intelligents, en raison de sa richesse en bibliothèques d'intelligence artificielle et de traitement de données.
+  \end{minipage}
+
+  \item \textbf{Flask} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=1.5cm]{flask.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Micro-framework Python léger employé pour exposer le module OCR et l'intégration de l'API Gemini sous forme de services REST consommables par le backend principal.
+  \end{minipage}
+  
+  \vspace{0.3cm}
+  \item \textbf{Chart.js} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=1.5cm]{chartjs.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Bibliothèque JavaScript utilisée pour la visualisation des données dans les tableaux de bord, grâce à sa simplicité d'intégration et à la richesse de ses graphiques interactifs.
+  \end{minipage}
+
+  \item \textbf{SQL Server} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=1.5cm]{sqlserver.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Système de gestion de base de données relationnelle principal, choisi pour sa fiabilité, ses performances et son intégration optimale avec l'écosystème ASP.NET.
+  \end{minipage}
+
+  \item \textbf{SQLite} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=1.5cm]{sqlite.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Base de données légère utilisée pour les besoins spécifiques du module Python/Flask, en raison de sa simplicité de déploiement et de sa rapidité d'accès aux données locales.
+  \end{minipage}
+
+\end{itemize}
