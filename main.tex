@@ -11,8 +11,20 @@
 \usepackage{indentfirst}
 \usepackage{fancyhdr}
 \usepackage{tocloft}
-\usepackage[french]{babel}
+% \usepackage[french]{babel}
 \usepackage[hidelinks]{hyperref}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{
+  labelfont=bf,
+  labelsep=none,
+  figurename=Figure,
+  tablename=Tableau,
+  textfont=normalfont,
+  justification=centering
+}
+\DeclareCaptionLabelSeparator{spacecolonspace}{ : }
+\captionsetup{labelsep=spacecolonspace}
 
 \geometry{top=2.5cm, bottom=2.5cm, left=3cm, right=2cm}
 \graphicspath{{images/}}
@@ -21,8 +33,18 @@
 \setlength{\parskip}{6pt}
 \setstretch{1.5}
 
-% Style numéro en bas à droite
+% Style numéro en bas à droite et header avec nom du chapitre
 \fancypagestyle{main}{
+  \fancyhf{}
+  \fancyhead[L]{\leftmark}   % nom du chapitre à gauche
+  \fancyhead[R]{}
+  \fancyfoot[R]{\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}   % ligne sous le header
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% c'est pour ne pas inclure le header sur les pages de chapitre (ex: page 1 du chapitre 1)
+\fancypagestyle{plain}{
   \fancyhf{}
   \fancyfoot[R]{\thepage}
   \renewcommand{\headrulewidth}{0pt}
@@ -80,5 +102,6 @@
 \pagestyle{main}
 \setcounter{page}{1}
 \input{introduction_generale}
+\input{chapitre1}
 
 \end{document}

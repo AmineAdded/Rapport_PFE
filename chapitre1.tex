@@ -1,0 +1,148 @@
+% PAS de \documentclass / \usepackage / \begin{document}
+
+\newpage
+\thispagestyle{plain}   % ← pas de header sur cette page
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapitre 1 : Présentation du Cadre du Projet}
+\markboth{Chapitre 1 : Présentation du Cadre du Projet}{}
+\setstretch{1.5}
+
+\begin{center}
+  {\fontsize{20}{24}\selectfont \textbf{Chapitre 1}}\\[0.3cm]
+  \rule{\linewidth}{1.5pt}\\[0.4cm]
+  {\fontsize{20}{24}\selectfont \textbf{Présentation du Cadre du Projet}}
+\end{center}
+
+\vspace{0.8cm}
+
+\phantomsection
+\addcontentsline{toc}{section}{Introduction}
+{\fontsize{16}{20}\selectfont \textbf{Introduction}}
+
+\vspace{0.4cm}
+
+Ce chapitre constitue le socle sur lequel repose l'ensemble de notre travail. Nous y présentons dans un premier temps l'organisme d'accueil, AsteelFlash Tunisie, en décrivant son activité, son organisation et son environnement informatique. Nous exposons ensuite la problématique à laquelle est confrontée l'entreprise dans la gestion de son parc informatique, en analysant les limites des pratiques actuelles. Enfin, nous présentons la solution applicative que nous proposons ainsi que la méthodologie de développement adoptée pour mener à bien ce projet.
+
+\vspace{0.6cm}
+
+\phantomsection
+\addcontentsline{toc}{section}{I. Présentation de l'organisme d'accueil}
+{\fontsize{16}{20}\selectfont \textbf{I. Présentation de l'organisme d'accueil}}
+
+\vspace{0.4cm}
+
+\phantomsection
+\addcontentsline{toc}{subsection}{I.1 Présentation générale d'AsteelFlash}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{1. Présentation générale d'AsteelFlash}}
+
+\vspace{0.3cm}
+
+Fondée en 1978 et dont le siège social est établi en France, \textbf{AsteelFlash} est un groupe industriel international spécialisé dans la fabrication électronique sous-traitée (EMS — \textit{Electronics Manufacturing Services}). Le groupe accompagne ses clients dans la conception, la production et l'intégration de cartes et systèmes électroniques destinés à des secteurs variés tels que l'aéronautique, l'automobile, le médical et les télécommunications. Avec une présence dans plusieurs pays à travers le monde, AsteelFlash s'est imposé comme un acteur majeur de son domaine grâce à sa capacité à allier flexibilité industrielle et exigences qualité élevées.
+
+\vspace{0.4cm}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{asteelflash_map.png}
+  \caption{Position géographique des filiales AsteelFlash}
+\end{figure}
+
+\phantomsection
+\addcontentsline{toc}{subsection}{I.2 AsteelFlash Tunisie}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{2. AsteelFlash Tunisie}}
+
+\vspace{0.3cm}
+
+\textbf{AsteelFlash Tunisie}, implantée à Soukra dans la banlieue nord de Tunis, constitue l'une des filiales africaines du groupe. Elle opère dans le domaine de l'assemblage et du test de cartes électroniques pour le compte de clients internationaux. Dotée d'équipements industriels de pointe et d'une main-d'œuvre qualifiée, la filiale tunisienne joue un rôle stratégique au sein du groupe en répondant aux exigences de production à grande échelle tout en maintenant des standards de qualité rigoureux.
+
+\vspace{0.4cm}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\textwidth]{asteelflash.png}
+  \caption{Logo AsteelFlash Tunisie}
+\end{figure}
+
+\phantomsection
+\addcontentsline{toc}{subsection}{I.3 Structure organisationnelle}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{3. Structure organisationnelle}}
+
+\vspace{0.3cm}
+
+La structure organisationnelle de AsteelFlash Tunisie repose sur une hiérarchie claire et des départements spécialisés, comme illustré dans l’organigramme ci-dessous.
+\vspace{0.6cm}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{organigramme.png}
+  \caption{Organigramme simplifié d'AsteelFlash Tunisie}
+\end{figure}
+
+\phantomsection
+\addcontentsline{toc}{section}{II. Présentation du projet}
+{\fontsize{16}{20}\selectfont \textbf{II. Présentation du projet}}
+
+\vspace{0.4cm}
+
+\phantomsection
+\addcontentsline{toc}{subsection}{II.1 Étude de l'existant}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{1. Étude de l'existant}}
+
+\vspace{0.3cm}
+
+Actuellement, la gestion du parc informatique au sein d'AsteelFlash Tunisie repose essentiellement sur des fichiers Excel tenus manuellement par l'équipe IT. Ces fichiers recensent les équipements disponibles, les affectations aux utilisateurs et aux projets, ainsi que l'état de chaque matériel. Parallèlement, les demandes d'achat adressées à l'équipe des achats, les offres fournisseurs reçues et les incidents signalés sur les équipements sont gérés de manière fragmentée, sans système centralisé ni automatisation.
+
+\vspace{0.4cm}
+
+\phantomsection
+\addcontentsline{toc}{subsection}{II.2 Critique de l'existant}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{2. Critique de l'existant}}
+
+\vspace{0.3cm}
+
+Cette approche manuelle présente de nombreuses lacunes qui affectent directement la fiabilité et l'efficacité du service informatique. Les difficultés se manifestent principalement dans les domaines suivants :
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
+  \item \textbf{Erreurs humaines} : La saisie manuelle dans des fichiers Excel engendre fréquemment des données incorrectes ou obsolètes, compromettant la fiabilité des informations sur le parc informatique.
+  \item \textbf{Absence de traçabilité} : Le suivi des équipements affectés aux utilisateurs et aux projets reste insuffisant, rendant difficile la détection des matériels non retournés ou mal attribués.
+  \item \textbf{Absence d'alertes automatiques} : Aucun mécanisme ne signale lorsqu'un stock descend en dessous d'un seuil critique, ce qui peut entraîner des ruptures non anticipées.
+  \item \textbf{Communication fragmentée} : Les échanges entre le service IT et l'équipe des achats se font sans plateforme commune, générant des délais et des risques de perte d'information.
+  \item \textbf{Traitement manuel des offres et incidents} : L'absence d'automatisation dans le traitement des offres fournisseurs et des incidents signalés par les employés ralentit considérablement les délais de réponse.
+\end{itemize}
+
+
+\vspace{0.4cm}
+
+\phantomsection
+\addcontentsline{toc}{subsection}{II.3 Solution proposée}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{3. Solution proposée}}
+
+\vspace{0.3cm}
+
+Face à ces insuffisances, nous proposons le développement d'une \textbf{application web intelligente de gestion de parc informatique}, conçue pour être intuitive, fiable, sécurisée et modulable. Cette solution centralise l'ensemble des processus métiers du service IT et intègre des mécanismes d'automatisation avancés. Ses fonctionnalités clés se déclinent comme suit :
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
+  \item \textbf{Gestion centralisée du parc} : Suivi en temps réel des équipements, de leurs affectations aux utilisateurs et aux projets, ainsi que de leur état et de leur cycle de vie.
+\item \textbf{Alertes automatiques de réapprovisionnement} : Lorsqu'un équipement descend en dessous du seuil critique défini, une alerte est automatiquement envoyée au service IT via \textbf{Power Automate}, lui permettant de prendre les décisions nécessaires, notamment l'émission d'une demande d'achat vers l'équipe des achats.
+\item \textbf{Web scraping à la demande} : Lorsque l'équipe des achats reçoit une demande d'achat, un bouton dédié lui permet de lancer instantanément une collecte automatique d'articles depuis des sites spécialisés tels que MyTek. Les résultats sont affichés directement dans l'application, évitant toute recherche manuelle et accélérant considérablement le processus de sélection des offres.  \item \textbf{Gestion des incidents} : Les employés peuvent déclarer directement depuis l'application tout dysfonctionnement sur un équipement, permettant au service IT d'intervenir rapidement et de suivre l'historique des incidents.
+  \item \textbf{Sécurité et modularité} : L'application est sécurisée par un système d'authentification et de gestion des rôles, et conçue de manière modulable pour s'adapter aux évolutions futures des besoins de l'entreprise.
+\end{itemize}
+
+Notre solution se distingue par sa capacité à offrir une vision globale et en temps réel du parc informatique. \textbf{Intuitive, fiable et sécurisée}, elle permettra à AsteelFlash Tunisie de gagner en efficacité opérationnelle, de réduire les erreurs humaines et d'optimiser la prise de décision au sein du service IT.
+
+\vspace{0.6cm}
+
+\phantomsection
+\addcontentsline{toc}{section}{III. Méthodologie de travail}
+{\fontsize{16}{20}\selectfont \textbf{III. Méthodologie de travail}}
+
+\vspace{0.3cm}
+
+Pour mener à bien ce projet, nous avons adopté la méthodologie agile \textbf{Scrum}, qui favorise un développement itératif et incrémental. Cette approche nous a permis de planifier le travail en sprints successifs, d'ajuster les priorités en fonction des retours obtenus et de livrer des fonctionnalités testables à chaque itération. La collaboration étroite avec les parties prenantes, notamment l'encadrant d'entreprise et les équipes utilisatrices, a constitué un pilier central de notre démarche.
+
+\vspace{0.6cm}
+
+\phantomsection
+\addcontentsline{toc}{section}{Conclusion}
+{\fontsize{16}{20}\selectfont \textbf{Conclusion}}
+
+\vspace{0.3cm}
+
+Ce premier chapitre nous a permis de poser le cadre général de notre projet en présentant l'entreprise d'accueil, en analysant les limites du système existant et en introduisant la solution que nous avons développée. Le chapitre suivant sera consacré à l'analyse détaillée des besoins fonctionnels et non fonctionnels de l'application.
