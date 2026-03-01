@@ -246,6 +246,12 @@ Le développement de ce projet a été réalisé sur deux ordinateurs portables 
   \caption{Configuration du PC d'Amine}
 \end{figure}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{pc_aziz.png}
+  \caption{Configuration du PC d'Aziz}
+\end{figure}
+
 
 \vspace{0.4cm}
 
@@ -371,7 +377,6 @@ Les outils suivants ont été utilisés tout au long du cycle de développement 
     Outil d'automatisation Microsoft utilisé pour l'envoi d'alertes automatiques au service IT lorsqu'un équipement atteint son seuil critique de stock, sans intervention humaine.
   \end{minipage}
 
-   \vspace{2.8cm}
   \item \textbf{LaTeX} :\\[0.2cm]
   \begin{minipage}[t]{0.12\textwidth}
     \vspace{0pt}
@@ -487,3 +492,147 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
   \end{minipage}
 
 \end{itemize}
+
+\vspace{0.6cm}
+
+\phantomsection
+\addcontentsline{toc}{section}{V. Architecture de l'application}
+{\fontsize{16}{20}\selectfont \textbf{V. Architecture de l'application}}
+
+\vspace{0.4cm}
+
+L'architecture de l'application \textbf{AssetFlow} a été conçue pour garantir une séparation claire des responsabilités, une maintenabilité optimale et une évolutivité à long terme. Elle s'articule autour de deux grandes parties : un frontend développé avec \textbf{Blazor} et un backend structuré selon les principes de l'architecture \textbf{Clean Architecture}.
+
+\vspace{0.4cm}
+
+\phantomsection
+\addcontentsline{toc}{subsection}{V.1 Architecture Globale}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{1. Architecture Globale}}
+
+\vspace{0.3cm}
+
+L'application repose sur une architecture \textbf{client-serveur} où le frontend Blazor communique avec le backend ASP.NET via des \textbf{API REST}. Le backend est lui-même organisé en couches distinctes selon les principes de la Clean Architecture, garantissant une indépendance totale entre la logique métier, les accès aux données et la couche de présentation. La base de données \textbf{SQL Server} assure la persistance des données principales.
+
+\vspace{0.3cm}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{layered_architecture.png}
+  \caption{Architecture en couches du Frontend}
+\end{figure}
+
+\vspace{0.4cm}
+
+\phantomsection
+\addcontentsline{toc}{subsection}{V.2 Architecture Frontend}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{2. Architecture Frontend}}
+
+\vspace{0.3cm}
+
+Le frontend est développé avec \textbf{Blazor WebAssembly} et suit une architecture organisée en couches fonctionnelles claires. Cette structure garantit une séparation entre la logique de présentation, la logique métier côté client et les appels aux API backend.
+
+\vspace{0.3cm}
+
+L'organisation du projet frontend se présente comme suit :
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
+
+  \item \textbf{Pages/} : Contient l'ensemble des pages de l'application, organisées par module fonctionnel. Chaque page est composée de trois fichiers complémentaires :
+  \begin{itemize}[leftmargin=1cm, itemsep=2pt, label=\textendash]
+    \item \texttt{.razor} : Le fichier de présentation HTML/Blazor définissant l'interface utilisateur.
+    \item \texttt{.razor.cs} : Le fichier \textit{code-behind} contenant la logique de la page, les appels aux services et la gestion des événements.
+    \item \texttt{.razor.css} : Le fichier de style CSS isolé propre à chaque page.
+  \end{itemize}
+
+  \item \textbf{Services/} : Contient les classes de service côté frontend, responsables des appels HTTP vers les API REST du backend. Chaque entité métier dispose de son propre service.
+
+  \item \textbf{Components/} : Contient les composants Blazor réutilisables partagés entre les différentes pages de l'application.
+
+\end{itemize}
+
+\vspace{0.3cm}
+
+Cette architecture \textbf{composant-service-page} assure une séparation nette entre la présentation et la logique, facilite la réutilisabilité des composants et simplifie la maintenance de l'application.
+
+\vspace{0.4cm}
+
+\phantomsection
+\addcontentsline{toc}{subsection}{V.3 Architecture Backend (Clean Architecture)}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{3. Architecture Backend (Clean Architecture)}}
+
+\vspace{0.3cm}
+
+Le backend suit les principes de la \textbf{Clean Architecture}, une approche qui organise le code en couches concentriques indépendantes, où les couches internes ne dépendent jamais des couches externes. Cette architecture garantit une testabilité maximale, une maintenabilité accrue et une indépendance vis-à-vis des frameworks et des bases de données.
+
+\vspace{0.3cm}
+
+Le projet backend est structuré en quatre projets distincts :
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=6pt, label=\textbullet]
+
+  \item \textbf{Domain} : Couche la plus interne, totalement indépendante de toute infrastructure. Elle contient :
+  \begin{itemize}[leftmargin=1cm, itemsep=2pt, label=\textendash]
+    \item \texttt{Entities/} : Les entités métier du domaine (Matériel, Employé, Incident, DemandeAchat, etc.).
+  \end{itemize}
+
+  \item \textbf{Application} : Couche applicative contenant la logique métier et les cas d'utilisation. Elle comprend :
+  \begin{itemize}[leftmargin=1cm, itemsep=2pt, label=\textendash]
+    \item \texttt{Interfaces/} : Les contrats (interfaces) définissant les opérations attendues sans implémentation.
+    \item \texttt{DTOs/} : Les objets de transfert de données utilisés pour les échanges entre les couches.
+  \end{itemize}
+
+  \item \textbf{Infrastructure} : Couche d'infrastructure implémentant les interfaces définies dans la couche Application. Elle contient :
+  \begin{itemize}[leftmargin=1cm, itemsep=2pt, label=\textendash]
+    \item \texttt{Data/} : Le contexte Entity Framework et la configuration de la base de données SQL Server.
+    \item \texttt{Migrations/} : Les migrations de base de données générées par Entity Framework.
+    \item \texttt{Services/} : Les implémentations concrètes des interfaces de la couche Application.
+  \end{itemize}
+
+  \item \textbf{WebAPI} : Couche de présentation exposant les fonctionnalités de l'application sous forme d'API REST. Elle contient :
+  \begin{itemize}[leftmargin=1cm, itemsep=2pt, label=\textendash]
+    \item \texttt{Controllers/} : Les contrôleurs ASP.NET gérant les requêtes HTTP entrantes et renvoyant les réponses appropriées.
+  \end{itemize}
+
+\end{itemize}
+
+\vspace{0.3cm}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{clean_architecture.png}
+  \caption{Architecture Backend Clean Architecture}
+\end{figure}
+
+\vspace{0.4cm}
+
+\phantomsection
+\addcontentsline{toc}{subsection}{V.4 Pourquoi ces architectures ?}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{4. Pourquoi ces architectures ?}}
+
+\vspace{0.3cm}
+
+Le choix de la Clean Architecture pour le backend et de l'architecture en couches pour le frontend Blazor s'est imposé naturellement pour les raisons suivantes :
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
+
+  \item \textbf{Indépendance du domaine métier} : La Clean Architecture garantit que la couche Domain, qui contient toutes les entités métier, ne dépend d'aucun framework, base de données ou technologie externe. Cela signifie que la logique métier reste stable même si on décide de changer de base de données ou de framework.
+
+  \item \textbf{Testabilité accrue} : Grâce à l'utilisation des interfaces dans la couche Application, chaque service peut être testé unitairement de manière isolée sans avoir besoin d'une base de données réelle.
+
+  \item \textbf{Séparation claire des responsabilités} : Chaque couche a un rôle précis et bien défini. Les Controllers ne contiennent aucune logique métier, les Services n'accèdent jamais directement à la base de données sans passer par le contexte de la couche Infrastructure, et le Domain ne connaît rien de l'extérieur.
+
+  \item \textbf{Facilité de maintenance et d'évolution} : L'ajout d'une nouvelle fonctionnalité ne nécessite que l'ajout d'une interface dans Application, son implémentation dans Infrastructure et son exposition dans WebAPI, sans toucher aux autres couches existantes.
+
+  \item \textbf{Réutilisabilité des services côté frontend} : L'architecture en couches du frontend Blazor centralise tous les appels HTTP dans des classes de service dédiées (\texttt{Services/}). Ainsi, plusieurs pages peuvent consommer le même service sans duplication de code, ce qui réduit la redondance et simplifie les mises à jour.
+
+\end{itemize}
+
+\vspace{0.6cm}
+
+\phantomsection
+\addcontentsline{toc}{section}{Conclusion}
+{\fontsize{16}{20}\selectfont \textbf{Conclusion}}
+
+\vspace{0.3cm}
+
+Ce premier chapitre nous a permis de poser les fondations de notre projet en présentant l'organisme d'accueil AsteelFlash Tunisie, en analysant les limites du système existant et en exposant la solution applicative que nous proposons. Nous avons également défini la méthodologie Scrum adoptée pour piloter le développement, décrit l'environnement technique mis en place, et présenté l'architecture globale de l'application AssetFlow. Le chapitre suivant sera consacré à l'analyse détaillée des besoins fonctionnels et non fonctionnels, ainsi qu'à la modélisation UML du système.
