@@ -537,12 +537,7 @@ L'organisation du projet frontend se présente comme suit :
 
 \begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
 
-  \item \textbf{Pages/} : Contient l'ensemble des pages de l'application, organisées par module fonctionnel. Chaque page est composée de trois fichiers complémentaires :
-  \begin{itemize}[leftmargin=1cm, itemsep=2pt, label=\textendash]
-    \item \texttt{.razor} : Le fichier de présentation HTML/Blazor définissant l'interface utilisateur.
-    \item \texttt{.razor.cs} : Le fichier \textit{code-behind} contenant la logique de la page, les appels aux services et la gestion des événements.
-    \item \texttt{.razor.css} : Le fichier de style CSS isolé propre à chaque page.
-  \end{itemize}
+  \item \textbf{Pages/} : Contient l'ensemble des pages de l'application, organisées par module fonctionnel.
 
   \item \textbf{Services/} : Contient les classes de service côté frontend, responsables des appels HTTP vers les API REST du backend. Chaque entité métier dispose de son propre service.
 
@@ -570,28 +565,12 @@ Le projet backend est structuré en quatre projets distincts :
 
 \begin{itemize}[leftmargin=1.5cm, itemsep=6pt, label=\textbullet]
 
-  \item \textbf{Domain} : Couche la plus interne, totalement indépendante de toute infrastructure. Elle contient :
-  \begin{itemize}[leftmargin=1cm, itemsep=2pt, label=\textendash]
-    \item \texttt{Entities/} : Les entités métier du domaine (Matériel, Employé, Incident, DemandeAchat, etc.).
-  \end{itemize}
+  \item \textbf{Domain} : Couche la plus interne, totalement indépendante de toute infrastructure.
 
-  \item \textbf{Application} : Couche applicative contenant la logique métier et les cas d'utilisation. Elle comprend :
-  \begin{itemize}[leftmargin=1cm, itemsep=2pt, label=\textendash]
-    \item \texttt{Interfaces/} : Les contrats (interfaces) définissant les opérations attendues sans implémentation.
-    \item \texttt{DTOs/} : Les objets de transfert de données utilisés pour les échanges entre les couches.
-  \end{itemize}
+  \item \textbf{Application} : Couche applicative contenant la logique métier et les cas d'utilisation.
 
-  \item \textbf{Infrastructure} : Couche d'infrastructure implémentant les interfaces définies dans la couche Application. Elle contient :
-  \begin{itemize}[leftmargin=1cm, itemsep=2pt, label=\textendash]
-    \item \texttt{Data/} : Le contexte Entity Framework et la configuration de la base de données SQL Server.
-    \item \texttt{Migrations/} : Les migrations de base de données générées par Entity Framework.
-    \item \texttt{Services/} : Les implémentations concrètes des interfaces de la couche Application.
-  \end{itemize}
-
-  \item \textbf{WebAPI} : Couche de présentation exposant les fonctionnalités de l'application sous forme d'API REST. Elle contient :
-  \begin{itemize}[leftmargin=1cm, itemsep=2pt, label=\textendash]
-    \item \texttt{Controllers/} : Les contrôleurs ASP.NET gérant les requêtes HTTP entrantes et renvoyant les réponses appropriées.
-  \end{itemize}
+  \item \textbf{Infrastructure} : Couche d'infrastructure implémentant les interfaces définies dans la couche Application.
+  \item \textbf{WebAPI} : Couche de présentation exposant les fonctionnalités de l'application sous forme d'API REST.
 
 \end{itemize}
 
