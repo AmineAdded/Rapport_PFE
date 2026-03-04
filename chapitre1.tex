@@ -21,8 +21,7 @@
 
 \vspace{0.4cm}
 
-Ce chapitre constitue le socle sur lequel repose l'ensemble de notre travail. Nous y présentons dans un premier temps l'organisme d'accueil, AsteelFlash Tunisie, en décrivant son activité, son organisation et son environnement informatique. Nous exposons ensuite la problématique à laquelle est confrontée l'entreprise dans la gestion de son parc informatique, en analysant les limites des pratiques actuelles. Enfin, nous présentons la solution applicative que nous proposons ainsi que la méthodologie de développement adoptée pour mener à bien ce projet.
-
+Ce chapitre constitue la base sur laquel repose l'ensemble de notre travail. Dans ce chapitre, nous présenterons dans un premier temps l'organisme d'accueil, AsteelFlash Tunisie, en décrivant l'activité de l'entreprise, son organisation, ainsi que son environnement informatique. Ensuite, nous exposerons la problématique de l'entreprise dans la gestion de son parc informatique tout  en analysant les limites des pratiques actuelles. Enfin, nous présenterons la solution  qui sera développée pour répondre au besoin de l'entreprise, ainsi que la méthodologie  qui sera adoptée pour mener à bien ce projet.
 \vspace{0.6cm}
 
 \phantomsection
@@ -42,7 +41,7 @@ Fondée en 1978 et dont le siège social est établi en France, \textbf{AsteelFl
 \vspace{0.4cm}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.5\textwidth]{asteelflash_map.png}
+  \includegraphics[width=10cm\textwidth,height=4.5cm]{asteelflash_map.png}
   \caption{Position géographique des filiales AsteelFlash}
 \end{figure}
 
@@ -87,7 +86,8 @@ La structure organisationnelle de AsteelFlash Tunisie repose sur une hiérarchie
 
 \vspace{0.3cm}
 
-Actuellement, la gestion du parc informatique au sein d'AsteelFlash Tunisie repose essentiellement sur des fichiers Excel tenus manuellement par l'équipe IT. Ces fichiers recensent les équipements disponibles, les affectations aux utilisateurs et aux projets, ainsi que l'état de chaque matériel. Parallèlement, les demandes d'achat adressées à l'équipe des achats, les offres fournisseurs reçues et les incidents signalés sur les équipements sont gérés de manière fragmentée, sans système centralisé ni automatisation.
+Actuellement, la gestion du parc informatique au sein d’AsteelFlash Tunisie repose essentiellement sur des fichiers Excel tenus manuellement par l’équipe IT, permettant de répertorier les équipements stockés, leurs attributions aux utilisateurs et aux projets, ainsi que l’état de chaque équipement.
+Par ailleurs, les demandes d’achat, les offres des fournisseurs et les incidents potentiels sont gérés de manière fragmentée, sans centralisation ni automatisation.
 
 \vspace{0.4cm}
 
@@ -116,17 +116,22 @@ Cette approche manuelle présente de nombreuses lacunes qui affectent directemen
 
 \vspace{0.3cm}
 
-Face à ces insuffisances, nous proposons le développement d'une \textbf{application web intelligente de gestion de parc informatique}, conçue pour être intuitive, fiable, sécurisée et modulable. Cette solution centralise l'ensemble des processus métiers du service IT et intègre des mécanismes d'automatisation avancés. Ses fonctionnalités clés se déclinent comme suit :
+En face de ces insuffisances, nous proposons le développement d’une application web intelligente de gestion de parc informatique, intuitive, fiable, sécurisée, ainsi que modulable. En effet, cette solution centralisera tous les processus métiers du service IT, ainsi que les mécanismes d’automatisation avancée. Ses fonctionnalités clés s’expriment ainsi :
 
 \begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
-  \item \textbf{Gestion centralisée du parc} : Suivi en temps réel des équipements, de leurs affectations aux utilisateurs et aux projets, ainsi que de leur état et de leur cycle de vie.
-\item \textbf{Alertes automatiques de réapprovisionnement} : Lorsqu'un équipement descend en dessous du seuil critique défini, une alerte est automatiquement envoyée au service IT via \textbf{Power Automate}, lui permettant de prendre les décisions nécessaires, notamment l'émission d'une demande d'achat vers l'équipe des achats.
-\item \textbf{Web scraping à la demande} : Lorsque l'équipe des achats reçoit une demande d'achat, un bouton dédié lui permet de lancer instantanément une collecte automatique d'articles depuis des sites spécialisés tels que MyTek. Les résultats sont affichés directement dans l'application, évitant toute recherche manuelle et accélérant considérablement le processus de sélection des offres.  \item \textbf{Gestion des incidents} : Les employés peuvent déclarer directement depuis l'application tout dysfonctionnement sur un équipement, permettant au service IT d'intervenir rapidement et de suivre l'historique des incidents.
-  \item \textbf{Sécurité et modularité} : L'application est sécurisée par un système d'authentification et de gestion des rôles, et conçue de manière modulable pour s'adapter aux évolutions futures des besoins de l'entreprise.
-  \item  \textbf{Ergonomie et expérience utilisateur}:Notre solution propose une application ergonomique et intuitive, dotée d’un design moderne et professionnel, intégrant un mode clair et un mode sombre pour améliorer le confort d’utilisation selon les préférences des utilisateurs. Elle offre également une interface bilingue, facilitant son adoption dans un environnement de travail diversifié.
+  \item \textbf{Gestion centralisée du parc} : Suivi en temps réel des équipements, de leurs affectations
+aux utilisateurs et aux projets, ainsi que de leur état et de leur cycle de vie.
+\item \textbf{Alertes automatiques de réapprovisionnement} : Si un équipement est en dessous du seuil
+critique défini, une alerte est automatiquement envoyée au service IT via Power Automate,
+permettant ainsi au service IT de prendre les décisions nécessaires, telles que la demande
+d’achat vers le service Achats.
+\item \textbf{Web scraping à la demande} : L’application offre un service de web scraping qui permet de réaliser une recherche sur internet pour récupérer les offres en fonction des critères demandés.
+\item \textbf{Gestion des incidents}:L’application permet à l’employé de signaler directement au service informatique les problèmes liées à un matériel donnée.
+\item \textbf{Sécurité et modularité} : L’application a été élaborée en prenant en compte la sécurité de l’application en mettant en place un système de sécurité d’authentification, ainsi qu’une modularité pour répondre éventuellement à l’évolution des besoins de l’entreprise.
+\item  \textbf{Ergonomie et expérience utilisateur}:La solution offerte est ergonomic dans sa conception , elle comprend un design moderniste et professionnel, avec la possibilité de choisir entre deux mode clair et , ainsi qu’une interface bilingue pour s'adapter aux exigences  des utilisateurs.
 \end{itemize}
 
-Notre solution se distingue par sa capacité à offrir une vision globale et en temps réel du parc informatique. \textbf{Intuitive, fiable et sécurisée}, elle permettra à AsteelFlash Tunisie de gagner en efficacité opérationnelle, de réduire les erreurs humaines et d'optimiser la prise de décision au sein du service IT.
+Notre solution se démarque par sa capacité d'offrir une vision globale et en temps réel du parc informatique. \textbf{Intuitive, fiable et sécurisée}, elle permettra à AsteelFlash Tunisie de gagner en efficacité opérationnelle, de réduire les erreurs humaines et d'optimiser la prise de décision au sein du service IT.
 
 \vspace{0.6cm}
 
@@ -166,7 +171,7 @@ Le recours à UML dans ce projet nous a permis de :
 
 \vspace{0.3cm}
 
-La gestion de ce projet a été orchestrée suivant la démarche Agile Scrum. Cette organisation en sprints a favorisé une livraison graduelle de la solution, réduisant l'effet 'tunnel' et sécurisant la qualité des livrables. En privilégiant l'incrémentation, nous avons maintenu un canal de communication ouvert avec les acteurs du projet, garantissant que chaque brique développée apporte une valeur ajoutée directe et validée.
+La gestion de ce projet a été orchestrée suivant la démarche Agile Scrum. Cette organisation en sprints a privilégié la livrabilité graduelle de la solution, ce qui a réduit l'effet de tunnel tout en maintenant la qualité des livrables. En privilégiant l'incrémentation, nous avons maintenu un canal de communication ouvert avec les acteurs du projet, en nous assurant que chaque brique développée apporte une valeur ajoutée directe.
 \vspace{0.3cm}
 
 \hspace{1cm}{\fontsize{13}{16}\selectfont \textbf{2.1. \quad Choix méthodologique (Scrum)}}
@@ -502,7 +507,7 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
 
 \vspace{0.4cm}
 
-L'architecture de l'application \textbf{AssetFlow} a été conçue pour garantir une séparation claire des responsabilités, une maintenabilité optimale et une évolutivité à long terme. Elle s'articule autour de deux grandes parties : un frontend développé avec \textbf{Blazor} et un backend structuré selon les principes de l'architecture \textbf{Clean Architecture}.
+L'architecture de l'application \textbf{AssetFlow} a été conçue de telle sorte qu'elle assure la séparation des responsabilités, la maintenabilité optimale, et la flexibilité d'extension à long terme . L'architecture de l'application est structurée en deux grands blocs, le frontend développé en \textbf{Blazor} et le backend développé en suivant la bonne pratique de la \textbf{Clean Architecture}.
 
 \vspace{0.4cm}
 
@@ -512,14 +517,14 @@ L'architecture de l'application \textbf{AssetFlow} a été conçue pour garantir
 
 \vspace{0.3cm}
 
-L'application repose sur une architecture \textbf{client-serveur} où le frontend Blazor communique avec le backend ASP.NET via des \textbf{API REST}. Le backend est lui-même organisé en couches distinctes selon les principes de la Clean Architecture, garantissant une indépendance totale entre la logique métier, les accès aux données et la couche de présentation. La base de données \textbf{SQL Server} assure la persistance des données principales.
+L'application est basée sur un modèle \textbf{client-serveur} avec un frontend Blazor communiquant avec un backend ASP.NET via \textbf{API REST}. Le backend est également séparé en couches distinctes en suivant les principes Clean Architecture pour assurer une indépendance totale entre la couche métier et la couche présentation et la couche données. La base données utilisée est \textbf{SQL Server} pour la persistance des données principales.
 
 \vspace{0.3cm}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.85\textwidth]{layered_architecture.png}
-  \caption{Architecture en couches du Frontend}
+  \includegraphics[width=0.85\textwidth]{architecture-globale-2.png}
+  \caption{Architecture Globale}
 \end{figure}
 
 \vspace{0.4cm}
@@ -538,12 +543,7 @@ L'organisation du projet frontend se présente comme suit :
 
 \begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
 
-  \item \textbf{Pages/} : Contient l'ensemble des pages de l'application, organisées par module fonctionnel. Chaque page est composée de trois fichiers complémentaires :
-  \begin{itemize}[leftmargin=1cm, itemsep=2pt, label=\textendash]
-    \item \texttt{.razor} : Le fichier de présentation HTML/Blazor définissant l'interface utilisateur.
-    \item \texttt{.razor.cs} : Le fichier \textit{code-behind} contenant la logique de la page, les appels aux services et la gestion des événements.
-    \item \texttt{.razor.css} : Le fichier de style CSS isolé propre à chaque page.
-  \end{itemize}
+  \item \textbf{Pages/} : Contient l'ensemble des pages de l'application, organisées par module fonctionnel.
 
   \item \textbf{Services/} : Contient les classes de service côté frontend, responsables des appels HTTP vers les API REST du backend. Chaque entité métier dispose de son propre service.
 
@@ -556,6 +556,12 @@ L'organisation du projet frontend se présente comme suit :
 Cette architecture \textbf{composant-service-page} assure une séparation nette entre la présentation et la logique, facilite la réutilisabilité des composants et simplifie la maintenance de l'application.
 
 \vspace{0.4cm}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{layered_architecture.png}
+  \caption{Architecture en couche Frontend}
+\end{figure}
 
 \phantomsection
 \addcontentsline{toc}{subsection}{V.3 Architecture Backend (Clean Architecture)}
@@ -571,28 +577,12 @@ Le projet backend est structuré en quatre projets distincts :
 
 \begin{itemize}[leftmargin=1.5cm, itemsep=6pt, label=\textbullet]
 
-  \item \textbf{Domain} : Couche la plus interne, totalement indépendante de toute infrastructure. Elle contient :
-  \begin{itemize}[leftmargin=1cm, itemsep=2pt, label=\textendash]
-    \item \texttt{Entities/} : Les entités métier du domaine (Matériel, Employé, Incident, DemandeAchat, etc.).
-  \end{itemize}
+  \item \textbf{Domain} : Couche la plus interne, totalement indépendante de toute infrastructure.
 
-  \item \textbf{Application} : Couche applicative contenant la logique métier et les cas d'utilisation. Elle comprend :
-  \begin{itemize}[leftmargin=1cm, itemsep=2pt, label=\textendash]
-    \item \texttt{Interfaces/} : Les contrats (interfaces) définissant les opérations attendues sans implémentation.
-    \item \texttt{DTOs/} : Les objets de transfert de données utilisés pour les échanges entre les couches.
-  \end{itemize}
+  \item \textbf{Application} : Couche applicative contenant la logique métier et les cas d'utilisation.
 
-  \item \textbf{Infrastructure} : Couche d'infrastructure implémentant les interfaces définies dans la couche Application. Elle contient :
-  \begin{itemize}[leftmargin=1cm, itemsep=2pt, label=\textendash]
-    \item \texttt{Data/} : Le contexte Entity Framework et la configuration de la base de données SQL Server.
-    \item \texttt{Migrations/} : Les migrations de base de données générées par Entity Framework.
-    \item \texttt{Services/} : Les implémentations concrètes des interfaces de la couche Application.
-  \end{itemize}
-
-  \item \textbf{WebAPI} : Couche de présentation exposant les fonctionnalités de l'application sous forme d'API REST. Elle contient :
-  \begin{itemize}[leftmargin=1cm, itemsep=2pt, label=\textendash]
-    \item \texttt{Controllers/} : Les contrôleurs ASP.NET gérant les requêtes HTTP entrantes et renvoyant les réponses appropriées.
-  \end{itemize}
+  \item \textbf{Infrastructure} : Couche d'infrastructure implémentant les interfaces définies dans la couche Application.
+  \item \textbf{WebAPI} : Couche de présentation exposant les fonctionnalités de l'application sous forme d'API REST.
 
 \end{itemize}
 
@@ -612,17 +602,17 @@ Le projet backend est structuré en quatre projets distincts :
 
 \vspace{0.3cm}
 
-Le choix de la Clean Architecture pour le backend et de l'architecture en couches pour le frontend Blazor s'est imposé naturellement pour les raisons suivantes :
+On a opté pour la mise en œuvre de Clean Architecture coté  backend et l’architecture en couches coté frontend Blazor pour les raisons suivantes :
 
 \begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
 
-  \item \textbf{Indépendance du domaine métier} : La Clean Architecture garantit que la couche Domain, qui contient toutes les entités métier, ne dépend d'aucun framework, base de données ou technologie externe. Cela signifie que la logique métier reste stable même si on décide de changer de base de données ou de framework.
+  \item \textbf{Indépendance du domaine métier} : L’architecture Clean Architecture garantit que la couche Domain, dans laquelle se trouvent toutes les entités métier, ne dépend de rien. Donc, le changement de la base de données n'affecte pas  l’application métier.
 
-  \item \textbf{Testabilité accrue} : Grâce à l'utilisation des interfaces dans la couche Application, chaque service peut être testé unitairement de manière isolée sans avoir besoin d'une base de données réelle.
+  \item \textbf{Testabilité accrue} : Grâce à l’utilisation des interfaces dans l’application métier, on peut tester chaque service métier séparément, sans base de données réelle.
 
-  \item \textbf{Séparation claire des responsabilités} : Chaque couche a un rôle précis et bien défini. Les Controllers ne contiennent aucune logique métier, les Services n'accèdent jamais directement à la base de données sans passer par le contexte de la couche Infrastructure, et le Domain ne connaît rien de l'extérieur.
+  \item \textbf{Séparation claire des responsabilités} : Chaque couche a une seule et unique responsabilité. Les Controllers ne contiennent aucune logique métier, les Services n’accèdent jamais directement à une base de données, et le Domain est indépendant des autres couches.
 
-  \item \textbf{Facilité de maintenance et d'évolution} : L'ajout d'une nouvelle fonctionnalité ne nécessite que l'ajout d'une interface dans Application, son implémentation dans Infrastructure et son exposition dans WebAPI, sans toucher aux autres couches existantes.
+  \item \textbf{Facilité de maintenance et d'évolution} : Pour l’addition d’une nouvelle fonctionnalité, on n’a qu’à ajouter une nouvelle interface dans l’application métier, l’implémenter dans l’infrastructure, et l’exposer dans WebAPI, sans avoir besoin de modifier les autres couches.
 
   \item \textbf{Réutilisabilité des services côté frontend} : L'architecture en couches du frontend Blazor centralise tous les appels HTTP dans des classes de service dédiées (\texttt{Services/}). Ainsi, plusieurs pages peuvent consommer le même service sans duplication de code, ce qui réduit la redondance et simplifie les mises à jour.
 
