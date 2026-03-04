@@ -10,6 +10,7 @@
 *.fdb_latexmk
 *.bbl
 *.blg
+main.pdf
 
 # Exclure les images lourdes
 images/
