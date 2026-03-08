@@ -1,0 +1,383 @@
+% PAS de \documentclass / \usepackage / \begin{document}
+
+\newpage
+\thispagestyle{plain}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapitre 2 : Planification du Backlog Produit}
+\markboth{Chapitre 2 : Planification du Backlog Produit}{}
+\setstretch{1.5}
+
+\begin{center}
+  {\fontsize{20}{24}\selectfont \textbf{Chapitre 2}}\\[0.3cm]
+  \rule{\linewidth}{1.5pt}\\[0.4cm]
+  {\fontsize{20}{24}\selectfont \textbf{Planification du Backlog Produit}}
+\end{center}
+
+\vspace{0.8cm}
+
+\phantomsection
+\addcontentsline{toc}{section}{Introduction}
+{\fontsize{16}{20}\selectfont \textbf{Introduction}}
+
+\vspace{0.4cm}
+
+Avant de se lancer dans le développement, il est indispensable de bien cerner ce que l'application doit faire et pour qui elle le fait. Ce chapitre est justement consacré à cette étape de cadrage, nous y identifions les différents profils d'utilisateurs qui interagiront avec la solution, nous listons les fonctionnalités attendues, et nous organisons l'ensemble du travail à travers un backlog produit structuré en user stories. Cette démarche nous a permis d'avoir une vision claire des priorités et de planifier les sprints de développement de manière cohérente avec les besoins réels du terrain.
+
+\vspace{0.6cm}
+
+\phantomsection
+\addcontentsline{toc}{section}{I. Identification des acteurs}
+{\fontsize{16}{20}\selectfont \textbf{I. Identification des acteurs}}
+
+\vspace{0.4cm}
+
+L'application AssetFlow est destinée à plusieurs types d'utilisateurs, chacun ayant un rôle bien précis dans la gestion du parc informatique. Comprendre qui fait quoi est une étape fondamentale pour concevoir une application adaptée aux besoins de chaque profil. Quatre acteurs principaux ont été identifiés :
+
+\vspace{0.3cm}
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=6pt, label=\textbullet]
+
+  \item \textbf{L'Employé} :\\[0.1cm]
+  C'est l'utilisateur final de l'application. Son interaction avec le système reste volontairement simple : il peut consulter les matériels qui lui ont été affectés, accéder aux détails de chaque article (numéro de série, état, etc.), et signaler un incident lorsqu'il constate un dysfonctionnement sur l'un d'eux. Ce profil représente la majorité des utilisateurs de l'entreprise.
+
+  \item \textbf{L'Équipe IT} :\\[0.1cm]
+  Ce sont les techniciens et responsables informatiques au c\oe ur du système. Ils gèrent au quotidien les affectations des matériels aux employés, suivent les incidents signalés, contrôlent l'état du stock et définissent les seuils minimaux en dessous desquels une alerte doit être déclenchée. Ils peuvent également initier des demandes d'achat vers l'équipe des achats lorsqu'un réapprovisionnement s'avère nécessaire, et consulter les offres fournisseurs qui leur sont soumises en retour.
+
+  \item \textbf{L'Équipe Achat} :\\[0.1cm]
+  Ce profil est dédié à la gestion des aspects commerciaux et logistiques du parc. L'équipe des achats prend en charge les fournisseurs, suit les commandes passées pour chaque matériel, et traite les demandes d'achat émises par l'équipe IT en y attachant les offres correspondantes. Elle dispose également d'un outil de web scraping lui permettant de collecter automatiquement des articles depuis des sites marchands spécialisés afin de faciliter la comparaison des prix et des références disponibles sur le marché.
+
+  \item \textbf{L'Administrateur} :\\[0.1cm]
+  L'administrateur est le gestionnaire global de la plateforme. Il dispose de l'ensemble des droits accordés à l'équipe IT et à l'équipe des achats, ce qui lui confère une vision transversale et complète de toutes les activités de l'application.
+
+\end{itemize}
+
+\vspace{0.6cm}
+
+\phantomsection
+\addcontentsline{toc}{section}{II. Les besoins fonctionnels}
+{\fontsize{16}{20}\selectfont \textbf{II. Les besoins fonctionnels}}
+
+\vspace{0.4cm}
+
+Cette section détaille les fonctionnalités que l'application doit offrir à chaque type d'utilisateur pour répondre aux besoins opérationnels du service informatique d'AsteelFlash.
+
+\vspace{0.3cm}
+
+\noindent\textbf{\underline{L'Employé}} peut :
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt, label=$\circ$]
+  \item Consulter la liste des matériels qui lui sont affectés.
+  \item Accéder aux détails des articles individuels de chaque matériel.
+  \item Signaler un incident sur un article défectueux ou en panne.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\noindent\textbf{\underline{L'Équipe IT}} peut :
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt, label=$\circ$]
+  \item Consulter la liste des employés et leurs affectations en cours.
+  \item Affecter des matériels à un employé et retirer une affectation existante.
+  \item Consulter et traiter les incidents signalés par les employés sur les articles.
+  \item Consulter l'état du stock des matériels et configurer le seuil minimum de réapprovisionnement.
+  \item Lancer des demandes d'achat vers l'équipe des achats lorsqu'un matériel est en rupture ou en cours d'épuisement.
+  \item Consulter les offres fournisseurs attachées à chaque demande d'achat.
+  \item Consulter un tableau de bord de statistiques sur le parc informatique.
+  \item Consulter les résultats d'analyse de LLM des résultats extraits par l'OCR des offres d'achats pour faciliter la prise de décision.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\noindent\textbf{\underline{L'Équipe Achat}} peut :
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt, label=$\circ$]
+  \item Gérer les fournisseurs.
+  \item Gérer les matériels et leurs commandes associées.
+  \item Consulter les demandes d'achat émises par l'équipe IT.
+  \item Attacher des offres fournisseurs (fichiers PDF) à une demande d'achat.
+  \item Lancer un web scraping sur un matériel pour collecter automatiquement les articles disponibles depuis des sites marchands spécialisés.
+  \item Consulter un tableau de bord de statistiques sur les matériels et les demandes d'achats.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\noindent\textbf{\underline{L'Administrateur}} peut :
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt, label=$\circ$]
+  \item Accéder à l'ensemble des fonctionnalités de l'équipe IT et de l'équipe des achats.
+\end{itemize}
+
+\vspace{0.6cm}
+
+\phantomsection
+\addcontentsline{toc}{section}{III. Besoins Non Fonctionnels}
+{\fontsize{16}{20}\selectfont \textbf{III. Besoins Non Fonctionnels}}
+
+\vspace{0.4cm}
+
+Au-delà des fonctionnalités, une application professionnelle se doit de respecter un certain nombre d'exigences de qualité. Voici les contraintes non fonctionnelles que nous avons prises en compte tout au long du développement d'AssetFlow :
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
+
+  \item \textbf{Évolutivité et maintenabilité} : Grâce à la Clean Architecture, les couches sont indépendantes, ce qui facilite l'ajout de nouvelles fonctionnalités sans impacter l'existant.
+
+  \item \textbf{Performance} : Les échanges HTTP/JSON sont optimisés pour garantir des temps de réponse rapides entre le frontend Blazor et le backend ASP.NET.
+
+  \item \textbf{Ergonomie} : L'interface propose un mode sombre et éclairé, un design responsive et une navigation intuitive adaptée à tous les profils.
+
+  \item \textbf{Sécurité} : L'accès aux pages et aux ressources est strictement contrôlé selon le rôle de l'utilisateur, aussi bien côté frontend que backend.
+
+  \item \textbf{Compatibilité} : Le choix d'ASP.NET et C\# s'aligne avec les technologies déjà utilisées chez AsteelFlash, facilitant l'intégration et la reprise future du projet.
+
+\end{itemize}
+
+% ============================================================
+% USER STORIES - IV
+% Packages requis dans main.tex:
+% \usepackage{tcolorbox}
+% \usepackage[table,dvipsnames]{xcolor}
+% ============================================================
+
+\vspace{0.6cm}
+
+\phantomsection
+\addcontentsline{toc}{section}{IV. Les User Stories}
+{\fontsize{16}{20}\selectfont \textbf{IV. Les User Stories}}
+
+\vspace{0.4cm}
+
+Les \textbf{User Stories} constituent un outil central dans la méthodologie Scrum pour exprimer les besoins des utilisateurs de façon simple et compréhensible. Chaque user story suit le format standard :
+
+\vspace{0.2cm}
+\begin{center}
+\textit{« En tant que [Qui], je veux [Quoi] afin de [Pourquoi] »}
+\end{center}
+\vspace{0.2cm}
+
+Dans ce projet, les user stories ont été définies en concertation avec le Product Owner (\textbf{M. Ramzi Hosni}) afin de clarifier les besoins de chaque profil, guider les développements par ordre de priorité et faciliter la mise en \oe uvre technique sprint par sprint. Chaque user story s'organise autour de trois éléments clés :
+
+\begin{enumerate}[leftmargin=1.5cm, itemsep=2pt]
+  \item \textbf{Qui} : Le profil utilisateur concerné
+  \item \textbf{Quoi} : L'action ou fonctionnalité attendue
+  \item \textbf{Pourquoi} : Le bénéfice ou objectif visé
+\end{enumerate}
+
+\tcbset{
+  uscard/.style={
+    colback=#1!15,
+    colframe=#1!60,
+    boxrule=0.6pt,
+    arc=3pt,
+    height=5.5cm,
+    valign=top,
+    fontupper=\small\setstretch{1.2},
+    top=10pt, bottom=10pt, left=10pt, right=10pt
+  }
+}
+
+% ============================================================
+% PAGE 1 : TOUS LES UTILISATEURS
+% ============================================================
+\newpage
+\thispagestyle{main}
+\begin{center}
+{\fontsize{14}{18}\selectfont \textbf{Les User Stories communes à tous les utilisateurs}}
+\end{center}
+\vspace{0.6cm}
+
+\noindent%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=blue]
+En tant qu'utilisateur, je veux pouvoir me connecter à mon compte afin d'accéder à la plateforme selon mon rôle.
+\end{tcolorbox}
+\end{minipage}%
+\hspace{0.04\textwidth}%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=blue]
+En tant qu'utilisateur, je veux me déconnecter afin de sécuriser mon compte après utilisation.
+\end{tcolorbox}
+\end{minipage}%
+\hspace{0.04\textwidth}%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=blue]
+En tant qu'utilisateur, je veux alterner entre le mode sombre et le mode éclairé afin de personnaliser l'affichage selon mes préférences visuelles.
+\end{tcolorbox}
+\end{minipage}
+
+% ============================================================
+% PAGE 2 : EMPLOYE
+% ============================================================
+\newpage
+\thispagestyle{main}
+\begin{center}
+{\fontsize{14}{18}\selectfont \textbf{Les User Stories de l'Employé}}
+\end{center}
+\vspace{0.6cm}
+
+\noindent%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=red]
+En tant qu'employé, je veux consulter la liste des matériels qui me sont affectés afin de connaître les équipements dont je dispose.
+\end{tcolorbox}
+\end{minipage}%
+\hspace{0.04\textwidth}%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=red]
+En tant qu'employé, je veux accéder aux détails des articles d'un matériel afin de vérifier leur numéro de série et leur état.
+\end{tcolorbox}
+\end{minipage}%
+\hspace{0.04\textwidth}%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=red]
+En tant qu'employé, je veux signaler un incident sur un article afin d'alerter l'équipe IT d'un dysfonctionnement constaté.
+\end{tcolorbox}
+\end{minipage}
+
+% ============================================================
+% PAGE 3 : EQUIPE IT
+% ============================================================
+\newpage
+\thispagestyle{main}
+\begin{center}
+{\fontsize{14}{18}\selectfont \textbf{Les User Stories de l'Équipe IT}}
+\end{center}
+\vspace{0.6cm}
+
+\noindent%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=green]
+En tant que membre IT, je veux consulter les employés et leurs affectations afin d'avoir une vue complète sur la distribution des équipements.
+\end{tcolorbox}
+\end{minipage}%
+\hspace{0.04\textwidth}%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=green]
+En tant que membre IT, je veux affecter un matériel à un employé afin de lui attribuer les équipements nécessaires à son activité.
+\end{tcolorbox}
+\end{minipage}%
+\hspace{0.04\textwidth}%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=green]
+En tant que membre IT, je veux retirer une affectation afin de libérer un matériel et le remettre en stock disponible.
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\noindent%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=green]
+En tant que membre IT, je veux consulter et traiter les incidents signalés afin d'intervenir rapidement sur les équipements défectueux.
+\end{tcolorbox}
+\end{minipage}%
+\hspace{0.04\textwidth}%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=green]
+En tant que membre IT, je veux configurer le seuil minimum d'un matériel afin de déclencher une alerte automatique en cas de stock insuffisant.
+\end{tcolorbox}
+\end{minipage}%
+\hspace{0.04\textwidth}%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=green]
+En tant que membre IT, je veux émettre une demande d'achat afin d'informer l'équipe des achats d'un besoin de réapprovisionnement.
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\noindent%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=green]
+En tant que membre IT, je veux consulter les offres fournisseurs et obtenir une recommandation via l'API Gemini afin de choisir la meilleure offre pour une demande d'achat.
+\end{tcolorbox}
+\end{minipage}%
+\hspace{0.04\textwidth}%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=green]
+En tant que membre IT, je veux consulter un tableau de bord de statistiques afin d'avoir une vision globale sur l'état du parc informatique.
+\end{tcolorbox}
+\end{minipage}
+
+% ============================================================
+% PAGE 4 : EQUIPE ACHAT
+% ============================================================
+\newpage
+\thispagestyle{main}
+\begin{center}
+{\fontsize{14}{18}\selectfont \textbf{Les User Stories de l'Équipe Achat}}
+\end{center}
+\vspace{0.6cm}
+
+\noindent%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=orange]
+En tant que membre achat, je veux gérer les fournisseurs afin de maintenir une base de données fiable des prestataires.
+\end{tcolorbox}
+\end{minipage}%
+\hspace{0.04\textwidth}%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=orange]
+En tant que membre achat, je veux gérer les matériels et leurs commandes afin de suivre les achats effectués pour chaque référence.
+\end{tcolorbox}
+\end{minipage}%
+\hspace{0.04\textwidth}%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=orange]
+En tant que membre achat, je veux consulter les demandes d'achat et y attacher des offres fournisseurs afin de répondre aux besoins exprimés par l'équipe IT.
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\noindent%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=orange]
+En tant que membre achat, je veux lancer un web scraping sur un matériel afin de collecter automatiquement les articles disponibles sur des sites marchands spécialisés.
+\end{tcolorbox}
+\end{minipage}%
+\hspace{0.04\textwidth}%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=orange]
+En tant que membre achat, je veux consulter un tableau de bord de statistiques afin de suivre les performances des fournisseurs et l'état des commandes.
+\end{tcolorbox}
+\end{minipage}
+
+% ============================================================
+% PAGE 5 : ADMINISTRATEUR
+% ============================================================
+\newpage
+\thispagestyle{main}
+\begin{center}
+{\fontsize{14}{18}\selectfont \textbf{Les User Stories de l'Administrateur}}
+\end{center}
+\vspace{0.6cm}
+
+\noindent%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=violet]
+En tant qu'administrateur, je veux gérer les comptes utilisateurs afin de contrôler les accès à la plateforme selon les rôles définis.
+\end{tcolorbox}
+\end{minipage}%
+\hspace{0.04\textwidth}%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=violet]
+En tant qu'administrateur, je veux accéder à toutes les fonctionnalités de l'équipe IT afin de superviser la gestion complète du parc informatique.
+\end{tcolorbox}
+\end{minipage}%
+\hspace{0.04\textwidth}%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=violet]
+En tant qu'administrateur, je veux accéder à toutes les fonctionnalités de l'équipe achat afin d'avoir une vision globale sur les achats et les fournisseurs.
+\end{tcolorbox}
+\end{minipage}
+
+
+
+
+
+
+
+
+
+
+
