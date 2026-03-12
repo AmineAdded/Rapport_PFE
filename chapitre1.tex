@@ -9,7 +9,7 @@
 
 \begin{center}
   {\fontsize{20}{24}\selectfont \textbf{Chapitre 1}}\\[0.3cm]
-  \rule{\linewidth}{1.5pt}\\[0.4cm]
+  \rule{\linewidth}{0.4pt}\\[0.4cm]
   {\fontsize{20}{24}\selectfont \textbf{Présentation du Cadre du Projet}}
 \end{center}
 
@@ -74,6 +74,7 @@ La structure organisationnelle de AsteelFlash Tunisie repose sur une hiérarchie
   \caption{Organigramme simplifié d'AsteelFlash Tunisie}
 \end{figure}
 
+\newpage
 \phantomsection
 \addcontentsline{toc}{section}{II. Présentation du projet}
 {\fontsize{16}{20}\selectfont \textbf{II. Présentation du projet}}
@@ -135,6 +136,7 @@ Notre solution se démarque par sa capacité d'offrir une vision globale et en t
 
 \vspace{0.6cm}
 
+\newpage
 \phantomsection
 \addcontentsline{toc}{section}{III. Méthodologie de travail}
 {\fontsize{16}{20}\selectfont \textbf{III. Méthodologie de travail}}
@@ -234,7 +236,7 @@ Cette organisation a favorisé une collaboration efficace entre les différentes
 Pour mener à bien ce projet, un environnement de développement adapté a été mis en place. Cet environnement comprend à la fois des ressources matérielles, des outils logiciels et des technologies modernes pour assurer une conception, un développement et un déploiement efficaces.
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.8\textwidth]{scrum_process.png}
+  \includegraphics[width=0.7\textwidth]{scrum_process.png}
   \caption{Processus Scrum}
 \end{figure}
 \vspace{0.4cm}
@@ -349,7 +351,7 @@ Les outils suivants ont été utilisés tout au long du cycle de développement 
     \vspace{0pt}
     Plateforme de gestion de projet Agile utilisée pour la planification des sprints, le suivi des tâches et la gestion du backlog produit en accord avec la méthodologie Scrum.
   \end{minipage}
-  % \vspace{2.9cm}
+  \newpage
   \item \textbf{Kaggle} :\\[0.2cm]
   \begin{minipage}[t]{0.12\textwidth}
     \vspace{0pt}
@@ -360,7 +362,6 @@ Les outils suivants ont été utilisés tout au long du cycle de développement 
     \vspace{0pt}
     Plateforme exploitée pour l'entraînement du modèle \textbf{PaddleOCR}, en tirant profit de sa puissance de calcul GPU et de ses notebooks collaboratifs accessibles en ligne.
   \end{minipage}
-\vspace{70pt}
   \item \textbf{Power Automate} :\\[0.2cm]
   \begin{minipage}[t]{0.12\textwidth}
     \vspace{0pt}
@@ -502,6 +503,7 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
 
 \vspace{0.6cm}
 
+\newpage
 \phantomsection
 \addcontentsline{toc}{section}{V. Architecture de l'application}
 {\fontsize{16}{20}\selectfont \textbf{V. Architecture de l'application}}
@@ -544,17 +546,24 @@ L'organisation du projet frontend se présente comme suit :
 
 \begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
 
-  \item \textbf{Pages/} : Contient l'ensemble des pages de l'application, organisées par module fonctionnel.
+  \item \textbf{Couche Présentation (Pages/)} : Cette couche regroupe l'ensemble des pages 
+  \texttt{.razor} de l'application, organisées par module fonctionnel. Chaque page est responsable uniquement de l'affichage des données et de 
+  l'interaction avec l'utilisateur.
 
-  \item \textbf{Services/} : Contient les classes de service côté frontend, responsables des appels HTTP vers les API REST du backend. Chaque entité métier dispose de son propre service.
+  \item \textbf{Couche Logique (Code-Behind .razor.cs)} : Cette couche contient les fichiers 
+  \texttt{.razor.cs} associés à chaque page. Elle gère la logique de traitement, la validation 
+  des données et la communication avec la couche services, assurant ainsi une séparation 
+  claire entre l'interface et le comportement applicatif.
 
-  \item \textbf{Components/} : Contient les composants Blazor réutilisables partagés entre les différentes pages de l'application.
+  \item \textbf{Couche Services (Services/)} : Cette couche centralise les appels HTTP vers 
+  les API REST du backend. Chaque entité métier dispose de son propre service dédié, ce qui 
+  garantit une organisation modulaire et facilite la maintenance de l'application.
 
 \end{itemize}
 
 \vspace{0.3cm}
 
-Cette architecture \textbf{composant-service-page} assure une séparation nette entre la présentation et la logique, facilite la réutilisabilité des composants et simplifie la maintenance de l'application.
+Cette architecture assure une séparation nette entre la présentation et la logique, facilite la réutilisabilité des composants et simplifie la maintenance de l'application.
 
 \vspace{0.4cm}
 

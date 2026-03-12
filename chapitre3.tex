@@ -1,0 +1,329 @@
+% ============================================================
+% CHAPITRE 3 - Release 1 : Les Fondations
+% ============================================================
+
+\newpage
+\thispagestyle{plain}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapitre 3 : Release 1 - Les Fondations}
+\setstretch{1.5}
+
+\begin{center}
+{\fontsize{20}{24}\selectfont \textbf{Chapitre 3}}
+\end{center}
+\begin{center}
+\rule{\textwidth}{0.4pt}
+\end{center}
+\begin{center}
+{\fontsize{20}{24}\selectfont \textbf{Release 1 - Les Fondations}}
+\end{center}
+\vspace{1cm}
+% ─────────────────────────────────────────
+% INTRODUCTION
+% ─────────────────────────────────────────
+\phantomsection
+\addcontentsline{toc}{section}{Introduction}
+{\fontsize{16}{20}\selectfont \textbf{Introduction}}
+
+\vspace{0.4cm}
+
+\hspace{0.5cm} Ce chapitre couvre la première release du projet AssetFlow, intitulée
+\textbf{« Les Fondations »}. Elle regroupe deux sprints : le premier consacré à l'étude
+des technologies et à la mise en place de l'environnement de développement, et le second
+dédié au développement du module Achat. Pour chaque sprint, nous présentons les objectifs,
+le backlog et les réalisations techniques associées.
+
+\vspace{0.6cm}
+
+% ─────────────────────────────────────────
+% I. ORGANISATION DES SPRINTS
+% ─────────────────────────────────────────
+\phantomsection
+\addcontentsline{toc}{section}{I. Organisation des sprints}
+{\fontsize{16}{20}\selectfont \textbf{I. Organisation des sprints}}
+
+\vspace{0.4cm}
+
+\hspace{0.5cm} La Release 1 est structurée en deux sprints comme illustré ci-dessous :
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.39\textwidth]{release1_diagram.png}
+\caption{Organisation de la Release 1}
+\label{fig:release1}
+\end{figure}
+
+\vspace{0.6cm}
+% ─────────────────────────────────────────
+% II. SPRINT 1
+% ─────────────────────────────────────────
+\phantomsection
+\addcontentsline{toc}{section}{II. Sprint 1 : Etude \& Environnement}
+{\fontsize{16}{20}\selectfont \textbf{II. Sprint 1 : Etude \& Environnement}}
+
+\vspace{0.5cm}
+
+% ── 1. Sprint Goal ──
+\phantomsection
+\addcontentsline{toc}{subsection}{II.1 Sprint Goal}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{1. Sprint Goal}}
+
+\vspace{0.4cm}
+
+\hspace{0.5cm} Ce premier sprint vise à mettre en place l'environnement technique
+(Visual Studio, .NET, SSMS) et à maîtriser les frameworks retenus : Blazor, ASP.NET
+et Clean Architecture. Il inclut également une phase d'exploration du \textbf{OCR} via PaddleOCR, ainsi que la conception des maquettes de l'application.
+L'objectif est de disposer d'une base technique solide pour démarrer le développement
+des modules métier.
+
+\vspace{0.6cm}
+
+% ── 2. Journal Visuel du Sprint ──
+\phantomsection
+\addcontentsline{toc}{subsection}{II.2 Journal Visuel du Sprint}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{2. Journal Visuel du Sprint}}
+
+\vspace{0.4cm}
+
+\hspace{0.5cm} Pour chaque sprint, une capture d'écran du backlog Jira est incluse afin
+de documenter visuellement l'avancement des tâches et les validations intermédiaires.
+
+\vspace{0.3cm}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.05\textwidth]{jira_sprint1.png}
+\caption{Backlog Jira — Sprint 1}
+\label{fig:jira_sprint1}
+\end{figure}
+
+\vspace{0.6cm}
+
+% ── 3. Sprint Backlog ──
+\newpage
+\phantomsection
+\addcontentsline{toc}{subsection}{II.3 Sprint Backlog}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{3. Sprint Backlog}}
+
+\vspace{0.4cm}
+
+\hspace{0.5cm} Le tableau ci-dessous présente le Backlog de notre premier sprint :
+
+\vspace{0.3cm}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|>{\centering\bfseries}m{1.6cm}|>{\centering\bfseries}m{3.5cm}|m{8.5cm}|>{\centering\arraybackslash}m{1.2cm}|}\hline
+\rowcolor{blue!20}
+\multicolumn{2}{|c|}{\textbf{Stories}} & \centering\textbf{Les tâches} & \textbf{Durée} \\
+\hline
+
+% ── Installer l'environnement
+\multirow{18}{=}{\textbf{Sprint 1}}
+& \multirow{3}{=}{\centering \textbf{Installer l'environnement du travail}}
+  & Installer Visual Studio 2022 & \multirow{3}{*}{1j} \\
+\cline{3-3}
+& & Installer le .NET Framework & \\
+\cline{3-3}
+& & Installer Microsoft SQL Server Management Studio 22 & \\
+\cline{2-4}
+
+% ── Maîtriser Blazor / ASP.NET
+& \multirow{6}{=}{\centering \textbf{Maîtriser le développement avec Blazor et ASP.NET}}
+  & Développer une application Blazor simple (To-Do List) & \multirow{4}{*}{4j} \\
+\cline{3-3}
+& & Créer une application de gestion de films avec SQLite puis migration vers SQL Server & \\
+\cline{3-3}
+& & Créer un projet basé sur la Clean Architecture & \\
+\cline{3-3}
+& & Créer une application ASP.NET pour afficher les résultats de PaddleOCR & \\
+\cline{2-4}
+
+% ── PaddleOCR / IA
+& \multirow{6}{=}{\centering \textbf{Explorer PaddleOCR }}
+  & Découvrir Kaggle et PaddleOCR & \multirow{4}{*}{6j} \\
+\cline{3-3}
+& & Analyser l'architecture interne de PaddleOCR (détection + reconnaissance) & \\
+\cline{3-3}
+& & Fine-tuner PaddleOCR avec un dataset public & \\
+\cline{3-3}
+& & Tester le modèle personnalisé et évaluer ses performances & \\
+\cline{2-4}
+
+% ── Maquettes
+& \centering \textbf{Concevoir les maquettes}
+  & Concevoir les interfaces avec Stitch & 2j \\
+\hline
+\end{tabular}
+\caption{Sprint Backlog — Sprint 1}
+\label{tab:backlog_sprint1}
+\end{table}
+
+% ─────────────────────────────────────────
+% 4. Implémentation du sprint
+% ─────────────────────────────────────────
+\newpage
+\phantomsection
+\addcontentsline{toc}{subsection}{II.4 Implémentation du sprint}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{4. Implémentation du sprint}}
+
+\vspace{0.4cm}
+
+\hspace{0.5cm} Cette partie présente les réalisations concrètes effectuées au cours du
+Sprint 1, à travers des captures d'écran illustrant chacune des tâches accomplies.
+
+\vspace{0.5cm}
+
+% ── 4.1 Installer l'environnement
+\hspace{1.5cm}{\fontsize{12}{16}\selectfont \textbf{4.1. Installer l'environnement du travail}}
+
+\vspace{0.3cm}
+
+\hspace{0.5cm} La première étape a consisté à mettre en place l'environnement de
+développement. Cela comprend l'installation de \textbf{Visual Studio 2022},
+du \textbf{framework .NET} et de \textbf{Microsoft SQL Server Management Studio 22 (SSMS)},
+qui constituent les outils de base nécessaires au développement de l'application AssetFlow.
+
+\vspace{0.3cm}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{install_dotnet.png}
+\caption{Installation du framework .NET}
+\label{fig:install_dotnet}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{install_vs.png}
+\caption{Installation de Visual Studio 2022}
+\label{fig:install_vs}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{install_ssms.png}
+\caption{Installation de SQL Server Management Studio 18}
+\label{fig:install_ssms}
+\end{figure}
+
+\vspace{0.5cm}
+
+% ── 4.2 Maîtriser Blazor / ASP.NET
+\hspace{1.5cm}{\fontsize{12}{16}\selectfont \textbf{4.2. Maîtriser le développement avec Blazor et ASP.NET}}
+
+\vspace{0.3cm}
+
+\hspace{0.5cm} Cette phase d'apprentissage avait pour objectif de maîtriser les
+technologies retenues pour le projet. Nous avons développé plusieurs mini-applications
+progressives : une \textbf{To-Do List en Blazor} pour découvrir les composants de base,
+une \textbf{application de gestion de films} avec migration de SQLite vers SQL Server,
+et enfin un \textbf{projet structuré selon la Clean Architecture} afin de préparer
+l'architecture finale d'AssetFlow.
+
+\vspace{0.3cm}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{blazor_todo.png}
+\caption{Application Blazor To-Do List}
+\label{fig:blazor_todo}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{clean_architecture_project.png}
+\caption{Projet structuré en Clean Architecture}
+\label{fig:clean_arch}
+\end{figure}
+
+\vspace{0.5cm}
+
+% ── 4.3 Explorer PaddleOCR
+\hspace{1.5cm}{\fontsize{12}{16}\selectfont \textbf{4.3. Explorer OCR via PaddleOCR}}
+
+\vspace{0.3cm}
+
+\hspace{0.5cm} En parallèle, nous avons exploré \textbf{PaddleOCR}, un moteur de
+reconnaissance optique de caractères. Cette
+exploration a débuté par la découverte de \textbf{Kaggle} pour l'entraînement de
+modèles, puis s'est poursuivie par une analyse de l'architecture interne
+de PaddleOCR (détection et reconnaissance de texte). Un modèle personnalisé a ensuite
+été fine-tuné sur un dataset public et testé afin d'évaluer ses performances pour
+notre cas d'usage spécifique : la lecture de factures.
+
+\vspace{0.3cm}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{paddleocr_training.png}
+\caption{Entraînement du modèle PaddleOCR sur Kaggle}
+\label{fig:paddleocr_training}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{paddleocr_result.png}
+\caption{Résultats de reconnaissance de PaddleOCR}
+\label{fig:paddleocr_result}
+\end{figure}
+
+\vspace{0.5cm}
+
+% ── 4.4 Concevoir les maquettes
+\hspace{1.5cm}{\fontsize{12}{16}\selectfont \textbf{4.4. Concevoir les maquettes}}
+
+\vspace{0.3cm}
+
+\hspace{0.5cm} La dernière tâche de ce sprint a consisté à concevoir les maquettes
+de l'application à l'aide de \textbf{Stitch}. Ces prototypes visuels
+ont permis de valider l'expérience utilisateur et le design des interfaces principales
+avant de démarrer le développement des modules métier.
+
+\vspace{0.3cm}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{maquette_stitch.png}
+\caption{Maquettes réalisées avec Stitch}
+\label{fig:maquette_stitch}
+\end{figure}
+
+\newpage
+% ── 5. Sprint Review
+\phantomsection
+\addcontentsline{toc}{subsection}{II.5 Sprint Review}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{5. Sprint Review}}
+
+\vspace{0.3cm}
+
+\hspace{0.5cm} Après avoir terminé ce sprint notre environnement de travail devient prêt afin de pouvoir
+réaliser les sprints suivants avec succès.
+
+% ── 6. Sprint Rétrospective
+\vspace{0.3cm}
+\phantomsection
+\addcontentsline{toc}{subsection}{II.6 Sprint Rétrospective}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{6. Sprint Rétrospective}}
+
+\vspace{0.3cm}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|m{7cm}|m{7cm}|}
+\hline
+\rowcolor{blue!20}
+\centering\textbf{Ce qui a bien fonctionné} & \centering\arraybackslash\textbf{Ce qui n'est pas bien passé} \\
+\hline
+L'ensemble des tâches planifiées ont été livrées dans les délais prévus.
+& \multirow{2}{=}{\centering La collecte du dataset et l'entraînement du modèle PaddleOCR ont nécessité plus de temps que prévu, en raison de la complexité du fine-tuning et de la rareté des données adaptées à notre cas d'usage.} \\
+\cline{1-1}
+La maîtrise progressive des frameworks Blazor et ASP.NET a permis de poser
+des bases techniques solides pour les sprints suivants. & \\
+\hline
+\end{tabular}
+\caption{Rétrospective du Sprint 1}
+\label{tab:retro_sprint1}
+\end{table}
