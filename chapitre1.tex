@@ -498,12 +498,22 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
     \vspace{0pt}
     Base de données légère utilisée pour les besoins spécifiques du module Python/Flask, en raison de sa simplicité de déploiement et de sa rapidité d'accès aux données locales.
   \end{minipage}
+\newpage
+   \item \textbf{WebSocket} :\\[0.2cm]
+  \begin{minipage}[t]{0.12\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=1.5cm]{websocket.png}
+  \end{minipage}
+  \hspace{0.3cm}
+  \begin{minipage}[t]{0.78\textwidth}
+    \vspace{0pt}
+    Le protocole WebSocket est un protocole réseau basé sur le protocole TCP. Celui-ci définit la façon dont les données sont échangées entre les réseaux. En raison de sa fiabilité et de son ef­fi­ca­cité, il est utilisé par presque tous les clients. TCP établit une connexion entre deux points finaux de com­mu­ni­ca­tion qu'on appelle des sockets. Ainsi, une com­mu­ni­cation bi­di­rec­tion­nelle s'établit entre les données.
+  \end{minipage}
 
 \end{itemize}
 
 \vspace{0.6cm}
 
-\newpage
 \phantomsection
 \addcontentsline{toc}{section}{V. Architecture de l'application}
 {\fontsize{16}{20}\selectfont \textbf{V. Architecture de l'application}}
@@ -526,7 +536,7 @@ L'application est basée sur un modèle \textbf{client-serveur} avec un frontend
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.85\textwidth]{architecture-globale-2.png}
+  \includegraphics[width=0.70\textwidth]{architecture-globale-2.png}
   \caption{Architecture Globale}
 \end{figure}
 
@@ -569,7 +579,7 @@ Cette architecture assure une séparation nette entre la présentation et la log
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.85\textwidth]{layered_architecture.png}
+  \includegraphics[width=0.75\textwidth]{layered_architecture.png}
   \caption{Architecture en couche Frontend}
 \end{figure}
 
@@ -604,7 +614,7 @@ Le projet backend est structuré en quatre projets distincts :
   \caption{Architecture Backend Clean Architecture}
 \end{figure}
 
-\vspace{0.4cm}
+\newpage
 
 \phantomsection
 \addcontentsline{toc}{subsection}{V.4 Pourquoi ces architectures ?}
