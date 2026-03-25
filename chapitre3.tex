@@ -6,6 +6,7 @@
 \thispagestyle{plain}
 \phantomsection
 \addcontentsline{toc}{chapter}{Chapitre 3 : Release 1 - Les Fondations}
+\markboth{Chapitre 3 : Release 1 - Les Fondations}{}
 \setstretch{1.5}
 
 \begin{center}
@@ -327,3 +328,467 @@ des bases techniques solides pour les sprints suivants. & \\
 \caption{Rétrospective du Sprint 1}
 \label{tab:retro_sprint1}
 \end{table}
+
+% ─────────────────────────────────────────
+% III. SPRINT 2 : MODULE ACHAT
+% ─────────────────────────────────────────
+\phantomsection
+\addcontentsline{toc}{section}{III. Sprint 2 : Module Achat}
+{\fontsize{16}{20}\selectfont \textbf{III. Sprint 2 : Module Achat}}
+
+\vspace{0.5cm}
+
+% ── 1. Sprint Goal ──
+\phantomsection
+\addcontentsline{toc}{subsection}{III.1 Sprint Goal}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{1. Sprint Goal}}
+
+\vspace{0.4cm}
+
+\hspace{0.5cm} Ce sprint est dédié au développement du module Achat de l'application
+AssetFlow. L'objectif est de mettre en place les fonctionnalités propres à l'équipe
+achat : gestion des équipements et traitement des demandes d'achat émises par l'équipe
+IT, avec la possibilité d'y attacher des offres fournisseurs au format PDF. Le sprint
+couvre également le développement d'un tableau de bord de statistiques, d'une
+fonctionnalité de web scraping pour la recherche automatique de matériels, ainsi qu'un
+système de messagerie en temps réel avec l'équipe IT.
+
+\vspace{0.6cm}
+
+% ── 2. Journal Visuel du Sprint ──
+\phantomsection
+\addcontentsline{toc}{subsection}{III.2 Journal Visuel du Sprint}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{2. Journal Visuel du Sprint}}
+
+\vspace{0.4cm}
+
+\hspace{0.5cm} La capture ci-dessous illustre l'état du backlog Jira à l'issue du
+Sprint 2, confirmant la complétion de l'ensemble des tâches planifiées.
+
+\vspace{0.3cm}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{jira_sprint2.png}
+\caption{Backlog Jira — Sprint 2}
+\label{fig:jira_sprint2}
+\end{figure}
+
+% ── 3. Sprint Backlog ──
+\phantomsection
+\addcontentsline{toc}{subsection}{III.3 Sprint Backlog}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{3. Sprint Backlog}}
+
+\vspace{0.4cm}
+
+\hspace{0.5cm} Le tableau ci-dessous présente le Backlog du Sprint 2 :
+
+\vspace{0.4cm}
+
+\renewcommand{\arraystretch}{1.4}
+\begin{longtable}{|>{\centering\bfseries}m{1.6cm}|>{\centering\bfseries}m{3.5cm}|m{8.5cm}|>{\centering\arraybackslash}m{1.2cm}|}
+
+% ── En-tête première page
+\hline
+\rowcolor{blue!20}
+\multicolumn{2}{|c|}{\textbf{User Stories}} & \centering\textbf{Les tâches} & \textbf{Durée} \\
+\hline
+\endfirsthead
+
+% ── En-tête pages suivantes
+\hline
+\rowcolor{blue!20}
+\multicolumn{2}{|c|}{\textbf{User Stories}} & \centering\textbf{Les tâches} & \textbf{Durée} \\
+\hline
+\endhead
+
+% ── Pied de page intermédiaire
+\hline
+\multicolumn{4}{r}{\footnotesize\itshape (suite page suivante\ldots)} \\
+\endfoot
+
+% ── Pied de page finale + légende
+\caption{Sprint Backlog — Sprint 2}
+\label{tab:backlog_sprint2}
+\endlastfoot
+
+% ── Gestion des matériels
+\multirow{8}{=}{\textbf{Sprint 2}}
+& \multirow{6}{=}{\centering \textbf{Gestion des matériels et du stock}}
+  & Implémenter le CRUD du matériel (création, modification, suppression) & \multirow{6}{*}{3j} \\
+\cline{3-3}
+& & Implémenter la fonctionnalité de commande de matériel (existant ou nouveau) & \\
+\cline{3-3}
+& & Développer la modification et suppression d'une commande & \\
+\cline{3-3}
+& & Développer la vue de consultation du stock des matériels et articles & \\
+\cline{3-3}
+& & Implémenter la configuration du seuil minimum par matériel & \\
+\cline{3-3}
+& & Envoyer une notification par power automate si il y a rupture de stock & \\
+\cline{3-3}
+& & Implémenter la recherche multicritère (référence, nom, commande, catégorie) & \\
+\cline{2-4}
+
+% ── Gestion des fournisseurs
+& \multirow{4}{=}{\centering \textbf{Gestion des fournisseurs}}
+  & Implémenter le CRUD du fournisseur & \multirow{4}{*}{2j} \\
+\cline{3-3}
+& & Développer la liste des fournisseurs avec recherche & \\
+\cline{3-3}
+& & Implémenter l'export de la liste des fournisseurs en PDF et Excel & \\
+\cline{3-3}
+& & Implémenter l'export de la liste des commandes en PDF et Excel & \\
+\cline{2-4}
+
+% ── Demandes d'achat
+& \multirow{5}{=}{\centering \textbf{Traitement des demandes d'achat}}
+  & Développer la vue des demandes d'achat avec filtrage par statut & \multirow{5}{*}{3j} \\
+\cline{3-3}
+& & Implémenter l'upload et la liaison de fichiers PDF d'offres à une demande & \\
+\cline{3-3}
+& & Développer la consultation et suppression des offres jointes & \\
+\cline{3-3}
+& & Implémenter la recherche dans les demandes d'achat & \\
+\cline{3-3}
+& & Implémenter l'export des demandes d'achat en PDF et Excel & \\
+\cline{2-4}
+
+% ── Web Scraping
+& \multirow{3}{=}{\centering \textbf{Web scraping de matériels}}
+  & Développer le backend Flask du scraper & \multirow{3}{*}{2j} \\
+\cline{3-3}
+& & Collecter et configurer les sources de scraping (sites cibles) & \\
+\cline{3-3}
+& & Implémenter le déclenchement du scraping depuis l'interface & \\
+\cline{3-3}
+& & Développer l'affichage des résultats de scraping & \\
+\cline{3-3}
+& & Implémenter le filtrage des résultats par site, prix et disponibilité & \\
+\cline{3-3}
+& & Implémenter l'export des résultats en CSV & \\
+\cline{2-4}
+
+% ── Matériels affectés / Incidents
+& \multirow{4}{=}{\centering \textbf{Matériels affectés et incidents}}
+  & Développer la vue des matériels et articles affectés & \multirow{4}{*}{2j} \\
+\cline{3-3}
+& & Implémenter le signalement d'un incident sur un article & \\
+\cline{3-3}
+& & Développer la consultation de l'historique des incidents & \\
+\cline{3-3}
+& & Générer et intégrer le QR code pour la fiche d'équipement & \\
+\cline{2-4}
+
+% ── Statistiques
+& \multirow{3}{=}{\centering \textbf{Tableau de bord statistiques}}
+  & Intégrer ApexCharts et implémenter les graphes du module Achat & \multirow{3}{*}{1j} \\
+\cline{3-3}
+& & Développer le filtrage des statistiques par période & \\
+\cline{3-3}
+& & Connecter les indicateurs aux données réelles de la base & \\
+\cline{2-4}
+
+% ── Commentaires
+& \multirow{2}{=}{\centering \textbf{Commentaires sur matériels}}
+  & Implémenter la saisie et l'enregistrement d'un commentaire & \multirow{2}{*}{1j} \\
+\cline{3-3}
+& & Développer la consultation et suppression des commentaires & \\
+\hline
+
+\end{longtable}
+
+\newpage
+
+% ── 4. Implémentation du sprint ──
+\phantomsection
+\addcontentsline{toc}{subsection}{III.4 Implémentation du sprint}
+\hspace{1cm}{\fontsize{14}{18}\selectfont \textbf{4. Implémentation du sprint}}
+
+\vspace{0.4cm}
+
+% ── 4.1. Expression des besoins ──
+\hspace{1.5cm}{\fontsize{12}{16}\selectfont \textbf{{4.1.\quad Expression des besoins}}}
+
+\vspace{0.4cm}
+
+\hspace{0.5cm} Cette section détaille les livrables fonctionnels de notre deuxième sprint. Nous avons produit un diagramme des cas d'utilisation (DCU) accompagné de ses diagrammes de séquence système correspondants.
+
+\vspace{0.3cm}
+
+\hspace{0.5cm} Ce document synthétise les exigences fonctionnelles pour le sprint 2, servant de référence claire à l'équipe de développement. Il inclut \textbf{un diagramme des cas d'utilisation} illustrant les interactions entre les acteurs (utilisateurs, systèmes) et les fonctionnalités principales :
+
+\vspace{0.5cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Use case/Use case Sprint 2.drawio.png}
+    \caption{Diagramme de cas d'utilisation — Sprint 2}
+    \label{fig:usecase_sprint2}
+\end{figure}
+
+\hspace{0.5cm} Le diagramme de séquence ci-dessous explique la communication entre systéme et l'équipe achat durant la communication en temps réel avec l'équipe IT :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Séquence/Diagramme de séq Communiquer en temps réel avec IT.drawio.png}
+    \caption{Diagramme de séquence — Communiquer en temps réel avec IT}
+    \label{fig:seq_it}
+\end{figure}
+
+\newpage
+
+\vspace{0.5cm}
+
+\hspace{0.5cm} Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe achat et système pour consulter le dashboard des statistiques du module achat :
+
+\vspace{0.5cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Séquence/Diagramme de séq Consulter les statistiques.drawio.png}
+    \caption{Diagramme de séquence — Consulter les statistiques}
+    \label{fig:seq_stats}
+\end{figure}
+
+% ── a. Gérer les commandes ──
+\hspace{2cm}{\fontsize{12}{16}\selectfont \textbf{a. \quad Gérer les commandes}}
+
+\vspace{0.4cm}
+
+\hspace{0.5cm} La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Gérer les commandes}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
+
+\vspace{0.5cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Use case/Use case Sprint 2 Gérer les commandes.drawio.png}
+    \caption{Diagramme de cas d'utilisation — Gérer les commandes}
+    \label{fig:usecase_commandes}
+\end{figure}
+
+\vspace{0.4cm}
+
+\hspace{0.5cm} Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe achat et le système lors de l'ajout d'une nouvelle commande :
+
+\vspace{0.4cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Séquence/Diagramme de séq Ajouter une nouvelle commande.drawio.png}
+    \caption{Diagramme de séquence — Ajouter une nouvelle commande}
+    \label{fig:seq_ajouter_commande}
+\end{figure}
+
+\newpage
+
+\hspace{0.5cm} Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe achat et le système lors de la modification des informations d'une commande :
+
+\vspace{0.4cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Séquence/Diagramme de séq Modifier les informations d'une commande .drawio.png}
+    \caption{Diagramme de séquence — Modifier les informations d'une commande}
+    \label{fig:seq_modifier_commande}
+\end{figure}
+
+\newpage
+
+\hspace{0.5cm} Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe achat et le système lors de la suppression d'une commande :
+
+\vspace{0.4cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Séquence/Diagramme de séq Supprimer une commande.drawio.png}
+    \caption{Diagramme de séquence — Supprimer une commande}
+    \label{fig:seq_supprimer_commande}
+\end{figure}
+
+\newpage
+
+\hspace{0.5cm} Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe achat et le système lors de la consultation des articles d'une commande :
+
+\vspace{0.4cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Séquence/Diagramme de séq Consulter les articles d'une commande.drawio.png}
+    \caption{Diagramme de séquence — Consulter les articles d'une commande}
+    \label{fig:seq_consulter_articles}
+\end{figure}
+
+\newpage
+
+% ── b. Gérer les articles d'un matériel ──
+\hspace{2cm}{\fontsize{12}{16}\selectfont \textbf{b. \quad Gérer les articles d'un matériel}}
+
+\vspace{0.4cm}
+
+\hspace{0.5cm} La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Gérer les articles d'un matériel}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
+
+\vspace{0.5cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Use case/Use case Sprint 2 Gérer les articles d'un matériel.drawio.png}
+    \caption{Diagramme de cas d'utilisation — Gérer les articles d'un matériel}
+    \label{fig:usecase_articles_materiel}
+\end{figure}
+
+\newpage
+
+\hspace{0.5cm} Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe achat et le système lors de la modification du numéro de série d'un article :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Séquence/Diagramme de séq Modifier le numéro de série d'un article.drawio.png}
+    \caption{Diagramme de séquence — Modifier le numéro de série d'un article}
+    \label{fig:seq_modifier_serie}
+\end{figure}
+
+\newpage
+
+\hspace{0.5cm} Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe achat et le système lors de la recherche d'un article :
+
+\vspace{0.4cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Séquence/Diagramme de séq Rechercher un article.drawio.png}
+    \caption{Diagramme de séquence — Rechercher un article}
+    \label{fig:seq_rechercher_article}
+\end{figure}
+
+\newpage
+
+% ── c. Gérer les fournisseurs ──
+\hspace{2cm}{\fontsize{12}{16}\selectfont \textbf{c. \quad Gérer les fournisseurs}}
+
+\vspace{0.4cm}
+
+\hspace{0.5cm} La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Gérer les fournisseurs}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
+
+\vspace{0.5cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Use case/Use case Sprint 2 Gérer les fournisseurs.drawio.png}
+    \caption{Diagramme de cas d'utilisation — Gérer les fournisseurs}
+    \label{fig:usecase_fournisseurs}
+\end{figure}
+
+\newpage
+
+% ── d. Gérer les demandes d'achats ──
+\hspace{2cm}{\fontsize{12}{16}\selectfont \textbf{e. \quad Gérer les demandes d'achats}}
+
+\vspace{0.4cm}
+
+\hspace{0.5cm} La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Gérer les demandes d'achats}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
+
+\vspace{0.5cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Use case/Use case Sprint 2 Gérer les demandes d'achats.drawio.png}
+    \caption{Diagramme de cas d'utilisation — Gérer les demandes d'achats}
+    \label{fig:usecase_demandes_achats}
+\end{figure}
+
+\newpage
+
+\hspace{0.5cm} Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe achat et le système lors de la consultation des demandes d'achats en attente :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Séquence/Diagramme de séq Consulter les demandes d'achats en attente.drawio.png}
+    \caption{Diagramme de séquence — Consulter les demandes d'achats en attente}
+    \label{fig:seq_demandes_attente}
+\end{figure}
+
+% \hspace{0.5cm} Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe achat et le système lors de la consultation des détails d'une demande d'achat :
+
+% \vspace{0.4cm}
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Séquence/Diagramme de séq Consulter les détails d'une demande d'achat.drawio.png}
+%     \caption{Diagramme de séquence — Consulter les détails d'une demande d'achat}
+%     \label{fig:seq_details_demande}
+% \end{figure}
+
+\newpage
+
+% ── e. Chercher les matériels via web scraping ──
+\hspace{2cm}{\fontsize{12}{16}\selectfont \textbf{e. \quad Chercher les matériels via web scraping}}
+
+\vspace{0.4cm}
+
+\hspace{0.5cm} La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Chercher les matériels via web scraping}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
+
+\vspace{0.5cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Use case/Use case Sprint 2 Chercher les matériels via web scraping.drawio.png}
+    \caption{Diagramme de cas d'utilisation — Chercher les matériels via web scraping}
+    \label{fig:usecase_scraping}
+\end{figure}
+
+\newpage
+
+\hspace{0.5cm} Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe achat et le système lors du filtrage des résultats par site :
+
+\vspace{0.4cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Séquence/Diagramme de séq Filtrer les résultats par site.drawio.png}
+    \caption{Diagramme de séquence — Filtrer les résultats par site}
+    \label{fig:seq_filtrer_site}
+\end{figure}
+
+\hspace{0.5cm} Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe achat et le système lors de la recherche de matériels via web scraping :
+
+\vspace{0.4cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Séquence/Diagramme de séq Chercher les résultats via web scraping.drawio.png}
+    \caption{Diagramme de séquence — Chercher les matériels via web scraping}
+    \label{fig:seq_scraping}
+\end{figure}
+
+\newpage
+% ── f. Gérer les matériels ──
+\hspace{2cm}{\fontsize{12}{16}\selectfont \textbf{f. \quad Gérer les matériels}}
+
+\vspace{0.4cm}
+
+\hspace{0.5cm} La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Gérer les matériels}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
+
+\vspace{0.5cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Use case/Use case Sprint 2 Gérer les matériels.drawio.png}
+    \caption{Diagramme de cas d'utilisation — Gérer les matériels}
+    \label{fig:usecase_materiels}
+\end{figure}
+
+\newpage
+
+\hspace{0.5cm} Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe achat et le système lors de la configuration du seuil minimum d'un matériel :
+
+\vspace{0.4cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Séquence/Diagramme de séq Configurer le seuil minimum d'un matériel.drawio.png}
+    \caption{Diagramme de séquence — Configurer le seuil minimum d'un matériel}
+    \label{fig:seq_seuil_minimum}
+\end{figure}
+
+\newpage
