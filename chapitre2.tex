@@ -38,10 +38,10 @@ L'application AssetFlow est destinée à plusieurs types d'utilisateurs, chacun 
 \begin{itemize}[leftmargin=1.5cm, itemsep=6pt, label=\textbullet]
 
   \item \textbf{L'Employé} :\\[0.1cm]
-  C'est l'utilisateur final de l'application. Son interaction avec le système reste volontairement simple : il peut consulter les matériels qui lui ont été affectés, accéder aux détails de chaque article (numéro de série, état, etc.), signaler un incident lorsqu'il constate un dysfonctionnement sur l'un d'eux et communiuqer en temps réel avec l'équipe IT.
+  C'est l'utilisateur final de l'application. Son interaction avec le système reste volontairement simple : il peut consulter les matériels qui lui ont été affectés, accéder aux détails de chaque article (numéro de série, état, etc.), signaler un incident lorsqu'il constate un dysfonctionnement sur l'un d'eux et communiuqer en temps réel avec l'équipe IT. Finalement, ils peuven laisser ou supprimer un commentaire sur un matériel précis qui lui sont affecté.
 
   \item \textbf{L'Équipe IT} :\\[0.1cm]
-  Ce sont les techniciens et responsables informatiques au c\oe ur du système. Ils gèrent au quotidien les affectations des matériels aux employés, suivent les incidents signalés, contrôlent l'état du stock et définissent les seuils minimaux en dessous desquels une alerte doit être déclenchée. Ils peuvent également initier des demandes d'achat vers l'équipe des achats lorsqu'un réapprovisionnement s'avère nécessaire, consulter les offres fournisseurs qui leur sont soumises en retour et lancer un programme OCR pour lire les offres pdfs et communiquer avec un chatbot pour chosir le meilleur offre. Finalement ils sont capables de communiquer en temps réel avec les employés.
+  Ce sont les techniciens et responsables informatiques au c\oe ur du système. Ils gèrent au quotidien les affectations des matériels aux employés, suivent les incidents signalés, contrôlent l'état du stock et définissent les seuils minimaux en dessous desquels une alerte doit être déclenchée. Ils peuvent également initier des demandes d'achat vers l'équipe des achats lorsqu'un réapprovisionnement s'avère nécessaire, consulter les offres fournisseurs qui leur sont soumises en retour et lancer un programme OCR pour lire les offres pdfs et communiquer avec un chatbot pour chosir le meilleur offre. Ainsi, ils sont capables de communiquer en temps réel avec les employés.Finalement , ils peuvent analyser les commentaires saisis par les employés sur un matériel précis et les classer en positif , négatif et neutre avec sentiment analysis.
 
   \item \textbf{L'Équipe Achat} :\\[0.1cm]
   Ce profil est dédié à la gestion des aspects commerciaux et logistiques du parc. L'équipe des achats prend en charge les fournisseurs, suit les commandes passées pour chaque matériel, et traite les demandes d'achat émises par l'équipe IT en y attachant les offres correspondantes. Elle dispose également d'un outil de web scraping lui permettant de collecter automatiquement des articles depuis des sites marchands spécialisés afin de faciliter la comparaison des prix et des références disponibles sur le marché. Finalement il peut communiquer en temps réel avec l'équipe IT.
@@ -88,6 +88,7 @@ Cette section détaille les fonctionnalités que l'application doit offrir à ch
   \item Consulter les résultats d'analyse de LLM des résultats extraits par l'OCR des offres d'achats pour faciliter la prise de décision.
   \item Communiquer en temps réel avec les employés.
   \item Saisir et supprimer de commentraires sur un matériel précis.
+  \item Consulter les commentaires saisis par les employés sur un matériel précis et les classer en positif , négatif et neutre avec sentiment analysis.
 \end{itemize}
 
 \vspace{0.3cm}
@@ -102,7 +103,6 @@ Cette section détaille les fonctionnalités que l'application doit offrir à ch
   \item Lancer un web scraping sur un matériel pour collecter automatiquement les articles disponibles depuis des sites marchands spécialisés.
   \item Consulter un tableau de bord de statistiques sur les matériels et les demandes d'achats.
   \item Communiquer en temps réel avec le service IT.
-  \item Saisir et supprimer de commentraires sur un matériel précis.
 \end{itemize}
 
 \vspace{0.3cm}
@@ -264,7 +264,6 @@ En tant qu'employé, je veux signaler un incident sur un article afin d'alerter 
 En tant qu'employé, je veux communiquer avec l'équipe IT en temps réel afin d'obtenir de l'aide ou poser des questions.
 \end{tcolorbox}
 \end{minipage}
-
 % ============================================================
 % PAGE 3 : EQUIPE IT
 % ============================================================
@@ -294,7 +293,7 @@ En tant que membre IT, je veux retirer une affectation afin de libérer un maté
 \end{tcolorbox}
 \end{minipage}
 
-\vspace{0.5cm}
+\vspace{0.4cm}
 
 \noindent%
 \begin{minipage}[t]{0.30\textwidth}
@@ -315,7 +314,7 @@ En tant que membre IT, je veux émettre une demande d'achat afin d'informer l'é
 \end{tcolorbox}
 \end{minipage}
 
-\vspace{0.5cm}
+\vspace{0.4cm}
 
 \noindent%
 \begin{minipage}[t]{0.30\textwidth}
@@ -335,6 +334,15 @@ En tant que membre IT, je veux consulter un tableau de bord de statistiques afin
   En tant que membre IT, je veux communiquer avec les employés en temps réel pour répondre à leurs questions ou leur fournir de l'aide.
 \end{tcolorbox}
 \end{minipage}
+
+\vspace{0.4cm}
+
+\noindent%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=green]
+En tant que membre IT, je veux analyser les commentaires avec sentiment analysis afin dee les classer en positif , négatif et neutre.
+\end{tcolorbox}
+\end{minipage}%
 
 \vspace{0.5cm}
 % ============================================================
