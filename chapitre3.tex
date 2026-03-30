@@ -413,32 +413,59 @@ Sprint 2, confirmant la complétion de l'ensemble des tâches planifiées.
 \endlastfoot
 
 % ── Gestion des matériels
-\multirow{8}{=}{\textbf{Sprint 2}}
-& \multirow{6}{=}{\centering \textbf{Gestion des matériels et du stock}}
-  & Implémenter le CRUD du matériel (création, modification, suppression) & \multirow{6}{*}{3j} \\
+\multirow{7}{=}{\textbf{Sprint 2}}
+& \centering \textbf{Création d'un matériel}
+  & \multirow{8}{=}{- Implémenter le CRUD du matériel \\ - Implémenter la logique d'accès aux ressources et pages selon le rôle \\ - Développer la page des matériels de l'espace achat \\ - Implémenter la logique d'exportation PDF et Excel des matériels \\ - Implémenter la logique de recherche multicritère sur les matériels} & \multirow{4}{*}{3j} \\
+\cline{2-2}
+& \centering \textbf{Modification d'un matériel} & & \\
+\cline{2-2}
+& \centering \textbf{Suppression d'un matériel} & & \\
+\cline{2-2}
+& \centering \textbf{Consultation d'un matériel} & & \\
+\cline{2-2}
+& \centering \textbf{Exporter en excel ou pdf la liste des matériels} & & \\
+\cline{2-2}
+& \centering \textbf{Recherche multicritère sur les matériels} & & \\
+\cline{2-4}
+
+% Configuration du seuil d'un matériel
+& \multirow{3}{=}{\centering \textbf{Configuration du seuil minimum d'un matériel}}
+  & Développer le modal de configuration de seuil minimum d'un matériel & \multirow{2}{*}{1j} \\
 \cline{3-3}
-& & Implémenter la fonctionnalité de commande de matériel (existant ou nouveau) & \\
+& & Implémenter la logique de configuration de seuil coté backend & \\
+\cline{2-4}
+
+% Envoie d'une notification via Power automate en cas de rupture de stock
+& \multirow{3}{=}{\centering \textbf{Envoie d'une notification en cas de rupture de stock}}
+  & Configurer Power Automate & \multirow{2}{*}{1j} \\
 \cline{3-3}
-& & Développer la modification et suppression d'une commande & \\
-\cline{3-3}
-& & Développer la vue de consultation du stock des matériels et articles & \\
-\cline{3-3}
-& & Implémenter la configuration du seuil minimum par matériel & \\
-\cline{3-3}
-& & Envoyer une notification par power automate si il y a rupture de stock & \\
-\cline{3-3}
-& & Implémenter la recherche multicritère (référence, nom, commande, catégorie) & \\
+& & Implémenter la logique d'envoie de notifications en cas de rupture de stock & \\
+\cline{2-4}
+
+% ── Gestion des commades
+& \centering \textbf{Création d'une commande pour un matériel nouveau ou existant}
+  & \multirow{4}{=}{- Implémenter le CRUD du commande \\ - Implémenter la logique d'accès aux ressources et pages selon le rôle} & \multirow{4}{*}{2j} \\
+\cline{2-2}
+& \centering \textbf{Modification d'une commande} & & \\
+\cline{2-2}
+& \centering \textbf{Suppression d'une commande} & & \\
+\cline{2-2}
+& \centering \textbf{Consultation d'une commande} & & \\
 \cline{2-4}
 
 % ── Gestion des fournisseurs
-& \multirow{4}{=}{\centering \textbf{Gestion des fournisseurs}}
-  & Implémenter le CRUD du fournisseur & \multirow{4}{*}{2j} \\
-\cline{3-3}
-& & Développer la liste des fournisseurs avec recherche & \\
-\cline{3-3}
-& & Implémenter l'export de la liste des fournisseurs en PDF et Excel & \\
-\cline{3-3}
-& & Implémenter l'export de la liste des commandes en PDF et Excel & \\
+& \centering \textbf{Création d'un fournisseur}
+  & \multirow{3}{=}{- Implémenter le CRUD du fournisseur \\ - Implémenter la logique d'accès aux ressources et pages selon le rôle \\ - Développer la logique d'export et de recherche} & \multirow{3}{*}{1j} \\
+\cline{2-2}
+& \centering \textbf{Modification d'un fournisseur} & & \\
+\cline{2-2}
+& \centering \textbf{Suppression d'un fournissur} & & \\
+\cline{2-2}
+& \centering \textbf{Consultation d'un fournisseur} & & \\
+\cline{2-2}
+& \centering \textbf{Exporter en excel ou pdf la liste des fournisseurs} & & \\
+\cline{2-2}
+& \centering \textbf{Recherche multicritère sur les fournisseurs} & & \\
 \cline{2-4}
 
 % ── Demandes d'achat
@@ -455,7 +482,7 @@ Sprint 2, confirmant la complétion de l'ensemble des tâches planifiées.
 \cline{2-4}
 
 % ── Web Scraping
-& \multirow{3}{=}{\centering \textbf{Recherche des matérils via Web scraping}}
+& \multirow{3}{=}{\centering \textbf{Recherche des matériels via Web scraping}}
   & Développer le backend Flask du scraper & \multirow{3}{*}{2j} \\
 \cline{3-3}
 & & Collecter et configurer les sources de scraping (sites cibles) & \\
@@ -480,8 +507,6 @@ Sprint 2, confirmant la complétion de l'ensemble des tâches planifiées.
 \hline
 
 \end{longtable}
-
-\newpage
 
 % ── 4. Implémentation du sprint ──
 \phantomsection
@@ -683,11 +708,10 @@ Sprint 2, confirmant la complétion de l'ensemble des tâches planifiées.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Sprint 2/Spécification de besoins/Use case/Use case Sprint 2 Gérer les demandes d'achats.drawio.png}
+    \includegraphics[width=1\textwidth, height=18cm, keepaspectratio]{Sprint 2/Spécification de besoins/Use case/Use case Sprint 2 Gérer les demandes d'achats.drawio.png}
     \caption{Diagramme de cas d'utilisation — Gérer les demandes d'achats}
     \label{fig:usecase_demandes_achats}
 \end{figure}
-
 \newpage
 
 \hspace{0.5cm} Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe achat et le système lors de la consultation des demandes d'achats en attente :
