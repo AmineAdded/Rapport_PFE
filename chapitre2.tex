@@ -457,6 +457,708 @@ En tant qu'admin, je veux accéder à toutes les fonctionnalités de l'équipe a
 \end{minipage}
 
 \newpage
+% V. Product Backlog
+\phantomsection
+\addcontentsline{toc}{section}{V. Product Backlog}
+{\fontsize{16}{20}\selectfont \textbf{V. Product Backlog}}
+
+\vspace{0.1cm}
+
+\renewcommand{\arraystretch}{1.5}
+\setlength{\LTleft}{-1.5cm}
+\begin{longtable}{|>{\centering\bfseries}m{2.5cm}|>{\centering\bfseries}m{1.2cm}|>{\centering\bfseries}m{3.0cm}|m{7.8cm}|>{\centering\arraybackslash}m{2cm}|}
+
+% ── En-tête première page
+\hline
+\rowcolor{blue!20}
+\textbf{Sprint} & \textbf{Num} & \textbf{User Story} & \centering\textbf{Description} & \textbf{Complexité} \\
+\hline
+\endfirsthead
+
+% ── En-tête pages suivantes
+\hline
+\rowcolor{blue!20}
+\textbf{Sprint} & \textbf{Num} & \textbf{User Story} & \centering\textbf{Description} & \textbf{Complexité} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{\footnotesize\itshape (suite page suivante\ldots)} \\
+\endfoot
+
+\caption{Product Backlog}
+\label{tab:product_backlog}
+\endlastfoot
+
+
+% ══════════════════════════════════════
+% SPRINT 1 — Étude & Environnement
+% ══════════════════════════════════════
+\multirow{11}{=}{\centering\textbf{Sprint 1\\[4pt] Étude \& Environnement}}
+& TS 1 & Application gestion de films
+  & \quad En tant qu'équipe Scrum, nous voulons créer une application de gestion de films avec SQLite puis la migrer vers SQL Server afin de maîtriser le backend ASP.NET, Entity Framework, SSMS et Visual Studio.
+  & Moyenne \\
+\cline{2-5}
+& TS 2 & Découverte Kaggle et PaddleOCR
+  &\quad En tant qu'équipe Scrum, nous voulons découvrir Kaggle et PaddleOCR afin de comprendre le fonctionnement des modèles d'intelligence artificielle et leur intégration dans notre projet.
+  & Haute \\
+\cline{2-5}
+& TS 3 & Analyse interne PaddleOCR
+  &\quad En tant qu'équipe Scrum, nous voulons analyser le fonctionnement interne de PaddleOCR (détection + reconnaissance) afin de comprendre son architecture et optimiser son intégration.
+  & Moyenne \\
+\cline{2-5}
+& TS 4 & Fine-tuning PaddleOCR
+  &\quad En tant qu'équipe Scrum, nous voulons fine-tuner PaddleOCR avec un dataset public afin d'améliorer la précision du modèle pour notre cas d'usage spécifique.
+  & Haute \\
+\cline{2-5}
+& TS 5 & Test modèle PaddleOCR
+  &\quad En tant qu'équipe Scrum, nous voulons tester le modèle personnalisé de PaddleOCR afin d'identifier ses performances et ses limites dans différents scénarios d'utilisation.
+  & Moyenne \\
+\cline{2-5}
+& TS 6 & Application ASP.NET + PaddleOCR
+  & En tant qu'équipe Scrum, nous voulons créer une application avec ASP.NET afin d'afficher les résultats de PaddleOCR dans une interface utilisateur exploitable.
+  & Moyenne \\
+\cline{2-5}
+& TS 7 & Projet architecture Clean
+  &\quad En tant qu'équipe Scrum, nous voulons créer un projet de gestion de produits basé sur l'architecture Clean afin de structurer correctement le projet final et garantir sa maintenabilité et son évolutivité.
+  & Moyenne \\
+\cline{2-5}
+& TS 8 & Maquettes et wireframes
+  &\quad En tant qu'équipe Scrum, nous voulons concevoir les maquettes et les wireframes de toutes les interfaces principales avec Stitch afin de valider le design et l'expérience utilisateur avant le développement.
+  & Haute \\
+\cline{2-5}
+& TS 9 & Apprendre Active Directory
+  &\quad En tant qu'équipe Scrum, nous voulons apprendre Active Directory afin de l'implémenter dans notre application.
+  & Moyenne \\
+\cline{2-5}
+& TS 10 & Installation de l'environnement
+  &\quad En tant qu'équipe Scrum, nous voulons installer Visual Studio 2022 et SSMS 2022 afin de disposer de tous les outils nécessaires au développement du projet.
+  & Moyenne \\
+\cline{2-5}
+& TS 11 & Application Blazor To-Do List
+  &\quad En tant qu'équipe Scrum, nous voulons développer une application Blazor simple de gestion de tâches (To-Do List) afin de découvrir le frontend Blazor et ses composants de base.
+  & Moyenne \\
+\hline
+
+% ══════════════════════════════════════
+% SPRINT 2 — Module Achat
+% ══════════════════════════════════════
+\multirow{49}{=}{\centering\textbf{Sprint 2\\[4pt] Module Achat}}
+& US 1 & Alterner mode sombre / éclairé
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux alterner entre le mode sombre et le mode éclairé afin de personnaliser l'affichage selon mes préférences et le confort visuel.
+  & Haute \\
+\cline{2-5}
+& US 2 & Consulter stock articles d'un matériel
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux consulter le stock de tous les articles d'un matériel précis afin de connaître les quantités disponibles avant de décider d'un réapprovisionnement.
+  & Moyenne \\
+\cline{2-5}
+& US 3 & Consulter stock de tous les matériels
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux consulter le stock de tous les matériels afin de connaître les disponibilités avant de lancer un réapprovisionnement.
+  & Moyenne \\
+\cline{2-5}
+& US 4 & Créer un matériel
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux créer un matériel afin de l'ajouter au catalogue pour qu'il puisse être suivi et commandé.
+  & Moyenne \\
+\cline{2-5}
+& US 5 & Commander un matériel existant
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux commander un matériel existant afin de réapprovisionner le stock ou répondre à une demande interne.
+  & Moyenne \\
+\cline{2-5}
+& US 6 & Commander un nouveau matériel
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux commander un nouveau matériel afin de l'ajouter au catalogue et le mettre à disposition pour de futures commandes.
+  & Moyenne \\
+\cline{2-5}
+& US 7 & Modifier informations d'un matériel
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux modifier les informations d'un matériel afin de mettre à jour ses caractéristiques.
+  & Moyenne \\
+\cline{2-5}
+& US 8 & Modifier informations d'un article
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux modifier les informations d'un article lié à un matériel précis afin de corriger ou mettre à jour son numéro de série.
+  & Moyenne \\
+\cline{2-5}
+& US 9 & Modifier informations d'une commande
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux modifier les informations d'une commande pour mettre à jour les informations erronées.
+  & Moyenne \\
+\cline{2-5}
+& US 10 & Consulter détails d'une commande
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux consulter les détails d'une commande afin de vérifier les informations liées.
+  & Moyenne \\
+\cline{2-5}
+& US 11 & Chercher un matériel
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux chercher un matériel par référence, nom, commande ou catégorie afin de retrouver rapidement les informations souhaitées sans parcourir manuellement tout le catalogue.
+  & Moyenne \\
+\cline{2-5}
+& US 12 & Chercher un article par numéro de série
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux chercher un article par son numéro de série afin de localiser rapidement cet article spécifique dans le stock et consulter ses informations.
+  & Moyenne \\
+\cline{2-5}
+& US 13 & Supprimer une commande
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux supprimer une commande de matériel afin de retirer du système les commandes erronées ou annulées.
+  & Moyenne \\
+\cline{2-5}
+& US 14 & Supprimer un matériel
+  &\quad En tant que membre de l'équipe achat ou Admin, je veux supprimer un matériel afin de retirer du système les matériels erronés.
+  & Moyenne \\
+\cline{2-5}
+& US 15 & Exporter commandes en PDF ou Excel
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux exporter la liste des commandes en PDF ou Excel afin de disposer d'une version imprimable ou partageable pour des réunions, inventaires ou transmissions externes.
+  & Faible \\
+\cline{2-5}
+& US 16 & Créer un fournisseur
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux créer un fournisseur afin de l'ajouter à la base des fournisseurs référencés pour pouvoir lui associer des commandes ultérieurement.
+  & Moyenne \\
+\cline{2-5}
+& US 17 & Supprimer un fournisseur
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux supprimer un fournisseur afin de retirer de la base les fournisseurs obsolètes, inactifs ou avec lesquels nous n'avons plus de relation commerciale.
+  & Moyenne \\
+\cline{2-5}
+& US 18 & Consulter liste des fournisseurs
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux consulter la liste des fournisseurs afin de visualiser rapidement les informations utiles.
+  & Moyenne \\
+\cline{2-5}
+& US 19 & Modifier informations d'un fournisseur
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux modifier les informations d'un fournisseur afin de mettre à jour ses coordonnées.
+  & Moyenne \\
+\cline{2-5}
+& US 20 & Chercher un fournisseur
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux chercher un fournisseur afin de retrouver rapidement ses informations sans avoir à parcourir manuellement toute la liste.
+  & Moyenne \\
+\cline{2-5}
+& US 21 & Exporter fournisseurs en PDF ou Excel
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux exporter la liste des fournisseurs en PDF afin de disposer d'un document imprimable ou partageable pour des réunions, revues fournisseurs ou archivage.
+  & Faible \\
+\cline{2-5}
+& US 22 & Consulter toutes les demandes d'achat
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux consulter tous les demandes d'achats afin de les traiter.
+  & Moyenne \\
+\cline{2-5}
+& US 23 & Joindre fichiers PDF à une demande d'achat
+  &\quad En tant que membre de l'équipe Achat ou Admin, je souhaite joindre des fichiers PDF d'offres à une demande d'achat afin de les soumettre au demandeur (service IT) pour validation.
+  & Moyenne \\
+\cline{2-5}
+& US 24 & Rechercher une demande d'achat
+  &\quad En tant que membre de l'équipe Achat ou Admin, je souhaite rechercher une demande d'achat afin de la retrouver rapidement et d'accéder à ses détails.
+  & Moyenne \\
+\cline{2-5}
+& US 25 & Exporter demandes d'achat en PDF ou Excel
+  &\quad En tant que membre de l'équipe Achat ou Admin, je souhaite exporter les demandes d'achat en PDF ou Excel afin de les partager et garder la traçabilité.
+  & Faible \\
+\cline{2-5}
+& US 26 & Consulter contenu des offres
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux consulter le contenu des offres afin de les vérifier.
+  & Moyenne \\
+\cline{2-5}
+& US 27 & Supprimer une offre
+  &\quad En tant que membre de l'équipe achat ou Admin, je veux supprimer un offre afin de le remplacer par un autre s'il est mis par accident.
+  & Moyenne \\
+\cline{2-5}
+& US 28 & Lancer web scraping sur un produit
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux lancer un web scraping sur un produit afin de faciliter la recherche des offres d'achats.
+  & Moyenne \\
+\cline{2-5}
+& US 29 & Consulter résultats de web scraping
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux consulter les résultats de web scraping afin de préparer des offres d'achats.
+  & Moyenne \\
+\cline{2-5}
+& US 30 & Filtrer résultats scraping par site
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux filtrer les résultats du web scraping par nom de site, plage de prix ou disponibilité afin de comparer les offres d'un fournisseur spécifique sans être distrait par les autres.
+  & Moyenne \\
+\cline{2-5}
+& US 31 & Exporter résultats scraping en CSV
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux exporter les résultats du web scraping dans un fichier CSV afin de les partager avec mon équipe ou les archiver pour un suivi des prix du marché.
+  & Faible \\
+\cline{2-5}
+& US 32 & Consulter les statistiques
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux consulter les statistiques afin de suivre les métriques.
+  & Moyenne \\
+\cline{2-5}
+& US 33 & Filtrer les statistiques par date
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux filtrer les statistiques par date afin de faciliter la consultation des statistiques.
+  & Moyenne \\
+\cline{2-5}
+& US 34 & Configurer seuil minimum d'un matériel
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux configurer le seuil minimum d'un matériel afin de définir à partir de quelle quantité une alerte de réapprovisionnement doit être déclenchée.
+  & Moyenne \\
+\cline{2-5}
+& US 35 & Consulter matériels affectés
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux consulter tous les matériels qui me sont affectés afin de suivre facilement mes équipements.
+  & Moyenne \\
+\cline{2-5}
+& US 36 & Consulter articles affectés pour un matériel
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux consulter tous les articles qui me sont affectés pour un matériel précis afin de suivre précisément l'état de ce matériel.
+  & Moyenne \\
+\cline{2-5}
+& US 37 & Signaler un incident sur un article
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux signaler un incident sur un article afin qu'il soit réparé par l'équipe IT.
+  & Moyenne \\
+\cline{2-5}
+& US 38 & Consulter incidents sur un article
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux consulter les incidents sur un article afin de savoir son état traité ou non.
+  & Moyenne \\
+\cline{2-5}
+& US 39 & Consulter fiche équipement via QR code
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux consulter la fiche d'équipement d'un article via un QR code afin de le consulter via mobile.
+  & Moyenne \\
+\cline{2-5}
+& US 40 & Écrire un commentaire sur un matériel
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux écrire un commentaire sur un matériel donné afin de donner mon avis.
+  & Moyenne \\
+\cline{2-5}
+& US 41 & Supprimer un commentaire
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux supprimer un commentaire afin de retirer mon avis.
+  & Moyenne \\
+\cline{2-5}
+& US 42 & Voir mes commentaires sur un matériel
+  &\quad En tant que membre de l'équipe Achat ou Admin, je veux voir les commentaires que j'ai rédigés sur un matériel.
+  & Moyenne \\
+\hline
+
+% ══════════════════════════════════════
+% SPRINT 3 — Module Employé & Admin
+% ══════════════════════════════════════
+\multirow{4}{=}{\centering\textbf{Sprint 3\\[4pt] Module Employé \& Admin}}
+& US 43 & Alterner mode sombre / éclairé (Employé)
+  &\quad En tant qu'employé, je veux alterner entre le mode sombre et le mode éclairé afin de personnaliser l'affichage selon mes préférences et le confort visuel.
+  & Moyenne \\
+\cline{2-5}
+& US 44 & Consulter matériels affectés (Employé)
+  &\quad En tant qu'employé, je veux consulter tous les matériels qui me sont affectés afin de suivre facilement mes équipements.
+  & Moyenne \\
+\cline{2-5}
+& US 45 & Consulter articles affectés pour un matériel (Employé)
+  &\quad En tant qu'employé, je veux consulter tous les articles qui me sont affectés pour un matériel précis afin de suivre précisément l'état de ce matériel.
+  & Moyenne \\
+\cline{2-5}
+& US 46 & Signaler un incident (Employé)
+  &\quad En tant qu'employé, je veux signaler un incident sur un article afin qu'il soit réparé par l'équipe IT.
+  & Moyenne \\
+\cline{2-5}
+& US 47 & Consulter incidents sur un article (Employé)
+  &\quad En tant qu'employé, je veux consulter les incidents sur un article afin de savoir son état traité ou non.
+  & Moyenne \\
+\cline{2-5}
+& US 48 & Consulter fiche équipement via QR code (Employé)
+  &\quad En tant qu'employé, je veux consulter la fiche d'équipement d'un article via un QR code afin de le consulter via mobile.
+  & Moyenne \\
+\cline{2-5}
+& US 49 & Voir liste des agents IT disponibles
+  &\quad En tant qu'employé, je veux voir la liste des agents IT disponibles afin de choisir avec qui communiquer.
+  & Moyenne \\
+\cline{2-5}
+& US 50 & Envoyer et recevoir messages en temps réel (Employé)
+  &\quad En tant qu'employé, je veux envoyer et recevoir des messages en temps réel afin d'obtenir une assistance rapide du service IT.
+  & Haute \\
+\cline{2-5}
+& US 51 & Savoir si un message a été vu (Employé)
+  &\quad En tant qu'employé, je veux savoir si mon message a été vu afin de savoir si ma demande a été prise en compte.
+  & Moyenne \\
+\cline{2-5}
+& US 52 & Voir quand un agent IT est en train d'écrire
+  &\quad En tant qu'employé, je veux voir quand un agent IT est en train d'écrire afin de savoir qu'une réponse est en cours.
+  & Moyenne \\
+\cline{2-5}
+& US 53 & Voir statut en ligne/hors ligne des agents IT
+  &\quad En tant qu'employé, je veux voir le statut en ligne/hors ligne des agents IT afin de savoir qui est disponible.
+  & Moyenne \\
+\cline{2-5}
+& US 54 & Consulter historique des échanges (Employé)
+  &\quad En tant qu'employé, je veux consulter l'historique de mes échanges afin de retrouver les informations reçues précédemment.
+  & Moyenne \\
+\cline{2-5}
+& US 55 & Voir liste de tous les projets
+  &\quad En tant qu'admin, je veux voir la liste de tous les projets sous forme de tableau afin d'avoir une vue d'ensemble rapide de tous les projets en cours.
+  & Moyenne \\
+\cline{2-5}
+& US 56 & Créer un projet
+  &\quad En tant qu'admin, je veux remplir les champs afin de créer un projet avec toutes les informations nécessaires à son suivi.
+  & Moyenne \\
+\cline{2-5}
+& US 57 & Modifier un projet
+  &\quad En tant qu'admin, je veux cliquer sur le bouton modifier d'un projet ou sur sa ligne dans le tableau afin d'ouvrir le formulaire pré-rempli en sidebar et mettre à jour ses informations.
+  & Moyenne \\
+\cline{2-5}
+& US 58 & Supprimer un projet
+  &\quad En tant qu'admin, je veux cliquer sur le bouton supprimer d'un projet afin d'afficher une modale de confirmation avant la suppression définitive, pour éviter toute suppression accidentelle.
+  & Moyenne \\
+\cline{2-5}
+& US 59 & Consulter matériels affectés à un projet
+  &\quad En tant qu'admin, je veux consulter la liste des matériels affectés à un projet afin de suivre les équipements engagés dans chaque projet et vérifier leur état et date de retour prévue.
+  & Moyenne \\
+\cline{2-5}
+& US 60 & Créer un commentaire sur un matériel (Employé)
+  &\quad En tant qu'employé, je veux créer un commentaire sur un matériel afin de donner mon avis.
+  & Moyenne \\
+\cline{2-5}
+& US 61 & Supprimer un commentaire (Employé)
+  &\quad En tant qu'employé, je veux supprimer un commentaire que j'ai rédigé sur un matériel.
+  & Moyenne \\
+\cline{2-5}
+& US 62 & Consulter mes commentaires (Employé)
+  &\quad En tant qu'employé, je veux consulter les commentaires que j'ai rédigés sur un matériel.
+  & Moyenne \\
+\hline
+
+% ══════════════════════════════════════
+% SPRINT 4 — Module IT
+% ══════════════════════════════════════
+\multirow{1}{=}{\centering\textbf{Sprint 4\\[4pt] Module IT}}
+& US 63 & Rechercher un matériel avant affectation
+  &\quad En tant que membre IT ou Admin, je veux rechercher un matériel par nom ou référence afin de le retrouver rapidement avant de l'affecter.
+  & Moyenne \\
+\cline{2-5}
+& US 64 & Voir articles disponibles d'un matériel
+  &\quad En tant que membre IT ou Admin, je veux voir la liste des articles disponibles d'un matériel afin de choisir précisément lesquels affecter.
+  & Moyenne \\
+\cline{2-5}
+& US 65 & Sélectionner un employé bénéficiaire
+  &\quad En tant que membre IT ou Admin, je veux sélectionner un employé bénéficiaire parmi la liste des employés afin de lui attribuer le matériel choisi.
+  & Moyenne \\
+\cline{2-5}
+& US 66 & Définir date de retour prévue
+  &\quad En tant que membre IT ou Admin, je veux définir une date de retour prévue lors de l'affectation afin de planifier la récupération du matériel.
+  & Moyenne \\
+\cline{2-5}
+& US 67 & Voir résumé de l'affectation avant confirmation
+  &\quad En tant que membre IT ou Admin, je veux voir un résumé de l'affectation avant confirmation afin de vérifier les informations avant de valider.
+  & Moyenne \\
+\cline{2-5}
+& US 68 & Affecter un matériel à un utilisateur
+  &\quad En tant que membre IT ou Admin, je veux pouvoir affecter un matériel à un utilisateur afin de lui fournir les matériels qui a besoin.
+  & Moyenne \\
+\cline{2-5}
+& US 69 & Filtrer bénéficiaires par rôle lors d'affectation
+  &\quad En tant que membre IT ou Admin, je veux filtrer la liste des bénéficiaires par rôle lors d'une affectation de matériel, afin de trouver rapidement la bonne personne sans parcourir toute la liste.
+  & Moyenne \\
+\cline{2-5}
+& US 70 & Consulter liste de tous les employés
+  &\quad En tant que membre IT ou Admin, je veux consulter la liste de tous les employés afin d'avoir une vue globale des utilisateurs du système.
+  & Moyenne \\
+\cline{2-5}
+& US 71 & Voir nombre d'affectations actives par employé
+  &\quad En tant que membre IT ou Admin, je veux voir le nombre d'affectations actives de chaque employé afin d'identifier rapidement qui détient du matériel.
+  & Moyenne \\
+\cline{2-5}
+& US 72 & Consulter toutes les affectations d'un employé
+  &\quad En tant que membre IT ou Admin, je veux consulter toutes les affectations d'un employé sélectionné afin de connaître l'ensemble des matériels qu'il détient.
+  & Moyenne \\
+\cline{2-5}
+& US 73 & Filtrer affectations par statut
+  &\quad En tant que membre IT ou Admin, je veux filtrer les affectations d'un employé par statut Courante ou Terminée afin de distinguer ce qui est encore actif de l'historique.
+  & Moyenne \\
+\cline{2-5}
+& US 74 & Retirer une affectation à un employé
+  &\quad En tant que membre IT ou Admin, je veux retirer une affectation à un employé afin de libérer les articles et les remettre automatiquement en stock disponible.
+  & Moyenne \\
+\cline{2-5}
+& US 75 & Filtrer utilisateurs par rôle
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux filtrer la liste des utilisateurs par rôle afin de faciliter les opérations de révocation.
+  & Moyenne \\
+\cline{2-5}
+& US 76 & Voir employés ayant des incidents actifs
+  &\quad En tant que membre IT ou Admin, je veux voir tous les employés ayant des incidents actifs afin de prioriser mes interventions.
+  & Moyenne \\
+\cline{2-5}
+& US 77 & Consulter matériels d'un employé avec incidents
+  &\quad En tant que membre IT ou Admin, je veux consulter les matériels affectés à un employé ayant des incidents afin de localiser rapidement l'équipement concerné.
+  & Moyenne \\
+\cline{2-5}
+& US 78 & Voir incidents regroupés par article
+  &\quad En tant que membre IT ou Admin, je veux voir les incidents regroupés par article afin d'avoir une vue claire de l'état de chaque équipement physique.
+  & Moyenne \\
+\cline{2-5}
+& US 79 & Filtrer incidents par statut
+  &\quad En tant que membre IT ou Admin, je veux filtrer les incidents par statut actif ou tous afin de me concentrer sur ce qui nécessite une action immédiate.
+  & Moyenne \\
+\cline{2-5}
+& US 80 & Passer un incident en cours
+  &\quad En tant que membre IT ou Admin, je veux passer un incident en cours afin de signaler à l'employé que son problème est pris en charge.
+  & Moyenne \\
+\cline{2-5}
+& US 81 & Marquer incident comme résolu
+  &\quad En tant que membre IT ou Admin, je veux marquer un incident comme résolu avec un commentaire afin de documenter la solution apportée.
+  & Moyenne \\
+\cline{2-5}
+& US 82 & Résoudre tous les incidents d'un article en une action
+  &\quad En tant que membre IT ou Admin, je veux résoudre tous les incidents actifs d'un article en une seule action afin de ne pas répéter la même opération pour chaque incident lorsqu'ils concernent le même article.
+  & Moyenne \\
+\cline{2-5}
+& US 83 & Consulter liste complète des matériels en stock
+  &\quad En tant que membre IT ou Admin, je veux consulter la liste complète des matériels en stock afin d'avoir une vue globale de l'inventaire en temps réel.
+  & Moyenne \\
+\cline{2-5}
+& US 84 & Voir KPI globaux du stock
+  &\quad En tant que membre IT ou Admin, je veux voir les KPI globaux (total matériels, en stock, seuil atteint, rupture) afin d'identifier d'un coup d'œil l'état de santé du stock.
+  & Moyenne \\
+\cline{2-5}
+& US 85 & Rechercher un matériel par nom ou référence
+  &\quad En tant que membre IT ou Admin, je veux rechercher un matériel par nom ou référence ou catégorie afin de le retrouver rapidement sans parcourir toute la liste.
+  & Moyenne \\
+\cline{2-5}
+& US 86 & Configurer seuil minimum d'un matériel (IT)
+  &\quad En tant que membre IT ou Admin, je veux configurer le seuil minimum d'un matériel afin de définir à partir de quelle quantité une alerte de réapprovisionnement doit être déclenchée.
+  & Moyenne \\
+\cline{2-5}
+& US 87 & Exporter stocks au format Excel
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux exporter la liste des stocks au format Excel afin de pouvoir analyser et partager les données d'inventaire en dehors de l'application.
+  & Faible \\
+\cline{2-5}
+& US 88 & Exporter stocks au format PDF ou Excel
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux exporter la liste des stocks au format PDF ou Excel afin de pouvoir analyser et partager les données d'inventaire en dehors de l'application.
+  & Faible \\
+\cline{2-5}
+& US 89 & Envoyer et recevoir messages en temps réel (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux envoyer et recevoir des messages en temps réel afin de communiquer instantanément avec les employés.
+  & Faible \\
+\cline{2-5}
+& US 90 & Savoir si un message a été vu (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux savoir si mon message a été vu afin de confirmer que l'employé en a pris connaissance.
+  & Moyenne \\
+\cline{2-5}
+& US 91 & Voir quand un employé est en train d'écrire
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux voir quand un employé est en train d'écrire afin d'anticiper sa réponse.
+  & Moyenne \\
+\cline{2-5}
+& US 92 & Voir statut en ligne/hors ligne d'un employé
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux voir le statut en ligne/hors ligne d'un employé afin de savoir s'il est disponible.
+  & Moyenne \\
+\cline{2-5}
+& US 93 & Consulter historique des messages (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter l'historique des messages afin de retrouver les échanges précédents.
+  & Moyenne \\
+\cline{2-5}
+& US 94 & Voir liste des projets actifs
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux voir la liste des projets actifs (non terminés) avec leur statut et priorité afin de choisir le projet destinataire du matériel.
+  & Moyenne \\
+\cline{2-5}
+& US 95 & Filtrer projets par nom ou responsable
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux filtrer les projets par nom ou responsable afin de trouver rapidement le projet souhaité.
+  & Moyenne \\
+\cline{2-5}
+& US 96 & Sélectionner matériel et articles à affecter au projet
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux sélectionner un matériel disponible et choisir les articles individuels à affecter afin de contrôler précisément quels équipements physiques sont assignés au projet.
+  & Moyenne \\
+\cline{2-5}
+& US 97 & Résumé en temps réel avant confirmation
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux voir un résumé en temps réel (matériel, articles, projet) afin de vérifier l'affectation avant de la confirmer.
+  & Moyenne \\
+\cline{2-5}
+& US 98 & Voir affectations actives par projet
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux voir la liste des affectations actives par projet afin d'identifier rapidement les équipements à récupérer.
+  & Moyenne \\
+\cline{2-5}
+& US 99 & Révoquer une affectation de projet
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux révoquer une affectation d'un projet afin de récupérer les équipements lorsqu'un projet est terminé ou suspendu.
+  & Moyenne \\
+\cline{2-5}
+& US 100 & Consulter matériels affectés (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter tous les matériels qui me sont affectés afin de suivre facilement mes équipements.
+  & Moyenne \\
+\cline{2-5}
+& US 101 & Consulter articles affectés (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter tous les articles qui me sont affectés pour un matériel précis afin de suivre précisément l'état de ce matériel.
+  & Moyenne \\
+\cline{2-5}
+& US 102 & Signaler incident sur article (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux signaler un incident sur un article afin qu'il soit réparé par l'équipe IT.
+  & Moyenne \\
+\cline{2-5}
+& US 103 & Consulter incidents sur article (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter les incidents sur un article afin de savoir son état traité ou non.
+  & Moyenne \\
+\cline{2-5}
+& US 104 & Consulter fiche équipement via QR code (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter la fiche d'équipement d'un article via un QR code afin de le consulter via mobile.
+  & Moyenne \\
+\cline{2-5}
+& US 105 & Consulter mes demandes d'achat (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter mes demandes d'achat.
+  & Moyenne \\
+\cline{2-5}
+& US 106 & Créer une demande d'achat (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux créer une demande d'achat.
+  & Moyenne \\
+\cline{2-5}
+& US 107 & Consulter détails d'une demande d'achat (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter les détails d'une demande d'achat.
+  & Moyenne \\
+\cline{2-5}
+& US 108 & Supprimer une demande d'achat (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux supprimer une demande d'achat.
+  & Moyenne \\
+\cline{2-5}
+& US 109 & Modifier une demande d'achat (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux modifier une demande d'achat.
+  & Moyenne \\
+\cline{2-5}
+& US 110 & Chercher une demande achat (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux chercher une demande achat.
+  & Moyenne \\
+\cline{2-5}
+& US 111 & Filtrer demandes achat par état (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux filtrer les demandes achat par état.
+  & Moyenne \\
+\cline{2-5}
+& US 112 & Consulter offres attachées à une demande d'achat (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter les offres attachées à une demande d'achat.
+  & Moyenne \\
+\cline{2-5}
+& US 113 & Consulter le PDF de l'offre (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter le pdf de l'offre.
+  & Moyenne \\
+\cline{2-5}
+& US 114 & Écrire un commentaire sur un matériel (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux écrire un commentaire sur un matériel afin de donner mon avis.
+  & Faible \\
+\cline{2-5}
+& US 115 & Supprimer un commentaire (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux supprimer un commentaire.
+  & Faible \\
+\cline{2-5}
+& US 116 & Consulter mes commentaires (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter les commentaires que j'ai rédigé.
+  & Faible \\
+\cline{2-5}
+& US 117 & Consulter les statistiques (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter les statistiques afin de suivre les métriques.
+  & Moyenne \\
+\cline{2-5}
+& US 118 & Filtrer statistiques par date (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux filtrer les statistiques par date afin de faciliter la consultation des statistiques.
+  & Moyenne \\
+\cline{2-5}
+& US 119 & Télécharger statistiques (IT)
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux télécharger les statistiques sous format svg, pdf, csv.
+  & Faible \\
+\hline
+
+% ══════════════════════════════════════
+% SPRINT 5 — Intégration AI & Auth & Déploiement
+% ══════════════════════════════════════
+\multirow{29}{=}{\centering\textbf{Sprint 5\\[4pt] Intégration AI\\[4pt] \& Auth \\[4pt] \& Déploiement}}
+& US 120 & Consulter liste des offres fournisseurs
+  & En tant que membre de l'équipe IT, je veux voir la liste des offres fournisseurs soumises pour une demande d'achat, afin de pouvoir les consulter et comparer avant de faire mon choix.
+  & Moyenne \\
+\cline{2-5}
+& US 121 & Lancer analyse OCR sur PDF d'une offre
+  & En tant que membre de l'équipe IT, je veux lancer une analyse OCR sur le PDF d'une offre, afin d'extraire automatiquement les informations de la facture sans avoir à les lire entièrement.
+  & Haute \\
+\cline{2-5}
+& US 122 & Consulter résultats OCR extraits
+  & En tant que membre de l'équipe IT, je veux consulter les résultats OCR extraits (prix, délai, garantie, frais de livraison, lignes de commande), afin d'avoir une vue structurée des données de chaque offre.
+  & Moyenne \\
+\cline{2-5}
+& US 123 & Persistance des résultats OCR
+  & En tant que membre de l'équipe IT, je veux retrouver les résultats OCR d'une offre déjà analysée lorsque je reviens sur la page, afin de ne pas avoir à relancer l'analyse à chaque visite.
+  & Moyenne \\
+\cline{2-5}
+& US 124 & Corriger manuellement les données OCR
+  & En tant que membre de l'équipe IT, je veux corriger ou compléter manuellement les informations extraites par l'OCR, afin de garantir l'exactitude des données avant de confirmer mon choix.
+  & Moyenne \\
+\cline{2-5}
+& US 125 & Confirmer le choix d'une offre
+  & En tant que membre de l'équipe IT, je veux sélectionner et confirmer une seule offre parmi les propositions reçues, afin d'enregistrer définitivement mon choix dans le système.
+  & Moyenne \\
+\cline{2-5}
+& TS 12 & Transformer OCR en JSON avec Llama 4
+  & En tant qu'équipe Scrum, je dois utiliser le modèle Llama 4 via l'API Groq pour transformer le texte Markdown extrait par Mistral OCR en données JSON structurées, afin de rendre les informations des factures exploitables par l'interface utilisateur.
+  & Haute \\
+\cline{2-5}
+& US 126 & Accéder à un assistant IA
+  & En tant que membre de l'équipe IT, je veux accéder à un assistant IA via un bouton flottant sur la page des offres, afin de pouvoir poser des questions sur les offres sans quitter la page.
+  & Moyenne \\
+\cline{2-5}
+& US 127 & Assistant IA analyse automatique des offres
+  & En tant que membre de l'équipe IT, je veux que l'assistant IA analyse automatiquement les données OCR de toutes les offres disponibles, afin d'obtenir des recommandations basées sur des informations concrètes extraites des factures.
+  & Haute \\
+\cline{2-5}
+& US 128 & Poser des questions à l'assistant IA
+  & En tant que membre de l'équipe IT, je veux pouvoir poser des questions à l'assistant sur les offres (budget, délai, garantie), afin d'obtenir une aide à la décision personnalisée selon mes critères.
+  & Moyenne \\
+\cline{2-5}
+& US 129 & Badge recommandation sur l'offre
+  & En tant que membre de l'équipe IT, je veux que l'offre recommandée par l'assistant soit visuellement marquée d'un badge "RECOMMANDÉ" sur sa carte, afin de l'identifier immédiatement parmi toutes les offres.
+  & Moyenne \\
+\cline{2-5}
+& US 130 & Persistance historique conversation
+  & En tant que membre de l'équipe IT, je veux retrouver l'historique de ma conversation et la recommandation en cours lorsque je reviens sur la page, afin de ne pas perdre le contexte de mes échanges avec l'assistant.
+  & Moyenne \\
+\cline{2-5}
+& US 131 & Suppression automatique après confirmation
+  & En tant que membre de l'équipe IT, je veux que l'historique du chat et la recommandation soient automatiquement supprimés après confirmation de mon choix d'offre, afin de ne pas conserver des données obsolètes.
+  & Moyenne \\
+\cline{2-5}
+& US 132 & Enregistrement du visage
+  & En tant qu'admin, je veux accéder à une page dédiée pour enregistrer mon visage afin de pouvoir utiliser la reconnaissance faciale comme méthode de connexion alternative.
+  & Haute \\
+\cline{2-5}
+& US 133 & Captures multiples du visage
+  & En tant qu'admin, je veux effectuer plusieurs captures de mon visage (5 frames) afin d'obtenir un profil facial moyenné et plus robuste aux variations légères de position.
+  & Moyenne \\
+\cline{2-5}
+& US 134 & Détection visage en temps réel
+  & En tant qu'admin, je veux voir en temps réel si mon visage est bien détecté par la caméra afin de savoir quand je peux lancer la capture.
+  & Haute \\
+\cline{2-5}
+& US 135 & Confirmation avant sauvegarde
+  & En tant qu'admin, je veux confirmer l'enregistrement avant la sauvegarde afin d'éviter d'enregistrer un profil de mauvaise qualité.
+  & Faible \\
+\cline{2-5}
+& US 136 & Authentification par reconnaissance faciale
+  & En tant qu'admin, je veux être authentifié uniquement si mon visage correspond au profil enregistré afin de garantir qu'aucune autre personne ne peut accéder au panneau admin via cette méthode.
+  & Haute \\
+\cline{2-5}
+& US 137 & Réenregistrement du visage
+  & En tant qu'admin, je veux pouvoir réenregistrer mon visage à tout moment afin de mettre à jour mon profil si les conditions de capture initiales étaient mauvaises.
+  & Moyenne \\
+\cline{2-5}
+& US 138 & Consulter commentaires par matériel
+  & En tant que membre de l'équipe IT, je veux consulter tous les commentaires par matériel.
+  & Moyenne \\
+\cline{2-5}
+& US 139 & Supprimer un commentaire
+  & En tant que membre de l'équipe IT, je veux supprimer un commentaire afin d'éliminer les commentaires toxiques ou qui ont un contenu inapproprié.
+  & Moyenne \\
+\cline{2-5}
+& US 140 & Chercher commentaires par matériel
+  & En tant que membre de l'équipe IT, je veux chercher les commentaires par matériel afin de consulter un matériel donné.
+  & Moyenne \\
+\cline{2-5}
+& US 141 & Voir analyse de sentiments
+  & En tant que membre de l'équipe IT, je veux voir le résultat de l'analyse de sentiments sur un matériel.
+  & Moyenne \\
+\cline{2-5}
+& US 142 & Filtrer commentaires par type d'acteur
+  & En tant que membre de l'équipe IT, je veux filtrer les commentaires par type d'acteur (employé, achat, IT) afin de faciliter la recherche.
+  & Moyenne \\
+\cline{2-5}
+& US 143 & Navigation par assistant vocal
+  & En tant qu'utilisateur, je veux naviguer dans l'application avec un assistant vocal afin de faciliter la navigation.
+  & Haute \\
+\cline{2-5}
+& US 144 & Déconnexion
+  & En tant qu'utilisateur, je veux me déconnecter afin de sécuriser mon compte après utilisation.
+  & Faible \\
+\cline{2-5}
+& US 145 & Se souvenir de moi
+  & En tant qu'utilisateur, je veux une option "Se souvenir de moi" afin de rester connecté après fermeture du navigateur.
+  & Moyenne \\
+\cline{2-5}
+& US 146 & Création de compte
+  & En tant qu'utilisateur, je veux créer un compte afin d'accéder à la plateforme.
+  & Moyenne \\
+\cline{2-5}
+& US 147 & Connexion à l'application
+  & En tant qu'utilisateur, je veux me connecter à l'application afin d'accéder à mon espace.
+  & Moyenne \\
+\cline{2-5}
+& TS 13 & Déploiement de l'application
+  & En tant que développeur, nous voulons déployer l'application afin qu'elle soit publique.
+  & Haute \\
+\hline
+
+\end{longtable}
+
+\newpage
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{releases_diagram.png}
