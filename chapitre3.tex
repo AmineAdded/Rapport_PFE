@@ -455,7 +455,7 @@ Sprint 2, confirmant la complétion de l'ensemble des tâches planifiées.
 \cline{2-4}
 
 % ── Web Scraping
-& \multirow{3}{=}{\centering \textbf{Web scraping de matériels}}
+& \multirow{3}{=}{\centering \textbf{Recherche des matérils via Web scraping}}
   & Développer le backend Flask du scraper & \multirow{3}{*}{2j} \\
 \cline{3-3}
 & & Collecter et configurer les sources de scraping (sites cibles) & \\
@@ -469,31 +469,14 @@ Sprint 2, confirmant la complétion de l'ensemble des tâches planifiées.
 & & Implémenter l'export des résultats en CSV & \\
 \cline{2-4}
 
-% ── Matériels affectés / Incidents
-& \multirow{4}{=}{\centering \textbf{Matériels affectés et incidents}}
-  & Développer la vue des matériels et articles affectés & \multirow{4}{*}{2j} \\
-\cline{3-3}
-& & Implémenter le signalement d'un incident sur un article & \\
-\cline{3-3}
-& & Développer la consultation de l'historique des incidents & \\
-\cline{3-3}
-& & Générer et intégrer le QR code pour la fiche d'équipement & \\
-\cline{2-4}
-
 % ── Statistiques
-& \multirow{3}{=}{\centering \textbf{Tableau de bord statistiques}}
+& \multirow{3}{=}{\centering \textbf{Consultation du tableau de bord statistiques}}
   & Intégrer ApexCharts et implémenter les graphes du module Achat & \multirow{3}{*}{1j} \\
 \cline{3-3}
 & & Développer le filtrage des statistiques par période & \\
 \cline{3-3}
 & & Connecter les indicateurs aux données réelles de la base & \\
 \cline{2-4}
-
-% ── Commentaires
-& \multirow{2}{=}{\centering \textbf{Commentaires sur matériels}}
-  & Implémenter la saisie et l'enregistrement d'un commentaire & \multirow{2}{*}{1j} \\
-\cline{3-3}
-& & Développer la consultation et suppression des commentaires & \\
 \hline
 
 \end{longtable}
@@ -689,7 +672,6 @@ Sprint 2, confirmant la complétion de l'ensemble des tâches planifiées.
 \end{figure}
 
 \newpage
-
 % ── f. Gérer les demandes d'achats ──
 \hspace{2cm}{\fontsize{12}{16}\selectfont \textbf{f. \quad Gérer les demandes d'achats}}
 
@@ -728,7 +710,6 @@ Sprint 2, confirmant la complétion de l'ensemble des tâches planifiées.
 %     \label{fig:seq_details_demande}
 % \end{figure}
 
-\newpage
 
 % ── g. Chercher les matériels via web scraping ──
 \hspace{2cm}{\fontsize{12}{16}\selectfont \textbf{g. \quad Chercher les matériels via web scraping}}
@@ -746,8 +727,6 @@ Sprint 2, confirmant la complétion de l'ensemble des tâches planifiées.
     \label{fig:usecase_scraping}
 \end{figure}
 
-\newpage
-
 \hspace{0.5cm} Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe achat et le système lors du filtrage des résultats par site :
 
 \vspace{0.4cm}
@@ -758,7 +737,7 @@ Sprint 2, confirmant la complétion de l'ensemble des tâches planifiées.
     \caption{Diagramme de séquence — Filtrer les résultats par site}
     \label{fig:seq_filtrer_site}
 \end{figure}
-
+\newpage
 \hspace{0.5cm} Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe achat et le système lors de la recherche de matériels via web scraping :
 
 \vspace{0.4cm}
@@ -787,7 +766,6 @@ Sprint 2, confirmant la complétion de l'ensemble des tâches planifiées.
     \label{fig:usecase_materiels}
 \end{figure}
 
-\newpage
 
 \hspace{0.5cm} Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe achat et le système lors de la configuration du seuil minimum d'un matériel :
 
