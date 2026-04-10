@@ -612,7 +612,8 @@ L'application est basée sur un modèle \textbf{client-serveur} avec un frontend
 
 \vspace{0.3cm}
 
-Le frontend est développé avec \textbf{Blazor WebAssembly} et suit une architecture organisée en couches fonctionnelles claires. Cette structure garantit une séparation entre la logique de présentation, la logique métier côté client et les appels aux API backend.
+Le frontend est développé avec \textbf{Blazor} et adopte une architecture \textbf{MVVM (Model-View-ViewModel)}. 
+Cette approche permet une séparation claire entre l’interface utilisateur, la logique de présentation et les services de communication avec le backend.
 
 \vspace{0.3cm}
 
@@ -620,31 +621,32 @@ L'organisation du projet frontend se présente comme suit :
 
 \begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
 
-  \item \textbf{Couche Présentation (Pages/)} : Cette couche regroupe l'ensemble des pages 
-  \texttt{.razor} de l'application, organisées par module fonctionnel. Chaque page est responsable uniquement de l'affichage des données et de 
-  l'interaction avec l'utilisateur.
+  \item \textbf{View (Pages .razor)} : Cette couche correspond aux fichiers 
+  \texttt{.razor}. Elle est responsable uniquement de l’affichage des données et 
+  de l’interaction avec l’utilisateur (UI). Elle ne contient aucune logique métier.
 
-  \item \textbf{Couche Logique (Code-Behind .razor.cs)} : Cette couche contient les fichiers 
-  \texttt{.razor.cs} associés à chaque page. Elle gère la logique de traitement, la validation 
-  des données et la communication avec la couche services, assurant ainsi une séparation 
-  claire entre l'interface et le comportement applicatif.
+  \item \textbf{ViewModel (Code-Behind .razor.cs)} : Cette couche est composée des fichiers 
+  \texttt{.razor.cs} associés aux pages. Elle contient la logique de présentation, 
+  la gestion des états, la validation des données et la communication avec les services. 
+  Elle joue le rôle d’intermédiaire entre la View et les services.
 
-  \item \textbf{Couche Services (Services/)} : Cette couche centralise les appels HTTP vers 
-  les API REST du backend. Chaque entité métier dispose de son propre service dédié, ce qui 
-  garantit une organisation modulaire et facilite la maintenance de l'application.
+  \item \textbf{Services (Services/ + DTOs)} : Cette couche regroupe les services responsables 
+  des appels HTTP vers les API REST du backend ainsi que les \textbf{DTOs} utilisés pour 
+  transporter les données. \textbf{Contrairement au MVVM classique, il n’existe pas de Model côté frontend, 
+  les données étant manipulées via des DTOs.}
 
 \end{itemize}
 
 \vspace{0.3cm}
 
-Cette architecture assure une séparation nette entre la présentation et la logique, facilite la réutilisabilité des composants et simplifie la maintenance de l'application.
+Cette architecture MVVM permet une meilleure séparation des responsabilités, améliore la testabilité du code, facilite la maintenance et favorise la réutilisation des composants.
 
 \vspace{0.4cm}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.75\textwidth]{layered_architecture.png}
-  \caption{Architecture en couche Frontend}
+  \caption{Architecture MVVM Frontend}
 \end{figure}
 
 \phantomsection
