@@ -474,6 +474,12 @@ En tant qu'admin, je veux accéder à toutes les fonctionnalités de l'équipe a
   En tant qu'admin, je veux consulter le journal d'audit de l'application afin de suivre et tracer toutes les actions effectuées par les utilisateurs sur le système.
 \end{tcolorbox}
 \end{minipage}
+\hspace{0.04\textwidth}%
+\begin{minipage}[t]{0.30\textwidth}
+\begin{tcolorbox}[uscard=violet]
+En tant qu'admin, je veux consulter une mémoire intelligente afin d'avoir une connaissance vue globale du système.
+\end{tcolorbox}
+\end{minipage}
 
 \newpage
 % V. Product Backlog
@@ -646,16 +652,15 @@ En tant qu'admin, je veux accéder à toutes les fonctionnalités de l'équipe a
 & US 21 & Consulter un journal d'audit (Admin)
   &\quad En tant qu'administrateur, je veux consulter le journal d'audit de l'application afin de suivre et tracer toutes les actions effectuées par les utilisateurs sur le système.
   & Moyenne \\
+\cline{2-5}
+& US 22 & Consulter une mémoire intelligente (Admin)
+  &\quad En tant qu'administrateur, je veux consulter une mémoire intelligente afin d'avoir une connaissance vue globale du système.
+  & Haute \\
 \hline
-
 % ══════════════════════════════════════
 % SPRINT 3 — Module Achat
 % ══════════════════════════════════════
 \multirow{13}{=}{\centering\textbf{Sprint 3\\[4pt] Module Achat}}
-& US 22 & Alterner mode sombre / éclairé
-  &\quad En tant que membre de l'équipe Achat ou Admin, je veux alterner entre le mode sombre et le mode éclairé afin de personnaliser l'affichage selon mes préférences et le confort visuel.
-  & Haute \\
-\cline{2-5}
 & US 23 & Consulter stock articles d'un matériel
   &\quad En tant que membre de l'équipe Achat ou Admin, je veux consulter le stock de tous les articles d'un matériel précis afin de connaître les quantités disponibles avant de décider d'un réapprovisionnement.
   & Moyenne \\
@@ -823,7 +828,6 @@ En tant qu'admin, je veux accéder à toutes les fonctionnalités de l'équipe a
 & US 64 & Être informé des interruptions du service de scraping (Circuit breaker)
   &\quad En tant que membre de l'équipe Achat ou Admin, je veux être informé des interruptions du service de scraping afin de comprendre le problème.
   & Moyenne \\
-\cline{2-5}
 \hline
 
 % ══════════════════════════════════════
@@ -1066,11 +1070,10 @@ En tant qu'admin, je veux accéder à toutes les fonctionnalités de l'équipe a
   &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter l'historique d'un matériel afin de suivre son état et ses modifications.
   & Moyenne \\
 \hline
-
 % ══════════════════════════════════════
 % SPRINT 5 — Intégration AI & Auth & Déploiement
 % ══════════════════════════════════════
-\multirow{9}{=}{\centering\textbf{Sprint 5\\[4pt] Intégration AI \& Auth \& Déploiement}}
+\multirow{4}{=}{\centering\textbf{Sprint 5\\[4pt] Intégration AI \& Auth \& Déploiement}}
 & US 124 & Consulter liste des offres fournisseurs
   & \quad En tant que membre de l'équipe IT, je veux voir la liste des offres fournisseurs soumises pour une demande d'achat, afin de pouvoir les consulter et comparer avant de faire mon choix.
   & Moyenne \\
@@ -1190,6 +1193,7 @@ En tant qu'admin, je veux accéder à toutes les fonctionnalités de l'équipe a
 
 \end{longtable}
 
+\newpage
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{releases_diagram.png}
