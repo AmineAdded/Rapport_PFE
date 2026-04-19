@@ -623,7 +623,7 @@ Cette section presente les artefacts de conception du quatriéme sprint, compren
 
 \end{itemize}
 
-\textbf{Diagrammes de classe participante :}
+\textbf{Diagrammes de classe conception :}
 
 \vspace{0.2cm}
 Schéma des composants implémentant \textbf{La Consultation des articles d'un matériel affecté à un employé} :
@@ -653,4 +653,129 @@ Schéma des composants implémentant \textbf{L'ajout d'un projet} :
     \label{fig:cp_ajouter_projet}
 \end{figure}
 
+\textbf{Diagrammes de séquence conception :}
 
+\vspace{0.2cm}
+Ce diagramme décrit le workflow système complet de \textbf{Signaler un incident sur un article} côté Frontend et Backend :
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.93\textwidth]{Sprint 2/Conception/Séquence conception/Séquence conception Signaler un incident sur un article Frontend.png}
+    \caption{Diagramme de séquence conception de « Signaler un incident sur un article Frontend »}
+    \label{fig:cp_signaler_incident_frontend}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 2/Conception/Séquence conception/Séquence conception Signaler un incident sur un article Backend.png}
+    \caption{Diagramme de séquence conception de « Signaler un incident sur un article Backend »}
+    \label{fig:cp_signaler_incident_backend}
+\end{figure}
+
+\vspace{0.2cm}
+Ce diagramme de séquence modélise les interactions système pour \textbf{Ajouter un projet} côté Frontend et Backend :
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.93\textwidth]{Sprint 2/Conception/Séquence conception/Séquence conception Ajouter un projet Frontend.png}
+    \caption{Diagramme de séquence conception de « Ajouter un projet Frontend »}
+    \label{fig:cp_ajouter_projet_frontend}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 2/Conception/Séquence conception/Séquence conception Ajouter un projet Backend.png}
+    \caption{Diagramme de séquence conception de « Ajouter un projet Backend »}
+    \label{fig:cp_ajouter_projet_backend}
+\end{figure}
+
+% ── 4.4. La Réalisation ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{{4.4. La Réalisation}}}
+
+\vspace{0.2cm}
+
+Cette section présente les résultats concrets du sprint à travers des captures d'écran de la plateforme, en mettant en évidence les fonctionnalités réalisées ainsi que l'expérience utilisateur obtenue.
+
+\vspace{0.3cm}
+
+La figure suivante illustre l'interface de Signalement d'incident sur un article :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Interface Signaler un incident.png}
+    \caption{Interface de signalement d'incident sur un article}
+    \label{fig:cp_signaler_incident}
+\end{figure}
+
+\vspace{0.2cm}
+
+Aperçu de l'interface de journal d'audit, permettant à l'administrateur de consulter les actions des utilisateurs :
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Interface de journal d'audit pour l'Admin.png}
+    \caption{Interface de journal d'audit}
+    \label{fig:cp_journal_audit}
+\end{figure}
+
+\vspace{0.2cm}
+
+Aperçu de l'interface de mémoire intelligente, permettant à l'administrateur de consulter l'état global du système :
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Interface de mémoire intelligente.png}
+    \caption{Interface de mémoire intelligente}
+    \label{fig:cp_memoire_intelligente}
+\end{figure}
+
+% ── 5. Sprint Review ──
+\phantomsection
+\addcontentsline{toc}{subsection}{III.5 Sprint Review}
+\hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{5. Sprint Review}}
+
+\vspace{0.4cm}
+
+En clôture de ce sprint, une revue a été tenue avec l'équipe AsteelFlash Tunisie afin de :
+
+\begin{enumerate}
+    \item Confirmer l'adéquation des fonctionnalités développées avec les besoins exprimés
+    \item S'assurer du respect des engagements et des délais fixés
+    \item Démontrer les livrables fonctionnels suivants :
+    \begin{itemize}
+        \item Module de consultation des matériels affectés aux employés et des commentaires sur matériel
+        \item Module de signalement et consultation des incidents
+        \item Module de communication en temps réel avec l'équipe IT
+        \item Module de gestion des projets (ajout, modification, suppression)
+        \item Journal d'audit des actions utilisateurs
+        \item Mémoire intelligente du système
+    \end{itemize}
+\end{enumerate}
+
+% ── 6. Sprint Retrospective ──
+\phantomsection
+\addcontentsline{toc}{subsection}{III.6 Sprint Retrospective}
+\hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{6. Sprint Retrospective}}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|m{7cm}|m{7cm}|}
+\hline
+\rowcolor{blue!20}
+\centering\textbf{Ce qui a bien fonctionné} & \centering\arraybackslash\textbf{Ce qui n'est pas bien passé} \\
+\hline
+L'ensemble des tâches planifiées ont été livrées dans les délais prévus.
+& \multirow{2}{=}{\centering Néant} \\
+\cline{1-1}
+La communication en temps réel avec WebSocket a abouti avec succès. & \\
+\hline
+\end{tabular}
+\caption{Rétrospective du Sprint 2}
+\label{tab:retro_sprint2}
+\end{table}
+
+\vspace{0.3cm}
+\phantomsection
+\addcontentsline{toc}{section}{Conclusion}
+{\fontsize{16}{20}\selectfont \textbf{Conclusion}}
+
+\vspace{0.3cm}
+
+Ce chapitre a couvert l'intégralité de la Release 1, structurée en deux sprints complémentaires. Le Sprint 1 a posé les fondations techniques du projet à travers l'étude des technologies et la mise en place de l'environnement de développement. Le Sprint 2 a quant à lui permis de livrer les modules Employé et Admin, intégrant notamment la consultation des matériels affectés aux employés, le signalement des incidents, la communication en temps réel via WebSocket, ainsi que la gestion des projets, le journal d'audit et la consultation du mémoire intelligente pour l'admin afin de suivre l'état global du système. Le chapitre suivant traitera la Release 2, qui englobera le Sprint 3 dédié au Module Achat et le Sprint 4 consacré au Module IT.
