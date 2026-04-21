@@ -56,8 +56,8 @@ La Release 2 est structurée en deux sprints comme illustré ci-dessous :
 % III. SPRINT 2 : MODULE ACHAT
 % ─────────────────────────────────────────
 \phantomsection
-\addcontentsline{toc}{section}{III. Sprint 3 : Module Achat}
-{\fontsize{16}{20}\selectfont \textbf{III. Sprint 3 : Module Achat}}
+\addcontentsline{toc}{section}{II. Sprint 3 : Module Achat}
+{\fontsize{16}{20}\selectfont \textbf{II. Sprint 3 : Module Achat}}
 
 \vspace{0.5cm}
 
@@ -610,7 +610,7 @@ Cette section presente les artefacts de conception du 3éme sprint, comprenant :
 \textbf{Diagrammes de classe conception :}
 
 \vspace{0.2cm}
-Schéma des composants implémentant \textbf{La Communication en temps réel avec l'IT} :
+Schéma des composants implémentant la \textbf{Communication en temps réel avec l'IT} :
 
 \begin{figure}[H]
     \centering
@@ -619,7 +619,7 @@ Schéma des composants implémentant \textbf{La Communication en temps réel ave
     \label{fig:cp_messagerie}
 \end{figure}
 
-Schéma des composants implémentant \textbf{La Consultation des demandes d'achats} :
+Schéma des composants implémentant la \textbf{Consultation des demandes d'achats} :
 
 \begin{figure}[H]
     \centering
@@ -629,7 +629,7 @@ Schéma des composants implémentant \textbf{La Consultation des demandes d'acha
 \end{figure}
 
 \newpage
-Schéma des composants implémentant \textbf{Chercher via WebScraping} :
+Schéma des composants implémentant la \textbf{Recherche via Web Scraping} :
 
 \begin{figure}[H]
     \centering
@@ -729,6 +729,7 @@ En clôture de ce sprint, une revue a été tenue avec l'équipe AsttelFlash Tun
 \end{enumerate}
 
 % ── 6. Sprint Rétrospective ──
+\newpage
 \phantomsection
 \addcontentsline{toc}{subsection}{III.6 Sprint Rétrospective}
 \hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{6. Sprint Rétrospective}}
@@ -750,3 +751,654 @@ L'ensemble des tâches planifiées ont été livrées dans les délais prévus.
 \caption{Rétrospective du Sprint 3}
 \label{tab:retro_sprint3}
 \end{table}
+
+
+% ─────────────────────────────────────────
+% III. SPRINT 4 : MODULE IT
+% ─────────────────────────────────────────
+\phantomsection
+\addcontentsline{toc}{section}{II. Sprint 4 : Module IT}
+{\fontsize{16}{20}\selectfont \textbf{II. Sprint 4 : Module IT}}
+
+\vspace{0.5cm}
+
+% ── 1. Sprint Goal ──
+\phantomsection
+\addcontentsline{toc}{subsection}{III.1 Sprint Goal}
+\hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{1. Sprint Goal}}
+
+\vspace{0.4cm}
+
+Ce sprint est dédié au développement du module IT de l'application AssetFlow.
+L'objectif est de mettre en place les fonctionnalités propres à l'équipe IT :
+affectation et révocation des matériels aux employés et aux projets, gestion des
+incidents signalés, consultation du stock et de l'historique des équipements,
+traitement des demandes d'achat, gestion des commentaires, messagerie en temps
+réel avec les employés, ainsi que la consultation d'un tableau de bord de
+statistiques. L'ensemble de ces fonctionnalités opère en temps réel afin de
+garantir une gestion réactive et synchronisée des ressources..
+
+\vspace{0.6cm}
+
+% ── 2. Journal Visuel du Sprint ──
+\phantomsection
+\addcontentsline{toc}{subsection}{III.2 Journal Visuel du Sprint}
+\hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{2. Journal Visuel du Sprint}}
+
+\vspace{0.4cm}
+
+La capture ci-dessous illustre l'état du backlog Jira à l'issue du
+Sprint 4, confirmant la complétion de l'ensemble des tâches planifiées.
+
+\vspace{0.3cm}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{jira_sprint4.png}
+\caption{Backlog Jira — Sprint 4}
+\label{fig:jira_sprint4}
+\end{figure}
+
+% ── 3. Sprint Backlog ──
+\phantomsection
+\addcontentsline{toc}{subsection}{III.3 Sprint Backlog}
+\hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{3. Sprint Backlog}}
+
+\vspace{0.4cm}
+
+Le tableau ci-dessous présente le Backlog du Sprint 4 :
+
+\vspace{0.4cm}
+
+\renewcommand{\arraystretch}{1.4}
+\setlength{\LTleft}{-0.2cm}
+\begin{longtable}{|>{\centering\bfseries}m{1.6cm}|>{\centering\bfseries}m{3.5cm}|m{8.5cm}|>{\centering\arraybackslash}m{1.2cm}|}
+
+% ── En-tête première page
+\hline
+\rowcolor{blue!20}
+\multicolumn{2}{|c|}{\textbf{User Stories}} & \centering\textbf{Les tâches} & \textbf{Durée} \\
+\hline
+\endfirsthead
+
+% ── En-tête pages suivantes
+\hline
+\rowcolor{blue!20}
+\multicolumn{2}{|c|}{\textbf{User Stories}} & \centering\textbf{Les tâches} & \textbf{Durée} \\
+\hline
+\endhead
+
+% ── Pied de page intermédiaire
+\hline
+\multicolumn{4}{r}{\footnotesize\itshape (suite page suivante\ldots)} \\
+\endfoot
+
+% ── Pied de page finale + légende
+\caption{Sprint Backlog — Sprint 4}
+\label{tab:backlog_sprint4}
+\endlastfoot
+
+% ── Affectation matériels (employés + projets)
+\multirow{6}{=}{\textbf{Sprint 4}}
+& \multirow{6}{=}{\centering \textbf{Affectation de matériels à un employé ou un projet}}
+  & Développer la page d'affectation avec recherche multicritère des matériels & \multirow{6}{*}{7j} \\
+\cline{3-3}
+& & Implémenter la vue des articles disponibles d'un matériel sélectionné & \\
+\cline{3-3}
+& & Développer la sélection d'un employé bénéficiaire avec filtre par rôle et d'un projet avec filtre par nom ou responsable & \\
+\cline{3-3}
+& & Implémenter la définition de la date de retour prévue & \\
+\cline{3-3}
+& & Développer le résumé en temps réel avant confirmation de l'affectation & \\
+\cline{3-3}
+& & Implémenter la logique backend d'affectation à un employé ou un projet avec mise à jour du stock en temps réel & \\
+\cline{2-4}
+
+% ── Révocation (employés + projets)
+& \multirow{5}{=}{\centering \textbf{Révocation de matériels à un employé ou un projet}}
+  & Développer la liste des employés et des projets avec leurs affectations actives & \multirow{5}{*}{6j} \\
+\cline{3-3}
+& & Implémenter la consultation des affectations d'un employé ou d'un projet avec filtre par statut & \\
+\cline{3-3}
+& & Développer la logique de révocation avec remise en stock automatique pour un employé ou un projet & \\
+\cline{3-3}
+& & Implémenter les notifications de retour de matériel expiré ou en cours d'expiration & \\
+\cline{3-3}
+& & Implémenter le filtre des utilisateurs par rôle et les projets par nom pour faciliter la révocation & \\
+\cline{2-4}
+
+% ── Gestion des incidents
+& \multirow{6}{=}{\centering \textbf{Gestion des incidents}}
+  & Développer la vue des employés ayant des incidents actifs & \multirow{6}{*}{3j} \\
+\cline{3-3}
+& & Implémenter la consultation des matériels d'un employé concerné par des incidents & \\
+\cline{3-3}
+& & Développer l'affichage des incidents regroupés par article avec filtre par statut & \\
+\cline{3-3}
+& & Implémenter le passage d'un incident en cours et la résolution avec commentaire & \\
+\cline{3-3}
+& & Développer la résolution globale de tous les incidents actifs d'un article en une action & \\
+\cline{3-3}
+& & Implémenter la logique backend de gestion des statuts d'incidents en temps réel & \\
+\cline{2-4}
+
+% ── Consultation du stock
+& \multirow{5}{=}{\centering \textbf{Consultation du stock}}
+  & Développer la page de consultation du stock avec KPI globaux & \multirow{5}{*}{2j} \\
+\cline{3-3}
+& & Implémenter la recherche d'un matériel par nom, référence ou catégorie & \\
+\cline{3-3}
+& & Développer la configuration du seuil minimum d'un matériel & \\
+\cline{3-3}
+& & Implémenter l'export de la liste des stocks en format PDF et Excel & \\
+\cline{3-3}
+& & Connecter les indicateurs de stock aux données réelles en temps réel & \\
+\cline{2-4}
+
+% ── Demandes d'achat (IT)
+& \multirow{8}{=}{\centering \textbf{Gestion des demandes d'achat}}
+  & Développer la vue des demandes d'achat avec filtre par état et recherche & \multirow{8}{*}{2j} \\
+\cline{3-3}
+& & Implémenter le CRUD des demandes d'achat (création, modification, suppression) & \\
+\cline{3-3}
+& & Développer la consultation des détails d'une demande d'achat & \\
+\cline{3-3}
+& & Implémenter la consultation des offres attachées et la visualisation du PDF de l'offre & \\
+\cline{3-3}
+& & Implémenter la logique backend de gestion des demandes d'achat selon le rôle & \\
+\cline{2-4}
+
+% ── Messagerie en temps réel
+& \multirow{2}{=}{\centering \textbf{Messagerie en temps réel avec les employés}}
+  & Développer l'interface de messagerie avec envoi et réception de messages en temps réel & \multirow{2}{*}{2j} \\
+\cline{3-3}
+& & Implémenter les accusés de lecture (message vu) & \\
+\cline{3-3}
+& & Développer l'indicateur de saisie en cours et le statut en ligne/hors ligne & \\
+\cline{3-3}
+& & Implémenter la consultation de l'historique des messages & \\
+\cline{3-3}
+& & Configurer le backend WebSocket pour la communication en temps réel & \\
+\cline{2-4}
+
+% ── Gestion des commentaires
+& \multirow{3}{=}{\centering \textbf{Gestion des commentaires sur les matériels}}
+  & Développer la fonctionnalité d'ajout de commentaire sur un matériel & \multirow{3}{*}{1j} \\
+\cline{3-3}
+& & Implémenter la consultation et la suppression des commentaires rédigés & \\
+\cline{3-3}
+& & Implémenter la logique backend de gestion des commentaires & \\
+\cline{2-4}
+
+% ── Statistiques
+& \multirow{4}{=}{\centering \textbf{Consultation des statistiques}}
+  & Intégrer ApexCharts et implémenter les graphes du module IT & \multirow{4}{*}{2j} \\
+\cline{3-3}
+& & Développer le filtrage des statistiques par période & \\
+\cline{3-3}
+& & Implémenter le téléchargement des statistiques en SVG, PDF et CSV & \\
+\cline{3-3}
+& & Connecter les indicateurs aux données réelles de la base & \\
+\cline{2-4}
+
+% ── Historique et QR Code
+& \multirow{3}{=}{\centering \textbf{Historique d'un matériel et QR Code}}
+  & Développer la page de consultation de l'historique complet d'un matériel & \multirow{3}{*}{2j} \\
+\cline{3-3}
+& & Implémenter la consultation des matériels et articles affectés à l'IT & \\
+\cline{3-3}
+& & Développer la signalisation et consultation d'incidents sur un article affecté & \\
+\cline{3-3}
+& & Implémenter la consultation de la fiche équipement via QR Code (mobile) & \\
+\cline{2-4}
+\hline
+
+\end{longtable}
+
+% ── 4. Implémentation du sprint ──
+\phantomsection
+\addcontentsline{toc}{subsection}{III.4 Implémentation du sprint}
+\hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{4. Implémentation du sprint}}
+
+\vspace{0.4cm}
+
+% ── 4.1. Expression des besoins ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{{4.1.\quad Expression des besoins}}}
+
+\vspace{0.4cm}
+
+Cette section détaille les livrables fonctionnels de notre 4éme sprint. Nous avons produit un diagramme des cas d'utilisation (DCU) accompagné de ses diagrammes de séquence système correspondants.
+
+\vspace{0.3cm}
+
+Ce document synthétise les exigences fonctionnelles pour le sprint 4, servant de référence claire à l'équipe de développement. Il inclut \textbf{un diagramme des cas d'utilisation} illustrant les interactions entre les acteurs (utilisateurs, systèmes) et les fonctionnalités principales :
+
+\vspace{0.5cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 4/Spécification de besoins/Use case/Use case Sprint 4.drawio.png}
+    \caption{Diagramme de cas d'utilisation — Sprint 4}
+    \label{fig:usecase_sprint4}
+\end{figure}
+
+% ── a. Consulter les affectations des matériels ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{a. \quad Consulter les affectations des matériels}}
+
+\vspace{0.4cm}
+
+La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Consulter les affectations des matériels}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
+
+\vspace{0.5cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Spécification de besoins/Use case/Use case Sprint 4 Consulter les affectations des matériels.drawio.png}
+    \caption{Diagramme de cas d'utilisation — Consulter les affectations des matériels}
+    \label{fig:usecase_affectations}
+\end{figure}
+
+Le diagramme de séquence ci-dessous décrit les interactions entre l'IT et le système lors de la consultation des affectations d'un matériel :
+
+\vspace{0.4cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 4/Spécification de besoins/Séquence/Diagramme de séq Consulter les affectations des matériels .drawio.png}
+    \caption{Diagramme de séquence — Consulter les affectations des matériels}
+    \label{fig:seq_affectations}
+\end{figure}
+
+\vspace{0.4cm}
+
+Le diagramme de séquence ci-dessous décrit les interactions entre l'IT et le système lors de la révocation des affectations d'un matériel à un utilisateur :
+
+\vspace{0.4cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 4/Spécification de besoins/Séquence/Diagramme de séq Révoquer une affectation d'un matériel à un utilisateur .drawio.png}
+    \caption{Diagramme de séquence — Révoquer une affectation d'un matériel à un utilisateur}
+    \label{fig:seq_revocation}
+\end{figure}
+
+% ── b. Assigner des matériels ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{b. \quad Assigner des matériels}}
+
+\vspace{0.4cm}
+
+La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Assigner des matériels}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
+
+\vspace{0.5cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Spécification de besoins/Use case/Use case Sprint 4 Assigner des matériels.drawio.png}
+    \caption{Diagramme de cas d'utilisation — Assigner des matériels}
+    \label{fig:usecase_assignation}
+\end{figure}
+
+\vspace{0.4cm}
+
+Le diagramme de séquence ci-dessous décrit les interactions entre l'IT et le système lors de l'affectation d'un matériel à un projet :
+
+\vspace{0.4cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Sprint 4/Spécification de besoins/Séquence/Diagramme de séq Affecter des matériels à des projets.drawio.png}
+    \caption{Diagramme de séquence — Affecter des matériels à des projets}
+    \label{fig:seq_affectation_projet}
+\end{figure}
+
+% ── c. Gérer les incidents ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{c. \quad Gérer les incidents}}
+
+\vspace{0.4cm}
+
+La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Gérer les incidents}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
+
+\vspace{0.5cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Spécification de besoins/Use case/Use case Sprint 4 Gérer les incidents.drawio.png}
+    \caption{Diagramme de cas d'utilisation — Gérer les incidents}
+    \label{fig:usecase_gestion_incidents}
+\end{figure}
+
+\vspace{0.4cm}
+
+Le diagramme de séquence ci-dessous décrit les interactions entre l'IT et le système lors du traitement d'un incident sur un article :
+
+\vspace{0.4cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Spécification de besoins/Séquence/Diagramme de séq Traiter l'incident sur un article.drawio.png}
+    \caption{Diagramme de séquence — Traiter l'incident sur un article}
+    \label{fig:seq_traitement_incident}
+\end{figure}
+
+% ── d. Gérer les demandes d'achats ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{d. \quad Gérer les demandes d'achats}}
+
+\vspace{0.4cm}
+
+La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Gérer les demandes d'achats}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
+
+\vspace{0.5cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Spécification de besoins/Use case/Use Case Gérer les demandes d'achats.drawio.png}
+    \caption{Diagramme de cas d'utilisation — Gérer les demandes d'achats}
+    \label{fig:usecase_gestion_demandes_achats}
+\end{figure}
+
+\vspace{0.4cm}
+
+Le diagramme de séquence ci-dessous décrit les interactions entre l'IT et le système lors du création d'une demande d'achat :
+
+\vspace{0.4cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Spécification de besoins/Séquence/Diagramme de séq Créer une demande d'achat.drawio.png}
+    \caption{Diagramme de séquence — Créer une demande d'achat}
+    \label{fig:seq_creation_demande_achat}
+\end{figure}
+
+\vspace{0.4cm}
+
+Le diagramme de séquence ci-dessous décrit les interactions entre l'IT et le système lors du consultation des offres d'une demande d'achat :
+
+\vspace{0.4cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Spécification de besoins/Séquence/Diagramme de séq Consulter les offres d'une demande d'achat .drawio.png}
+    \caption{Diagramme de séquence — Consulter les offres d'une demande d'achat}
+    \label{fig:seq_consultation_offres}
+\end{figure}
+
+% ── e. Consulter le stock ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{e. \quad Consulter le stock}}
+
+\vspace{0.4cm}
+
+La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Consulter le stock}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
+
+\vspace{0.5cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Spécification de besoins/Use case/Use case Sprint 4 Consulter le stock.drawio.png}
+    \caption{Diagramme de cas d'utilisation — Consulter le stock}
+    \label{fig:usecase_consultation_stock}
+\end{figure}
+
+% ── 4.2. Analyse ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{{4.2.\quad Analyse}}}
+
+\vspace{0.4cm}
+\textbf{Modèle du domaine :}
+
+\vspace{0.2cm}
+
+Le modèle du domaine ci-dessous formalise les concepts métiers clés et leurs relations, offrant une représentation structurée de l'écosystème fonctionnel de la plateforme :
+
+\vspace{0.4cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth, keepaspectratio]{Sprint 4/Analyse/Diagramme modèle de domaine sprint 4(IT).drawio.png}
+    \caption{Modèle du domaine conception de sprint 4}
+    \label{fig:modele-domaine-sprint4}
+\end{figure}
+
+% Classe participantes
+\textbf{Diagrammes de classe participante :}
+
+\vspace{0.2cm}
+
+Les diagrammes de classes participantes ci-dessous modélisent les composants essentiels impliqués dans chacune des fonctionnalités du sprint 4 :
+
+\vspace{0.4cm}
+
+\noindent Représentation des composants impliqués dans la \textbf{Révocation d'affectation d'un matériel à un utilisateur} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Analyse/Diagramme de classe participante Révoquer une affectation d'un matériel à un utilisateur.drawio.png}
+    \caption{Diagramme de classe participante de « Révoquer une affectation d'un matériel à un utilisateur »}
+    \label{fig:cp_revocation}
+\end{figure}
+
+\noindent Représentation des composants impliqués dans l'\textbf{Affectation des matériels à un projet} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Analyse/Diagramme de classe participante Affecter des matériels à des projets.drawio.png}
+    \caption{Diagramme de classe participante de « Affecter des matériels à un projet »}
+    \label{fig:cp_affectation}
+\end{figure}
+
+\noindent Représentation des composants impliqués dans le \textbf{Traitement d'un incident sur un article} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Analyse/Diagramme de classe participante Traiter l'incident sur un article.drawio.png}
+    \caption{Diagramme de classe participante de « Traiter un incident sur un article »}
+    \label{fig:cp_incident}
+\end{figure}
+
+\noindent Représentation des composants impliqués dans la \textbf{Création d'une demande d'achat} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Analyse/Diagramme de classe participante Créer une demande d'achat.drawio.png}
+    \caption{Diagramme de classe participante de « Création d'une demande d'achat »}
+    \label{fig:cp_creneation_demande}
+\end{figure}
+
+
+% % ── 4.3. Conception ──
+\hspace{0.5cm}{\fontsize{12}{16}\selectfont \textbf{{4.3. Conception}}}
+
+\vspace{0.4cm}
+Cette section presente les artefacts de conception du 4éme sprint, comprenant :
+
+\begin{itemize}[leftmargin=1cm, itemsep=4pt, label=\textbullet]
+
+  \item Les diagrammes de classes conception.
+
+  \item Les diagrammes de sequence conception.
+
+\end{itemize}
+
+\textbf{Diagrammes de classe conception :}
+
+\vspace{0.2cm}
+Schéma des composants implémentant la \textbf{Révocation d'une affectation d'un matériel à un utilisateur} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Conception/Classe conception/Diagramme de classe conception Révoquer une affectation d'un matériel à un utilisateur.drawio.png}
+    \caption{Diagramme de classe conception de « Révoquer une affectation d'un matériel à un utilisateur »}
+    \label{fig:cp_revocation}
+\end{figure}
+
+Schéma des composants implémentant l'\textbf{Affectation des matériels à un projet} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Conception/Classe conception/Diagramme de classe conception Affecter des matériels à des projets.drawio.png}
+    \caption{Diagramme de classe conception de « Affecter des matériels à un projet »}
+    \label{fig:cp_affectation}
+\end{figure}
+
+Schéma des composants implémentant le \textbf{Traitement d'un incident sur un article} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Conception/Classe conception/Diagramme de classe conception Traiter l'incident sur un article.drawio.png}
+    \caption{Diagramme de classe conception de « Traiter un incident sur un article »}
+    \label{fig:cp_incident}
+\end{figure}
+
+Schéma des composants implémentant la \textbf{Création d'une demande d'achat}:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Conception/Classe conception/Diagramme de classe conception Créer une demande achat.drawio.png}
+    \caption{Diagramme de classe conception de « Créer une demande d'achat »}
+    \label{fig:cp_creation_demande}
+\end{figure}
+
+\textbf{Diagrammes de séquence conception :}
+
+\vspace{0.2cm}
+
+Ce diagramme décrit le workflow système complet de \textbf{Affecter des matériels à un projet} côté Frontend et Backend :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.93\textwidth]{Sprint 4/Conception/Séquence conception/Séquence conception Affecter des matériels à des projets Frontend.png}
+    \caption{Diagramme de séquence conception de « Affecter des matériels à un projet Frontend »}
+    \label{fig:cp_affectation_frontend}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Conception/Séquence conception/Séquencee conception Affecter des matériels à des projets Backend.png}
+    \caption{Diagramme de séquence conception de « Affecter des matériels à un projet Backend »}
+    \label{fig:cp_affectation_backend}
+\end{figure}
+
+Ce diagramme décrit le workflow système complet de \textbf{Créer une demande d'achat} côté Frontend et Backend :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.93\textwidth]{Sprint 4/Conception/Séquence conception/Séquence conception Créer une demande achat Frontend.png}
+    \caption{Diagramme de séquence conception de « Créer une demande d'achat Frontend »}
+    \label{fig:cp_creation_demande_frontend}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 4/Conception/Séquence conception/Séquence conception Créer une demande achat Backend.png}
+    \caption{Diagramme de séquence conception de « Créer une demande d'achat Backend »}
+    \label{fig:cp_creation_demande_backend}
+\end{figure}
+
+% ── 4.4. La Réalisation ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{{4.4. La Réalisation}}}
+
+\vspace{0.2cm}
+
+Cette section présente les résultats concrets du sprint 4 à travers des captures d'écran de la plateforme, en mettant en évidence les fonctionnalités réalisées ainsi que l'expérience utilisateur obtenue.
+
+\vspace{0.3cm}
+
+La figure suivante illustre l'interface de Révocation d'affectation d'un matériel à un utilisateur, permettant à l'équipe IT de révoquer une affectation d'un matériel à un utilisateur :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Interface de révocation d'un matériel à un utilisateur.png}
+    \caption{Interface de révocation d'affectation}
+    \label{fig:cp_revocation}
+\end{figure}
+
+\vspace{0.2cm}
+
+Aperçu de l'interface d'affectation des matériels à un projet, permettant à l'équipe IT d'affecter des matériels à un projet :
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Interface de Affecter un matériel à un projet.png}
+    \caption{Interface d'affectation des matériels à un projet}
+    \label{fig:cp_affectation}
+\end{figure}
+
+\vspace{0.2cm}
+
+Aperçu de l'interface de traitement d'un incident sur un article, permettant à l'équipe IT de traiter les incidents signalés sur les articles affectés :
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Interface de traitement d'un incident sur un article.png}
+    \caption{Interface de traitement d'un incident sur un article}
+    \label{fig:cp_traitement_incident}
+\end{figure}
+
+Aperçu de l'interface de création d'une demande d'achat, permettant à l'équipe IT de créer une demande d'achat :
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Interface de création de demande d'achat.png}
+    \caption{Interface de création d'une demande d'achat}
+    \label{fig:cp_creation_demande}
+\end{figure}
+
+% ── 5. Sprint Review ──
+\phantomsection
+\addcontentsline{toc}{subsection}{IV.5 Sprint Review}
+\hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{5. Sprint Review}}
+
+\vspace{0.4cm}
+
+En clôture de ce sprint, une revue a été tenue avec l'équipe AsttelFlash Tunisie afin de :
+
+\begin{enumerate}
+    \item Confirmer l'adéquation des fonctionnalités développées avec les attentes de l'équipe IT
+    \item Vérifier le respect des délais et la complétude des livrables planifiés
+    \item Démontrer les livrables fonctionnels suivants :
+    \begin{itemize}
+        \item Module d'assignation des matériels aux employés et aux projets
+        \item Module de consultation des affectations des matériels avec révocation et notifications pour les affectations expirés ou en cours d'expiration
+        \item Module de gestion des incidents signalés sur les équipements
+        \item Module de gestion des demandes d'achats
+        \item Module de communication en temps réel avec les employés
+        \item Module de consultation du stock et de l'historique d'un matériel
+        \item Module de gestion des commentaires sur un matériel
+        \item Module de consultation des statistiques du module IT
+    \end{itemize}
+\end{enumerate}
+
+% ── 6. Sprint Rétrospective ──
+\newpage
+\phantomsection
+\addcontentsline{toc}{subsection}{III.6 Sprint Rétrospective}
+\hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{6. Sprint Rétrospective}}
+
+\vspace{0.4cm}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|m{7cm}|m{7cm}|}
+\hline
+\rowcolor{blue!20}
+\centering\textbf{Ce qui a bien fonctionné} & \centering\arraybackslash\textbf{Ce qui n'est pas bien passé} \\
+\hline
+L'ensemble des tâches planifiées ont été livrées dans les délais prévus.
+& \centering\arraybackslash Néant. \\
+\hline
+\end{tabular}
+\caption{Rétrospective du Sprint 4}
+\label{tab:retro_sprint4}
+\end{table}
+
+\vspace{0.3cm}
+\phantomsection
+\addcontentsline{toc}{section}{Conclusion}
+{\fontsize{16}{20}\selectfont \textbf{Conclusion}}
+
+\vspace{0.3cm}
+
+Ce chapitre a couvert la Release 2 de l'application AssetFlow, structurée en deux
+sprints dédiés à la gestion interne. Le Sprint 3 a livré le module Achat avec la
+gestion des matériels, des fournisseurs, des demandes d'achat, du web scraping et
+de la messagerie en temps réel avec l'équipe IT. Le Sprint 4 a complété la release
+avec le module IT, couvrant l'assignation et la révocation des matériels, la gestion
+des incidents, du stock, des commentaires et des statistiques. Le chapitre suivant
+sera consacré au Sprint 5, dédié à l'intégration de l'intelligence artificielle,
+l'authentification et le déploiement final de l'application.
