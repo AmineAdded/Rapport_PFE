@@ -1,0 +1,658 @@
+\newpage
+\thispagestyle{plain}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapitre 4 : Release 3 - Décision \& Maîtrise}
+\markboth{Chapitre 4 : Release 3 - Décision \& Maîtrise}{}
+\setstretch{1.5}
+
+\begin{center}
+{\fontsize{20}{24}\selectfont \textbf{Chapitre 4}}
+\end{center}
+\begin{center}
+\rule{\textwidth}{0.4pt}
+\end{center}
+\begin{center}
+{\fontsize{20}{24}\selectfont \textbf{Release 3 - Décision \& Maîtrise}}
+\end{center}
+\vspace{1cm}
+
+% ─────────────────────────────────────────
+% INTRODUCTION
+% ─────────────────────────────────────────
+\phantomsection
+\addcontentsline{toc}{section}{Introduction}
+{\fontsize{16}{20}\selectfont \textbf{Introduction}}
+
+\vspace{0.4cm}
+
+Décider et maîtriser : tels sont les deux piliers de ce dernier chapitre. Ce chapitre
+couvre la troisième et dernière release du projet AssetFlow, intitulée
+\textbf{« Décision \& Maîtrise »}. Grâce au Sprint 5, nous transformons l'application
+en un système intelligent avec l'intégration ai et sécurisé avec la reconnaissance faciale. Le tout est couronné
+par le déploiement final de la plateforme chez AsteelFlash Tunisie.
+
+\vspace{0.6cm}
+
+% ─────────────────────────────────────────
+% I. ORGANISATION DES SPRINTS
+% ─────────────────────────────────────────
+\phantomsection
+\addcontentsline{toc}{section}{I. Organisation des sprints}
+{\fontsize{16}{20}\selectfont \textbf{I. Organisation des sprints}}
+
+\vspace{0.4cm}
+
+La Release 3 est structurée en un seul sprint comme illustré ci-dessous :
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.39\textwidth]{release3_diagram.png}
+\caption{Organisation de la Release 3}
+\label{fig:release3}
+\end{figure}
+
+\newpage
+% ─────────────────────────────────────────
+% III. SPRINT 5 : INTÉGRATION DE L'INTELLIGENCE ARTIFICIELLE, AUTHENTIFICATION ET DÉPLOIEMENT
+% ─────────────────────────────────────────
+\phantomsection
+\addcontentsline{toc}{section}{II. Sprint 5 : Intégration de l'intelligence artificielle, authentification et déploiement}
+{\fontsize{16}{20}\selectfont \textbf{II. Sprint 5 : Intégration de l'intelligence artificielle, authentification et déploiement}}
+
+\vspace{0.5cm}
+
+% ── 1. Sprint Goal ──
+\phantomsection
+\addcontentsline{toc}{subsection}{III.1 Sprint Goal}
+\hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{1. Sprint Goal}}
+
+\vspace{0.4cm}
+
+Ce sprint vise à doter l'application AssetFlow d'une dimension intelligente et sécurisée
+en intégrant : une extraction automatique des données des offres fournisseurs par OCR,
+un assistant IA d'aide à la prise de décision, ainsi qu'une analyse des sentiments sur
+les commentaires des matériels. Le sprint couvre également la mise en place de
+l'authentification par reconnaissance faciale pour l'admin et du système de connexion classique,
+ainsi que le déploiement final de la plateforme en production.
+
+\vspace{0.6cm}
+
+% ── 2. Journal Visuel du Sprint ──
+\phantomsection
+\addcontentsline{toc}{subsection}{III.2 Journal Visuel du Sprint}
+\hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{2. Journal Visuel du Sprint}}
+
+\vspace{0.4cm}
+
+La capture ci-dessous illustre l'état du backlog Jira à l'issue du
+Sprint 5, confirmant la complétion de l'ensemble des tâches planifiées.
+
+\vspace{0.3cm}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{jira_sprint5.png}
+\caption{Backlog Jira — Sprint 5}
+\label{fig:jira_sprint5}
+\end{figure}
+
+% ── 3. Sprint Backlog ──
+\phantomsection
+\addcontentsline{toc}{subsection}{III.3 Sprint Backlog}
+\hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{3. Sprint Backlog}}
+
+\vspace{0.4cm}
+
+Le tableau ci-dessous présente le Backlog du Sprint 5 :
+
+\vspace{0.4cm}
+
+\renewcommand{\arraystretch}{1.4}
+\setlength{\LTleft}{-0.2cm}
+\begin{longtable}{|>{\centering\bfseries}m{1.6cm}|>{\centering\bfseries}m{3.5cm}|m{8.5cm}|>{\centering\arraybackslash}m{1.2cm}|}
+
+% ── En-tête première page
+\hline
+\rowcolor{blue!20}
+\multicolumn{2}{|c|}{\textbf{User Stories}} & \centering\textbf{Les tâches} & \textbf{Durée} \\
+\hline
+\endfirsthead
+
+% ── En-tête pages suivantes
+\hline
+\rowcolor{blue!20}
+\multicolumn{2}{|c|}{\textbf{User Stories}} & \centering\textbf{Les tâches} & \textbf{Durée} \\
+\hline
+\endhead
+
+% ── Pied de page intermédiaire
+\hline
+\multicolumn{4}{r}{\footnotesize\itshape (suite page suivante\ldots)} \\
+\endfoot
+
+% ── Pied de page finale + légende
+\caption{Sprint Backlog — Sprint 5}
+\label{tab:backlog_sprint5}
+\endlastfoot
+
+% ── Module OCR
+\multirow{20}{=}{\textbf{Sprint 5}}
+& \multirow{7}{=}{\centering \textbf{Analyse OCR des offres fournisseurs}}
+  & Développer la vue de consultation et comparaison des offres fournisseurs d'une demande d'achat & \multirow{7}{*}{7j} \\
+\cline{3-3}
+& & Implémenter le déclenchement de l'analyse OCR sur le PDF d'une offre via Mistral OCR & \\
+\cline{3-3}
+& & Développer l'affichage structuré des résultats OCR (prix, délai, garantie, frais de livraison, lignes de commande) & \\
+\cline{3-3}
+& & Implémenter la persistance des résultats OCR dans Redis pour éviter de relancer l'analyse à chaque visite & \\
+\cline{3-3}
+& & Développer la correction manuelle des données extraites par l'OCR & \\
+\cline{3-3}
+& & Intégrer le modèle Llama 4 via l'API Groq pour transformer le Markdown OCR en JSON structuré & \\
+\cline{3-3}
+& & Implémenter la confirmation du choix d'une offre avec suppression automatique de Redis & \\
+\cline{2-4}
+
+% ── Chatbot IA
+& \multirow{6}{=}{\centering \textbf{Assistant IA d'aide à la décision}}
+  & Développer le bouton flottant d'accès à l'assistant IA sur la page des offres & \multirow{6}{*}{6j} \\
+\cline{3-3}
+& & Implémenter l'analyse automatique des données OCR de toutes les offres par l'assistant & \\
+\cline{3-3}
+& & Développer l'interface de chat pour poser des questions sur les offres (budget, délai, garantie) & \\
+\cline{3-3}
+& & Implémenter le badge visuel ``RECOMMANDÉ'' sur l'offre suggérée par l'assistant & \\
+\cline{3-3}
+& & Développer la persistance de l'historique de conversation et de la recommandation en cours dans Redis& \\
+\cline{3-3}
+& & Implémenter le circuit breaker avec alerte humaine en cas d'interruption des services OCR et chatbot & \\
+\cline{2-4}
+
+% ── Analyse des sentiments
+& \multirow{4}{=}{\centering \textbf{Analyse des sentiments sur les commentaires}}
+  & Développer la vue de consultation et recherche des commentaires par matériel avec filtre par type d'acteur & \multirow{4}{*}{3j} \\
+\cline{3-3}
+& & Implémenter la suppression des commentaires toxiques ou inappropriés & \\
+\cline{3-3}
+& & Intégrer le modèle d'analyse de sentiments et afficher les résultats par matériel & \\
+\cline{3-3}
+& & Implémenter le circuit breaker avec alerte humaine en cas d'interruption du service d'analyse & \\
+\cline{2-4}
+
+% ── Reconnaissance faciale
+& \multirow{5}{=}{\centering \textbf{Authentification par reconnaissance faciale}}
+  & Développer la page d'enregistrement du visage avec détection en temps réel via caméra & \multirow{5}{*}{3j} \\
+\cline{3-3}
+& & Implémenter la capture de 5 frames pour générer un profil facial moyenné et robuste & \\
+\cline{3-3}
+& & Développer la confirmation avant sauvegarde et la possibilité de réenregistrement & \\
+\cline{3-3}
+& & Implémenter l'authentification par correspondance faciale au profil enregistré & \\
+\cline{3-3}
+& & Intégrer la reconnaissance faciale comme méthode de connexion alternative pour l'admin & \\
+\cline{2-4}
+
+% ── Authentification & Déploiement
+& \multirow{4}{=}{\centering \textbf{Authentification et déploiement}}
+  & Développer les pages de création de compte et de connexion classique & \multirow{4}{*}{2j} \\
+\cline{3-3}
+& & Implémenter la déconnexion sécurisée de l'application & \\
+\cline{3-3}
+& & Configurer l'environnement de production et préparer les artefacts de déploiement & \\
+\cline{3-3}
+& & Déployer l'application et valider son accessibilité publique & \\
+\cline{2-4}
+\hline
+
+\end{longtable}
+
+% ── 4. Implémentation du sprint ──
+\phantomsection
+\addcontentsline{toc}{subsection}{III.4 Implémentation du sprint}
+\hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{4. Implémentation du sprint}}
+
+\vspace{0.4cm}
+
+% ── 4.1. Expression des besoins ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{{4.1. Expression des besoins}}}
+
+\vspace{0.4cm}
+
+Cette section détaille les livrables fonctionnels de notre dernier sprint. Nous avons produit un diagramme des cas d'utilisation accompagné de ses diagrammes de séquence système correspondants.
+
+\vspace{0.3cm}
+
+Ce document synthétise les exigences fonctionnelles pour le sprint 5, servant de référence claire à l'équipe de développement. Il inclut \textbf{un diagramme des cas d'utilisation} illustrant les interactions entre les acteurs (utilisateurs, systèmes) et les fonctionnalités principales :
+
+\vspace{0.5cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Spécification de besoins/Use case/Use case Sprint 5.drawio.png}
+    \caption{Diagramme de cas d'utilisation — Sprint 5}
+    \label{fig:usecase_sprint5}
+\end{figure}
+
+% ── a. Analyser les offres d'achat avec OCR ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{a. \quad Analyser les offres d'achat avec OCR}}
+
+\vspace{0.4cm}
+
+La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Analyser les offres d'achat avec OCR}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
+
+\vspace{0.5cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Spécification de besoins/Use case/Use case Sprint 5 Analyser les offres d'achat avec OCR.drawio.png}
+    \caption{Diagramme de cas d'utilisation — Analyser les offres d'achat avec OCR}
+    \label{fig:usecase_sprint5}
+\end{figure}
+
+Ce diagramme de séquence décrit les interactions entre l'IT et le système lors de l'analyse OCR d'une offre d'achat, illustrant le flux de messages et les étapes clés du processus :
+
+\vspace{0.2cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Spécification de besoins/Séquence/Diagramme de séq Analyser les offres d'achats avec OCR.drawio.png}
+    \caption{Diagramme de séquence — Analyser les offres d'achat avec OCR}
+    \label{fig:seq_analyse_ocr}
+\end{figure}
+
+% ── b. Communiquer avec un chatbot concernant les offres d'achat ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{b. \quad Communiquer avec un chatbot concernant les offres d'achat}}
+
+\vspace{0.4cm}
+
+La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Communiquer avec un chatbot concernant les offres d'achat}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
+
+\vspace{0.2cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Sprint 5/Spécification de besoins/Séquence/Communiquer avec un chatbot concernant les offres d'achats.drawio.png}
+    \caption{Diagramme de séquence — Communiquer avec un chatbot concernant les offres d'achat}
+    \label{fig:seq_chatbot}
+\end{figure}
+
+% ── c. Analyser les commntaires sur matériels ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{c. \quad Analyser les commntaires sur matériels}}
+
+\vspace{0.2cm}
+
+La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Analyser les commentaires sur les matériels}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
+
+\vspace{0.2cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Sprint 5/Spécification de besoins/Séquence/Diagramme de séq Analyser les commentaires d'un matériel avec sentiment analysis.drawio.png}
+    \caption{Diagramme de séquence — Analyser les commentaires sur les matériels}
+    \label{fig:seq_analyse_commentaires}
+\end{figure}
+
+% ── d. Créer un compte ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{d. \quad Créer un compte}}
+
+\vspace{0.2cm}
+
+La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Créer un compte}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
+
+\vspace{0.2cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Spécification de besoins/Séquence/Diagramme de séq Créer un compte.drawio.png}
+    \caption{Diagramme de séquence — Créer un compte}
+    \label{fig:seq_creer_compte}
+\end{figure}
+
+% ── e. Se connecter avec visage ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{e. \quad Se connecter avec visage}}
+
+\vspace{0.2cm}
+
+La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Se connecter avec visage}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
+
+\vspace{0.2cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Spécification de besoins/Séquence/Diagramme de séq Se connecter avec visage.drawio.png}
+    \caption{Diagramme de séquence — Se connecter avec visage}
+    \label{fig:seq_connecter_visage}
+\end{figure}
+
+% ── f. Enregistrer son visage ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{f. \quad Enregistrer son visage}}
+
+\vspace{0.2cm}
+
+La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Enregistrer son visage}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
+
+\vspace{0.2cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Spécification de besoins/Séquence/Diagramme de séq Enregistrer son visage.drawio.png}
+    \caption{Diagramme de séquence — Enregistrer son visage}
+    \label{fig:seq_enregistrer_visage}
+\end{figure}
+
+% ── 4.2. Analyse ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{{4.2.\quad Analyse}}}
+
+\vspace{0.4cm}
+\textbf{Modèle du domaine :}
+
+\vspace{0.2cm}
+
+Le modèle du domaine ci-dessous formalise les concepts métiers clés et leurs relations, offrant une représentation structurée de l'écosystème fonctionnel de la plateforme :
+
+\vspace{0.4cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth, keepaspectratio]{Sprint 5/Analyse/Diagramme modèle de domaine sprint 5.drawio.png}
+    \caption{Modèle du domaine conception de sprint 5}
+    \label{fig:modele-domaine-sprint5}
+\end{figure}
+
+% Classe participantes
+\textbf{Diagrammes de classe participante :}
+
+\vspace{0.2cm}
+
+Les diagrammes de classes participantes ci-dessous modélisent les composants essentiels impliqués dans chacune des fonctionnalités du sprint 5 :
+
+\vspace{0.4cm}
+
+\noindent Représentation des composants impliqués dans l'\textbf{Analyse des offres d'achats avec OCR} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Analyse/Diagramme de classe participante Analyser les offres d'achats avec OCR.drawio.png}
+    \caption{Diagramme de classe participante de « Analyser les offres d'achat avec OCR »}
+    \label{fig:cp_analyse_ocr}
+\end{figure}
+
+\noindent Représentation des composants impliqués dans la \textbf{Communication avec un chatbot concernant les offres d'achats} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Analyse/Diagramme de classe participante Communiquer avec un chatbot concernant les offres d'achats.drawio.png}
+    \caption{Diagramme de classe participante de « Communication avec un chatbot concernant les offres d'achat »}
+    \label{fig:cp_communication}
+\end{figure}
+
+\noindent Représentation des composants impliqués dans la \textbf{Création d'un compte} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Analyse/Diagramme de classes participantes register.drawio.png}
+    \caption{Diagramme de classe participante de « Création d'un compte »}
+    \label{fig:cp_creer_compte}
+\end{figure}
+
+\newpage
+\noindent Représentation des composants impliqués dans la \textbf{Connexion de l'admin avec visage} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Analyse/Diagramme de classe participante Se connecter avec visage.drawio.png}
+    \caption{Diagramme de classe participante de « Connexion de l'admin avec visage »}
+    \label{fig:cp_connexion_visage}
+\end{figure}
+
+
+\noindent Représentation des composants impliqués dans l'\textbf{Enregistrementde visage de l'admin} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Analyse/Diagramme de classe participante Enregistrer son visage.drawio.png}
+    \caption{Diagramme de classe participante de « Enregistrer son visage »}
+    \label{fig:cp_enregistrer_visage}
+\end{figure}
+
+% % ── 4.3. Conception ──
+\hspace{0.5cm}{\fontsize{12}{16}\selectfont \textbf{{4.3. Conception}}}
+
+\vspace{0.4cm}
+Cette section presente les artefacts de conception du 5éme sprint, comprenant :
+
+\begin{itemize}[leftmargin=1cm, itemsep=4pt, label=\textbullet]
+
+  \item Les diagrammes de classes conception.
+
+  \item Les diagrammes de sequence conception.
+
+\end{itemize}
+
+\newpage
+\textbf{Diagrammes de classe conception :}
+
+\vspace{0.2cm}
+Schéma des composants implémentant l'\textbf{Analyse des offres d'achats avec OCR} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Conception/Classe conception/Diagramme de classe conception Analyser les offres d'achats avec OCR.drawio.png}
+    \caption{Diagramme de classe conception de « Analyser les offres d'achat avec OCR »}
+    \label{fig:cp_analyse_ocr}
+\end{figure}
+
+Schéma des composants implémentant la \textbf{Communication avec un chatbot concernant les offres d'achats} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Conception/Classe conception/Diagramme de classe conception Communiquer avec un chatbot concernant les offres d'achats.drawio.png}
+    \caption{Diagramme de classe conception de « Communication avec un chatbot concernant les offres d'achat »}
+    \label{fig:cp_communication}
+\end{figure}
+
+Schéma des composants implémentant la \textbf{Création d'un compte} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Conception/Classe conception/Diagramme de classe conception register.drawio.png}
+    \caption{Diagramme de classe conception de « Création d'un compte »}
+    \label{fig:cp_creer_compte}
+\end{figure}
+
+\newpage
+Schéma des composants implémentant la \textbf{Connexion de l'admin avec visage} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Conception/Classe conception/Diagramme de classe conception Se connecter avec visage.drawio.png}
+    \caption{Diagramme de classe conception de « Connexion de l'admin avec visage »}
+    \label{fig:cp_connexion_visage}
+\end{figure}
+Schéma des composants implémentant la \textbf{Enregistrement du visage de l'admin} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Conception/Classe conception/Diagramme de classe conception Enregistrer son visage.drawio.png}
+    \caption{Diagramme de classe conception de « Enregistrement du visage de l'admin »}
+    \label{fig:cp_enregistrer_visage}
+\end{figure}
+
+\newpage
+\textbf{Diagrammes de séquence conception :}
+
+\vspace{0.2cm}
+
+Ce diagramme décrit le workflow système complet de \textbf{Analyser les offres d'achats avec OCR} côté Frontend et Backend :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Conception/Séquence conception/Séquence conception Analyser les offres d'achats avec OCR Frontend.png}
+    \caption{Diagramme de séquence conception de « Analyser les offres d'achat avec OCR Frontend »}
+    \label{fig:cp_analyse_ocr_frontend}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Conception/Séquence conception/Séquence conception Analyser les offres d'achats avec OCR Backend.png}
+    \caption{Diagramme de séquence conception de « Analyser les offres d'achat avec OCR Backend »}
+    \label{fig:cp_analyse_ocr_backend}
+\end{figure}
+
+Ce diagramme décrit le workflow système complet de \textbf{Création d'un compte} côté Frontend et Backend :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Conception/Séquence conception/Séquence conception Créer un compte Frontend.png}
+    \caption{Diagramme de séquence conception de « Création d'un compte Frontend »}
+    \label{fig:cp_creer_compte_frontend}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Conception/Séquence conception/Séquence conception Créer un compte Backend.png}
+    \caption{Diagramme de séquence conception de « Création d'un compte Backend »}
+    \label{fig:cp_creer_compte_backend}
+\end{figure}
+
+
+Ce diagramme décrit le workflow système complet de \textbf{Connexion de l'admin avec visage} côté Frontend et Backend :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Conception/Séquence conception/Séquence conception Se connecter avec son visage Frontend.png}
+    \caption{Diagramme de séquence conception de « Connexion de l'admin avec visage Frontend »}
+    \label{fig:cp_connexion_visage_frontend}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 5/Conception/Séquence conception/Séquence conception Se connecter avec son visage Backend.png}
+    \caption{Diagramme de séquence conception de « Connexion de l'admin avec visage Backend »}
+    \label{fig:cp_connexion_visage_backend}
+\end{figure}
+
+% ── 4.4. La Réalisation ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{{4.4. La Réalisation}}}
+
+\vspace{0.2cm}
+
+Cette section présente les résultats concrets du sprint 5 à travers des captures d'écran de la plateforme, en mettant en évidence les fonctionnalités réalisées ainsi que l'expérience utilisateur obtenue.
+
+\vspace{0.3cm}
+
+La figure suivante illustre l'interface de'analyse des offres d'achats avec OCR, montrant les données extraites d'une offre :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Interface d'analyse des offres achat avec OCR.png}
+    \caption{Interface d'analyse des offres d'achats avec OCR}
+    \label{fig:cp_analyse_ocr}
+\end{figure}
+
+\vspace{0.1cm}
+
+Aperçu de l'interface d'affectation des matériels à un projet, permettant à l'équipe IT de communiquer avec un chatbot pour choisir le meilleur offre selon des critères :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Interface de communication avec chatbot.png}
+    
+    \vspace{0.5cm}
+    
+    \includegraphics[width=0.85\textwidth]{Interface de communication avec chatbot dark.png}
+    
+    \caption{Interface de communication avec un chatbot concernant les offres d'achat — modes clair et sombre}
+    \label{fig:cp_affectation_projet}
+\end{figure}
+
+\vspace{0.2cm}
+
+\newpage
+Aperçu de l'interface de création d'un compte pour un utilisateur :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Interface de création de compte.png}
+    
+    \vspace{0.5cm}
+    
+    \includegraphics[width=0.85\textwidth]{Interface de création de compte dark.png}
+    
+    \caption{Interface de création d'un compte — modes clair et sombre}
+    \label{fig:cp_creation_compte}
+\end{figure}
+
+Aperçu de l'interface de connexion avec visage pour l'admin :
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Interface de login avec visage.png}
+    \caption{Interface de connexion avec visage}
+    \label{fig:cp_connexion_visage}
+\end{figure}
+
+\newpage
+Aperçu de l'interface d'enregistrement du visage pour l'admin, pour qu'il soit capapble de se connecter avec son visage au futur visite :
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Interface d'énregistrement de visage.png}
+    \caption{Interface d'enregistrement du visage}
+    \label{fig:cp_enregistrement_visage}
+\end{figure}
+
+% ── 5. Sprint Review ──
+\phantomsection
+\addcontentsline{toc}{subsection}{IV.5 Sprint Review}
+\hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{5. Sprint Review}}
+
+\vspace{0.4cm}
+
+En clôture de ce sprint, une revue a été tenue avec l'équipe AsttelFlash Tunisie afin de :
+
+\begin{enumerate}
+    \item Confirmer l'adéquation des fonctionnalités développées avec les attentes de l'équipe IT
+    \item Vérifier le respect des délais et la complétude des livrables planifiés
+    \item Démontrer les livrables fonctionnels suivants :
+    \begin{itemize}
+        \item Module OCR d'extraction de données des offres d'achat
+        \item Module de communication avec un chatbot pour la prise de décision du meilleur offre
+        \item Module d'analyse des sentiments pour les commentaires sur les matériels
+        \item Module d'authentification classique
+        \item Module de reconnaissance faciale
+        \item Déploiement de l'application chez AsteelFlash Tunisie
+    \end{itemize}
+\end{enumerate}
+
+% ── 6. Sprint Rétrospective ──
+\newpage
+\phantomsection
+\addcontentsline{toc}{subsection}{III.6 Sprint Rétrospective}
+\hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{6. Sprint Rétrospective}}
+
+\vspace{0.4cm}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|m{7cm}|m{7cm}|}
+\hline
+\rowcolor{blue!20}
+\centering\textbf{Ce qui a bien fonctionné} & \centering\arraybackslash\textbf{Ce qui n'est pas bien passé} \\
+\hline
+L'ensemble des tâches planifiées ont été livrées dans les délais prévus.
+& \centering\arraybackslash Complexité liée à la prise en main de Mediapipe et Mistral OCR, nécessitant un effort important de recherche et d'apprentissage. \\
+\hline
+\end{tabular}
+\caption{Rétrospective du Sprint 5}
+\label{tab:retro_sprint5}
+\end{table}
+
+\vspace{0.3cm}
+
+\phantomsection
+\addcontentsline{toc}{section}{Conclusion}
+{\fontsize{16}{20}\selectfont \textbf{Conclusion}}
+
+\vspace{0.3cm}
+
+Ce chapitre a présenté la Release 3 de l'application AssetFlow, correspondant au dernier sprint du projet. Il a permis de mettre en évidence les principales fonctionnalités développées, notamment l'analyse des offres basée sur l'OCR, l'intégration de la reconnaissance faciale ainsi que les mécanismes d'authentification, contribuant ainsi à renforcer l'intelligence et la sécurité de l'application. Enfin, ce chapitre a également décrit le processus de déploiement de la solution au sein de l'entreprise AsteelFlash Tunisie, marquant l'aboutissement des travaux réalisés.
