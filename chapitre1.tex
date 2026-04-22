@@ -549,7 +549,78 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
     MediaPipe est un framework open-source de Google, intégré à l'initiative Google AI Edge, permettant d'exécuter des modèles de machine learning directement sur l'appareil de l'utilisateur (mobile, navigateur) sans recours au cloud.
   \end{minipage}
 
-  \newpage
+\newpage
+
+\hspace{0.7cm}{\fontsize{13}{16}\selectfont \textbf{3.1. Étude comparative : PaddleOCR vs Mistral OCR}}
+
+\vspace{0.3cm}
+
+\hspace{0.5cm}Dans le cadre de notre projet, l'extraction intelligente de texte à partir de documents PDF (factures, bons de commande, fiches techniques) constitue un enjeu critique. Nous avons mené une étude comparative entre deux solutions majeures du marché : \textbf{PaddleOCR}, solution open-source développée par Baidu, et \textbf{Mistral OCR}, API commerciale développée par Mistral AI.
+
+\vspace{0.3cm}
+
+\renewcommand{\arraystretch}{1.4}
+\begin{longtable}{|>{\bfseries}m{3.8cm}|m{5.5cm}|m{5.5cm}|}
+\hline
+\rowcolor{blue!20}
+\centering\textbf{Critère} & \centering\textbf{PaddleOCR} & \centering\arraybackslash\textbf{Mistral OCR} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{blue!20}
+\centering\textbf{Critère} & \centering\textbf{PaddleOCR} & \centering\arraybackslash\textbf{Mistral OCR} \\
+\hline
+\endhead
+\caption{Comparatif technique PaddleOCR vs Mistral OCR}
+\label{tab:comparatif_ocr}
+\endlastfoot
+
+Type de solution & Open-source (Apache 2.0), auto-hébergée & API cloud / SaaS, déploiement possible on-premise \\
+\hline
+Vitesse de traitement & Dépendante du matériel (GPU recommandé) & Jusqu'à \textbf{2\,000 pages/minute} sur un seul nœud \cite{ref7} \\
+\hline
+Traitement par lots & Nécessite une implémentation manuelle du pipeline batch & \textbf{Batch inference natif} : traitement simultané de plusieurs PDF en une seule requête \cite{ref8} \\
+\hline
+Précision textuelle & Très bonne sur textes imprimés ; nécessite un fine-tuning pour des cas spécifiques \cite{ref10} & \textbf{99+\%} de fuzzy match sur la plupart des langues (français, allemand, espagnol, etc.) \cite{ref7} \\
+\hline
+Symboles monétaires & Reconnaissance limitée : le symbole \textbf{€} est fréquemment confondu avec la lettre \textbf{E}, le \textbf{\textdollar} mal détecté \cite{ref9} & \textbf{Reconnaissance native et fiable} des symboles de devise (€, \textdollar, £, ¥) grâce à sa nature multimodale \\
+\hline
+Fine-tuning requis & \textbf{Oui}, pour optimiser la reconnaissance sur des domaines spécifiques ou des layouts complexes \cite{ref10} & \textbf{Non nécessaire} : le modèle est déjà entraîné sur une diversité de documents complexes \cite{ref8} \\
+\hline
+Analyse de mise en page & Bonne (tables, colonnes) via PP-Structure, mais configuration complexe & \textbf{Excellente} : compréhension native des tableaux, formules mathématiques, images intégrées et ordre de lecture \cite{ref11} \\
+\hline
+Support multilingue & Multilingue (100+ langues) mais qualité variable selon la langue & \textbf{Nativement multilingue} : milliers de scripts et langues avec des scores élevés \cite{ref7} \\
+\hline
+Sortie structurée & Texte brut ou HTML, nécessite un post-traitement & \textbf{Markdown / JSON natif} avec la fonctionnalité \textit{doc-as-prompt} \cite{ref8} \\
+\hline
+\end{longtable}
+
+\vspace{0.2cm}
+
+\textbf{Analyse des résultats :}
+
+\vspace{0.2cm}
+
+Les tests que nous avons réalisés sur des échantillons de documents réels d'AsteelFlash (factures fournisseurs en euros, bons de livraison multilingues, fiches techniques PDF) ont révélé des différences significatives entre les deux solutions.
+
+\textbf{PaddleOCR} s'est révélé performant sur des documents simples et bien numérisés, mais a présenté plusieurs limitations bloquantes pour notre cas d'usage industriel. Outre la confusion systématique du symbole \textbf{€} avec un \textbf{E} majuscule — erreur critique pour une application de gestion financière de parc informatique — nous avons constaté que la reconnaissance de tableaux complexes nécessitait un paramétrage fastidieux et que le traitement de plusieurs documents simultanés demandait le développement d'une infrastructure de file d'attente dédiée.
+
+\textbf{Mistral OCR}, quant à lui, a démontré une supériorité manifeste sur trois points essentiels pour notre projet :
+
+\begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
+  \item \textbf{Traitement par lots natif} : contrairement à PaddleOCR qui traite les documents un par un, Mistral OCR permet d'analyser plusieurs PDF simultanément via son mécanisme de \textit{batch inference}, réduisant considérablement les temps de traitement lors des imports massifs de factures \cite{ref8}.
+  
+  \item \textbf{Précision monétaire} : la reconnaissance fiable des symboles de devise (€ , \textdollar , £) est cruciale pour notre module d'analyse des offres fournisseurs. Mistral OCR, grâce à son architecture multimodale, comprend le contexte financier et préserve l'intégrité des montants, là où PaddleOCR nécessiterait un post-traitement lourd et des règles de correction spécifiques \cite{ref9}.
+  
+  \item \textbf{Aucun fine-tuning requis} : PaddleOCR, bien que puissant, exige un entraînement spécifique sur des jeux de données métier pour atteindre une précision optimale \cite{ref10}. Mistral OCR, déjà entraîné sur une diversité de documents industriels, offre une qualité de sortie immédiatement exploitable, accélérant ainsi le développement et réduisant la dette technique.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Conclusion du choix :} Au regard de ces éléments, nous avons retenu \textbf{Mistral OCR} comme solution d'extraction de texte pour notre application. Sa capacité à traiter des documents complexes en masse, sa précision native sur les contenus financiers multilingues, et l'absence de nécessité de fine-tuning en font l'outil le mieux adapté aux exigences opérationnelles d'AsteelFlash Tunisie.
+
+\vspace{0.6cm}
+
   
     \item \textbf{Mistral OCR} :\\[0.2cm]
   \begin{minipage}[t]{0.12\textwidth}
@@ -562,6 +633,7 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
     Mistral OCR est une API de reconnaissance optique de caractères (OCR) avancée, développée par Mistral AI, conçue pour convertir des documents complexes (PDF, images) en texte structuré (Markdown, JSON). Ce modèle multimodal se distingue par sa grande vitesse (jusqu'à 2000 pages/min), sa précision dans l'analyse de mises en page complexes, la reconnaissance de tableaux, de formules et la prise en charge multilingue.
   \end{minipage}
 
+  \newpage
       \item \textbf{Llama 4 Scout} :\\[0.2cm]
   \begin{minipage}[t]{0.12\textwidth}
     \vspace{0pt}
@@ -606,6 +678,7 @@ L'application est basée sur un modèle \textbf{client-serveur} avec un frontend
 
 \vspace{0.4cm}
 
+\newpage
 \phantomsection
 \addcontentsline{toc}{subsection}{V.2 Architecture Frontend}
 \hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{2. Architecture Frontend}}
