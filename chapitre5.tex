@@ -138,7 +138,7 @@ Le tableau ci-dessous présente le Backlog du Sprint 5 :
 % ── Module OCR
 \multirow{20}{=}{\textbf{Sprint 5}}
 & \multirow{7}{=}{\centering \textbf{Analyse OCR des offres fournisseurs}}
-  & Développer la vue de consultation et comparaison des offres fournisseurs d'une demande d'achat & \multirow{7}{*}{7j} \\
+  & Développer la vue de consultation et comparaison des offres fournisseurs d'une demande d'achat & \multirow{7}{*}{5j} \\
 \cline{3-3}
 & & Implémenter le déclenchement de l'analyse OCR sur le PDF d'une offre via Mistral OCR & \\
 \cline{3-3}
@@ -155,7 +155,7 @@ Le tableau ci-dessous présente le Backlog du Sprint 5 :
 
 % ── Chatbot IA
 & \multirow{6}{=}{\centering \textbf{Assistant IA d'aide à la décision}}
-  & Développer le bouton flottant d'accès à l'assistant IA sur la page des offres & \multirow{6}{*}{6j} \\
+  & Développer le bouton flottant d'accès à l'assistant IA sur la page des offres & \multirow{6}{*}{4j} \\
 \cline{3-3}
 & & Implémenter l'analyse automatique des données OCR de toutes les offres par l'assistant & \\
 \cline{3-3}
@@ -163,7 +163,7 @@ Le tableau ci-dessous présente le Backlog du Sprint 5 :
 \cline{3-3}
 & & Implémenter le badge visuel ``RECOMMANDÉ'' sur l'offre suggérée par l'assistant & \\
 \cline{3-3}
-& & Développer la persistance de l'historique de conversation et de la recommandation en cours dans Redis& \\
+& & Développer la persistance de l'historique de conversation et de la recommandation en cours dans Redis & \\
 \cline{3-3}
 & & Implémenter le circuit breaker avec alerte humaine en cas d'interruption des services OCR et chatbot & \\
 \cline{2-4}
@@ -190,6 +190,19 @@ Le tableau ci-dessous présente le Backlog du Sprint 5 :
 & & Implémenter l'authentification par correspondance faciale au profil enregistré & \\
 \cline{3-3}
 & & Intégrer la reconnaissance faciale comme méthode de connexion alternative pour l'admin & \\
+\cline{2-4}
+
+% ── Agent IA Achat
+& \multirow{5}{=}{\centering \textbf{Agent IA Achat}}
+  & Implémenter la consultation de la base de données via l'agent IA (stocks, matériaux, commandes) & \multirow{5}{*}{4j} \\
+\cline{3-3}
+& & Intégrer la recherche web au sein de l'agent IA pour consulter des offres fournisseurs en ligne & \\
+\cline{3-3}
+& & Implémenter la détection automatique des matériaux ayant atteint le seuil critique et la notification à l'équipe achat & \\
+\cline{3-3}
+& & Développer la proposition automatique de commande par l'agent IA pour les matériaux sous le seuil défini & \\
+\cline{3-3}
+& & Implémenter le mécanisme d'approbation ou de refus des commandes proposées par l'agent IA & \\
 \cline{2-4}
 
 % ── Authentification & Déploiement

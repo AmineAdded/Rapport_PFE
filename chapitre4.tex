@@ -217,9 +217,9 @@ Le tableau ci-dessous présente le Backlog du Sprint 3 :
 \cline{3-3}
 & & Implémenter le filtrage des résultats par site, prix et disponibilité & \\
 \cline{3-3}
-& & Implémenter l'export des résultats en CSV & \\
-\cline{3-3}
 & & Gérer les pannes du service de scraping via Circuit Breaker & \\
+\cline{3-3}
+& & Etre notifié dans la plateforme quand les résultats du web scraping sont prêtes & \\
 \cline{2-4}
 
 % ── Statistiques
@@ -585,6 +585,20 @@ Les diagrammes de classes participantes ci-dessous modélisent les composants es
     \caption{Diagramme de classe participante de « Recherche via Web Scraping »}
     \label{fig:cp_scraping}
 \end{figure}
+
+\textbf{Diagrammes d'états :}
+
+\vspace{0.2cm}
+Ce diagramme d'etats modélise les transitions du workflow de traitement d'une demande d'achat, depuis le statut
+initial En attente jusqu'au statut final Refusée ou Traitée, en incluant les validations metier :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Sprint 3/Analyse/Etat de transition demande d'achat.drawio.png}
+    \caption{Diagramme de classe conception de « Traiter une demande d'achat »}
+    \label{fig:et_demandeAchat}
+\end{figure}
+
 
 % % ── 4.3. Conception ──
 \hspace{0.5cm}{\fontsize{12}{16}\selectfont \textbf{{4.3. Conception}}}
@@ -1206,6 +1220,18 @@ Les diagrammes de classes participantes ci-dessous modélisent les composants es
     \label{fig:cp_creneation_demande}
 \end{figure}
 
+\textbf{Diagrammes d'états :}
+
+\vspace{0.2cm}
+Ce diagramme d'etats modélise les transitions du workflow de traitement d'un incident, depuis le statut
+initial En attente jusqu'au statut final Résolu, en incluant les validations metier :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Sprint 4/Analyse/Diagramme etat de transition incident.drawio.png}
+    \caption{Diagramme de classe conception de « Traiter un incident »}
+    \label{fig:et_incident}
+\end{figure}
 
 % % ── 4.3. Conception ──
 \hspace{0.5cm}{\fontsize{12}{16}\selectfont \textbf{{4.3. Conception}}}
