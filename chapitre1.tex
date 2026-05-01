@@ -575,28 +575,52 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
 \label{tab:comparatif_ocr}
 \endlastfoot
 
-Type de solution & Open-source (Apache 2.0), auto-hébergée & API cloud / SaaS, déploiement possible on-premise \\
+Type de solution
+& Open-source (Apache 2.0), auto-hébergée \cite{ref_paddle_fr}
+& API cloud / SaaS, déploiement possible on-premise \cite{ref_mistral_fr} \\
 \hline
-Vitesse de traitement & Dépendante du matériel (GPU recommandé) & Jusqu'à \textbf{2\,000 pages/minute} sur un seul nœud \cite{ref7} \\
+
+Vitesse de traitement
+& Dépendante du matériel (GPU recommandé) \cite{ref_paddle_konfuzio}
+& Jusqu'à \textbf{2\,000 pages/minute} sur un seul nœud \cite{ref_mistral_ocr} \\
 \hline
-Traitement par lots & Nécessite une implémentation manuelle du pipeline batch & \textbf{Batch inference natif} : traitement simultané de plusieurs PDF en une seule requête \cite{ref8} \\
+
+Traitement par lots
+& Nécessite une implémentation manuelle du pipeline batch \cite{ref_paddle_fr}
+& \textbf{Batch inference natif} : traitement simultané de plusieurs PDF en une seule requête \cite{ref_mistral_docs} \\
 \hline
-Précision textuelle & Très bonne sur textes imprimés ; nécessite un fine-tuning pour des cas spécifiques \cite{ref10} & \textbf{99+\%} de fuzzy match sur la plupart des langues (français, allemand, espagnol, etc.) \cite{ref7} \\
+
+Précision textuelle
+& Très bonne sur textes imprimés ; nécessite un fine-tuning pour des cas spécifiques \cite{ref_paddle_fr}
+& \textbf{99+\%} de fuzzy match sur la plupart des langues (français, allemand, espagnol, etc.) \cite{ref_mistral_fr} \\
 \hline
-Symboles monétaires & Reconnaissance limitée : le symbole \textbf{€} est fréquemment confondu avec la lettre \textbf{E}, le \textbf{\textdollar} mal détecté \cite{ref9} & \textbf{Reconnaissance native et fiable} des symboles de devise (€, \textdollar, £, ¥) grâce à sa nature multimodale \\
+
+Symboles monétaires
+& Reconnaissance limitée : le symbole \textbf{€} est fréquemment confondu avec la lettre \textbf{E}, le \textbf{\textdollar} mal détecté \cite{ref_paddle_konfuzio}
+& \textbf{Reconnaissance native et fiable} des symboles de devise (€, \textdollar, £, ¥) grâce à sa nature multimodale \cite{ref_mistral_fr} \\
 \hline
-Fine-tuning requis & \textbf{Oui}, pour optimiser la reconnaissance sur des domaines spécifiques ou des layouts complexes \cite{ref10} & \textbf{Non nécessaire} : le modèle est déjà entraîné sur une diversité de documents complexes \cite{ref8} \\
+
+Fine-tuning requis
+& \textbf{Oui}, pour optimiser la reconnaissance sur des domaines spécifiques ou des layouts complexes \cite{ref_paddle_fr}
+& \textbf{Non nécessaire} : le modèle est déjà entraîné sur une diversité de documents complexes \cite{ref_mistral_docs} \\
 \hline
-Analyse de mise en page & Bonne (tables, colonnes) via PP-Structure, mais configuration complexe & \textbf{Excellente} : compréhension native des tableaux, formules mathématiques, images intégrées et ordre de lecture \cite{ref11} \\
+
+Analyse de mise en page
+& Bonne (tables, colonnes) via PP-Structure, mais configuration complexe \cite{ref_paddle_readme_fr}
+& \textbf{Excellente} : compréhension native des tableaux, formules mathématiques, images intégrées et ordre de lecture \cite{ref_mistral_korben} \\
 \hline
-Support multilingue & Multilingue (100+ langues) mais qualité variable selon la langue & \textbf{Nativement multilingue} : milliers de scripts et langues avec des scores élevés \cite{ref7} \\
+
+Support multilingue
+& Multilingue (100+ langues) mais qualité variable selon la langue \cite{ref_paddle_readme_fr}
+& \textbf{Nativement multilingue} : milliers de scripts et langues avec des scores élevés \cite{ref_mistral_ocr} \\
 \hline
-Sortie structurée & Texte brut ou HTML, nécessite un post-traitement & \textbf{Markdown / JSON natif} avec la fonctionnalité \textit{doc-as-prompt} \cite{ref8} \\
+
+Sortie structurée
+& Texte brut ou HTML, nécessite un post-traitement \cite{ref_paddle_fr}
+& \textbf{Markdown / JSON natif} avec la fonctionnalité \textit{doc-as-prompt} \cite{ref_mistral_docs} \\
 \hline
+
 \end{longtable}
-
-\vspace{0.2cm}
-
 \textbf{Analyse des résultats :}
 
 \vspace{0.2cm}
