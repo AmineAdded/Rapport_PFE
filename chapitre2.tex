@@ -41,12 +41,12 @@ L'application AssetFlow est destinée à plusieurs types d'utilisateurs, chacun 
   C'est l'utilisateur final de l'application. Son interaction avec le système reste volontairement simple : il peut consulter les matériels qui lui ont été affectés, accéder aux détails de chaque article (numéro de série, état, etc.), signaler un incident lorsqu'il constate un dysfonctionnement sur l'un d'eux et communiuqer en temps réel avec l'équipe IT. Finalement, ils peuven laisser ou supprimer un commentaire sur un matériel précis qui lui sont affecté.
 
   \item \textbf{L'Équipe IT} :\\[0.1cm]
-  Ce sont les techniciens et responsables informatiques au c\oe ur du système. Ils gèrent au quotidien les affectations des matériels aux employés, suivent les incidents signalés, contrôlent l'état du stock et définissent les seuils minimaux en dessous desquels une alerte doit être déclenchée. Ils peuvent également initier des demandes d'achat vers l'équipe des achats lorsqu'un réapprovisionnement s'avère nécessaire, consulter les offres fournisseurs qui leur sont soumises en retour et lancer un programme OCR pour lire les offres pdfs et communiquer avec un chatbot pour chosir le meilleur offre. Ainsi, ils sont capables de communiquer en temps réel avec les employés.En plus, il peut consulter l'historique d'un matériel.Finalement, ils peuvent analyser les commentaires saisis par les employés sur un matériel précis et les classer en positif, négatif et neutre avec sentiment analysis.
-  \item \textbf{L'Équipe Achat} :\\[0.1cm]
-  Ce profil est dédié à la gestion des aspects commerciaux et logistiques du parc. L'équipe des achats prend en charge les fournisseurs, suit les commandes passées pour chaque matériel, et traite les demandes d'achat émises par l'équipe IT en y attachant les offres correspondantes. Elle dispose également d'un outil de web scraping lui permettant de collecter automatiquement des articles depuis des sites marchands spécialisés afin de faciliter la comparaison des prix et des références disponibles sur le marché. En plus, il peut communiquer en temps réel avec l'équipe IT. Finalement, il communique avec un agent ai qui est composé de deux sous agents: une agent de recherche web pour lui aider à rechercher des informations sur le web et un agent de base de donnée qui lui propose des actions pour agir sur la base de donnée.
+  Ce profil est dédié à la gestion opérationnelle et technique du parc informatique. L’équipe IT prend en charge l’affectation des matériels aux employés et aux projets, le suivi des incidents signalés ainsi que le contrôle de l’état du stock et des seuils minimaux. Elle traite également les demandes internes liées aux équipements et peut initier des demandes d’achat auprès de l’équipe des achats lorsque cela est nécessaire, tout en consultant et analysant les offres fournisseurs reçues. Elle dispose d’un outil OCR lui permettant d’extraire automatiquement les informations nécessaires contenues dans les documents PDF  afin de faciliter leur exploitation. En plus, elle peut communiquer en temps réel avec les employés.
+   \item \textbf{L'Équipe Achat} :\\[0.1cm]
+Ce profil est dédié à la gestion des aspects commerciaux et logistiques du parc. L’équipe des achats prend en charge les fournisseurs, suit les commandes passées pour chaque matériel, et traite les demandes d’achat émises par l’équipe IT en y attachant les offres correspondantes. Elle dispose également d’un outil de web scraping lui permettant de collecter automatiquement des articles depuis des sites marchands spécialisés afin de faciliter la comparaison des prix et des références disponibles sur le marché. Finalement, elle peut communiquer en temps réel avec l’équipe IT. Elle communique également avec un agent d’intelligence artificielle composé de plusieurs sous-agents : un agent orchestrateur chargé de coordonner les interactions, un agent de recherche web permettant de rechercher des informations et des offres fournisseurs en ligne, et un agent de base de données proposant des actions pour interroger et manipuler les données du système.
 
   \item \textbf{L'Administrateur} :\\[0.1cm]
-  L'administrateur est le gestionnaire global de la plateforme. Il dispose de l'ensemble des droits accordés à l'équipe IT et à l'équipe des achats, ce qui lui confère une vision transversale et complète de toutes les activités de l'application. Il peut ainsi gérer les projets et s'authetifier avec la reconnaissance faciale pour plus de sécurité sur l'espace admin.Finalement, il peut aussi consulter un journal d'audit afin de consulter les actions effectuées par les utilisateurs.
+  L'administrateur est le gestionnaire global de la plateforme. Il dispose de l'ensemble des droits accordés à l'équipe IT et à l'équipe des achats, ce qui lui confère une vision transversale et complète de toutes les activités de l'application. Il peut ainsi gérer les projets et s'authentifier avec la reconnaissance faciale pour plus de sécurité sur l'espace admin.Finalement, il peut aussi consulter un journal d'audit afin de consulter les actions effectuées par les utilisateurs.
 
 \end{itemize}
 
@@ -69,7 +69,7 @@ Cette section détaille les fonctionnalités que l'application doit offrir à ch
   \item Accéder aux détails des articles individuels de chaque matériel.
   \item Signaler un incident sur un article défectueux ou en panne.
   \item Communiquer en temps réel avec le service IT.
-  \item Saisir et supprimer de commentraires sur un matériel précis.
+  \item Saisir et supprimer des commentaires sur un matériel précis.
 \end{itemize}
 
 \vspace{0.3cm}
@@ -77,8 +77,8 @@ Cette section détaille les fonctionnalités que l'application doit offrir à ch
 \noindent\textbf{\underline{L'Équipe IT}} peut :
 
 \begin{itemize}[leftmargin=1.5cm, itemsep=2pt, label=$\circ$]
-  \item Consulter la liste des employés et leurs affectations en cours.
-  \item Affecter des matériels à un employé et retirer une affectation existante.
+  \item Consulter la liste des employés et des projets et leurs affectations en cours.
+  \item Affecter des matériels à un employé ou à un projet et retirer une affectation existante.
   \item Consulter et traiter les incidents signalés par les employés sur les articles.
   \item Consulter l'état du stock des matériels et configurer le seuil minimum de réapprovisionnement.
   \item Lancer des demandes d'achat vers l'équipe des achats lorsqu'un matériel est en rupture ou en cours d'épuisement.
@@ -86,9 +86,10 @@ Cette section détaille les fonctionnalités que l'application doit offrir à ch
   \item Consulter un tableau de bord de statistiques sur le parc informatique.
   \item Consulter les résultats d'analyse de LLM des résultats extraits par l'OCR des offres d'achats pour faciliter la prise de décision.
   \item Communiquer en temps réel avec les employés.
-  \item Saisir et supprimer de commentraires sur un matériel précis.
+  \item Saisir et supprimer des commentaires sur un matériel précis.
   \item Consulter les commentaires saisis par les employés sur un matériel précis et les classer en positif , négatif et neutre avec sentiment analysis.
   \item Consulter l'historique d'un matériel.
+  
 \end{itemize}
 
 \vspace{0.3cm}
@@ -103,7 +104,7 @@ Cette section détaille les fonctionnalités que l'application doit offrir à ch
   \item Lancer un web scraping sur un matériel pour collecter automatiquement les articles disponibles depuis des sites marchands spécialisés.
   \item Consulter un tableau de bord de statistiques sur les matériels et les demandes d'achats.
   \item Communiquer en temps réel avec le service IT.
-  \item Communiquer avec un agent ai pour lui aider à agir sur la base de donnée ou chercher des informations sur le web.
+  \item Communiquer avec un agent AI pour lui aider à agir sur la base de donnée ou chercher des informations sur le web.
 \end{itemize}
 
 \vspace{0.3cm}
@@ -127,7 +128,7 @@ Cette section détaille les fonctionnalités que l'application doit offrir à ch
 
 \vspace{0.4cm}
 
-Au-delà des fonctionnalités, une application professionnelle se doit de respecter un certain nombre d'exigences de qualité. Voici les contraintes non fonctionnelles que nous avons prises en compte tout au long du développement d'AssetFlow :
+Au-delà des fonctionnalités, une application professionnelle doit répondre à un ensemble d’exigences de qualité. Ainsi, voici les contraintes non fonctionnelles prises en compte tout au long du développement d’AssetFlow :
 
 \begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
 
@@ -227,7 +228,7 @@ En tant qu'utilisateur, je veux pouvoir saisir des commentaires sur des matérie
 \hspace{0.04\textwidth}%
 \begin{minipage}[t]{0.30\textwidth}
 \begin{tcolorbox}[uscard=blue]
-En tant qu'utilisateur, je veux pouvoir supprimer des commentaires sur des matériels afin de les effacer si ils sont erronés.
+En tant qu'utilisateur, je veux pouvoir supprimer des commentaires sur des matériels afin de les effacer s'ils sont erronés.
 \end{tcolorbox}
 \end{minipage}
 

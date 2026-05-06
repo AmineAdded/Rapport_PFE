@@ -302,7 +302,7 @@ Les outils suivants ont été utilisés tout au long du cycle de développement 
   \hspace{0.3cm}
   \begin{minipage}[t]{0.78\textwidth}
     \vspace{0pt}
-    Employé pour la conception des diagrammes UML (cas d'utilisation, classes, séquences), en raison de sa simplicité d'utilisation et de sa gratuité.
+    Employé pour la conception des diagrammes UML , en raison de sa simplicité d'utilisation et de sa gratuité.
   \end{minipage}
 
   \item \textbf{Stitch} :\\[0.2cm]
@@ -319,9 +319,9 @@ Les outils suivants ont été utilisés tout au long du cycle de développement 
   \item \textbf{Git \& GitHub} :\\[0.2cm]
   \begin{minipage}[t]{0.12\textwidth}
     \vspace{0pt}
-    \includegraphics[width=0.7cm]{git.png}
+    \includegraphics[width=0.8cm,height=1.2cm]{git.png}
     \hspace{0.1cm}
-    \includegraphics[width=0.7cm]{github.png}
+    \includegraphics[width=0.8cm,height=1.2cm]{github.png}
   \end{minipage}
   \hspace{0.3cm}
   \begin{minipage}[t]{0.78\textwidth}
@@ -465,7 +465,7 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
   \hspace{0.3cm}
   \begin{minipage}[t]{0.78\textwidth}
     \vspace{0pt}
-    Micro-framework Python léger employé pour exposer le module OCR et l'intégration de l'API Gemini sous forme de services REST consommables par le backend principal.
+    le micro-framework Python Flask a été utilisé en combinaison avec Selenium afin d’implémenter des fonctionnalités de web scraping. Ces dernières ont été exposées sous forme de services REST, permettant leur intégration et leur consommation par le backend principal.
   \end{minipage}
   
   \vspace{0.3cm}
@@ -513,7 +513,7 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
   \hspace{0.3cm}
   \begin{minipage}[t]{0.78\textwidth}
     \vspace{0pt}
-    Le protocole WebSocket est un protocole réseau basé sur le protocole TCP. Celui-ci définit la façon dont les données sont échangées entre les réseaux. En raison de sa fiabilité et de son ef­fi­ca­cité, il est utilisé par presque tous les clients.
+    Le protocole WebSocket a été utilisé afin de mettre en place une messagerie en temps réel et de rendre l’ensemble de l’application réactive, permettant ainsi la mise à jour instantanée des données entre les utilisateurs.
   \end{minipage}
 
      \item \textbf{Redis} :\\[0.2cm]
@@ -530,7 +530,7 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
        \item \textbf{Keeycloack} :\\[0.2cm]
   \begin{minipage}[t]{0.12\textwidth}
     \vspace{0pt}
-    \includegraphics[width=1.5cm]{keycloack.png}
+    \includegraphics[height=1.5cm,width=2cm]{keycloak.png}
   \end{minipage}
   \hspace{0.3cm}
   \begin{minipage}[t]{0.78\textwidth}
@@ -632,11 +632,11 @@ Les tests que nous avons réalisés sur des échantillons de documents réels d'
 \textbf{Mistral OCR}, quant à lui, a démontré une supériorité manifeste sur trois points essentiels pour notre projet :
 
 \begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
-  \item \textbf{Traitement par lots natif} : contrairement à PaddleOCR qui traite les documents un par un, Mistral OCR permet d'analyser plusieurs PDF simultanément via son mécanisme de \textit{batch inference}, réduisant considérablement les temps de traitement lors des imports massifs de factures \cite{ref8}.
+  \item \textbf{Traitement par lots natif} : contrairement à PaddleOCR qui traite les documents un par un, Mistral OCR permet d'analyser plusieurs PDF simultanément via son mécanisme de \textit{batch inference}, réduisant considérablement les temps de traitement lors des imports massifs de factures \cite{ref_mistral_docs}.
   
-  \item \textbf{Précision monétaire} : la reconnaissance fiable des symboles de devise (€ , \textdollar , £) est cruciale pour notre module d'analyse des offres fournisseurs. Mistral OCR, grâce à son architecture multimodale, comprend le contexte financier et préserve l'intégrité des montants, là où PaddleOCR nécessiterait un post-traitement lourd et des règles de correction spécifiques \cite{ref9}.
+  \item \textbf{Précision monétaire} : la reconnaissance fiable des symboles de devise (€ , \textdollar , £) est cruciale pour notre module d'analyse des offres fournisseurs. Mistral OCR, grâce à son architecture multimodale, comprend le contexte financier et préserve l'intégrité des montants, là où PaddleOCR nécessiterait un post-traitement lourd et des règles de correction spécifiques \cite{ref_mistral_fr}.
   
-  \item \textbf{Aucun fine-tuning requis} : PaddleOCR, bien que puissant, exige un entraînement spécifique sur des jeux de données métier pour atteindre une précision optimale \cite{ref10}. Mistral OCR, déjà entraîné sur une diversité de documents industriels, offre une qualité de sortie immédiatement exploitable, accélérant ainsi le développement et réduisant la dette technique.
+  \item \textbf{Aucun fine-tuning requis} : PaddleOCR, bien que puissant, exige un entraînement spécifique sur des jeux de données métier pour atteindre une précision optimale \cite{ref_paddle_fr}. Mistral OCR, déjà entraîné sur une diversité de documents industriels, offre une qualité de sortie immédiatement exploitable, accélérant ainsi le développement et réduisant la dette technique.
 \end{itemize}
 
 \vspace{0.3cm}
