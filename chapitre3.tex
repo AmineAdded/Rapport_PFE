@@ -32,7 +32,7 @@ Ce chapitre couvre la première release du projet AssetFlow, intitulée
 \textbf{« Les Fondations »}. Elle regroupe deux sprints : le premier consacré à l'étude
 des technologies et à la mise en place de l'environnement de développement, et le second
 dédié au développement du module Employé et Admin. Pour chaque sprint, nous présentons les objectifs,
-le backlog et les réalisations techniques associées.
+le sprint backlog et les réalisations techniques associées.
 
 \vspace{0.6cm}
 
@@ -219,10 +219,10 @@ qui constituent les outils de base nécessaires au développement de l'applicati
 
 Cette phase d'apprentissage avait pour objectif de maîtriser les
 technologies retenues pour le projet. Nous avons développé plusieurs mini-applications
-progressives : une \textbf{To-Do List en Blazor} pour découvrir les composants de base,
+progressives : une application \textbf{To-Do List en Blazor} pour découvrir les composants de base,
 une \textbf{application de gestion de films} avec migration de SQLite vers SQL Server,
 et enfin un \textbf{projet structuré selon la Clean Architecture} afin de préparer
-l'architecture finale d'AssetFlow.
+l'architecture backend finale d'AssetFlow.
 
 \vspace{0.3cm}
 
@@ -346,7 +346,7 @@ des bases techniques solides pour les sprints suivants. & \\
 
 \vspace{0.4cm}
 
-Ce sprint vise à développer les espaces fonctionnels de l'Employé et de l'Administrateur. L'employé pourra visualiser ses matériels affectés, signaler des incidents, laisser des commentaires et communiquer en temps réel avec l'équipe IT via WebSocket. L'administrateur bénéficiera quant à lui d'une authentification biométrique par reconnaissance faciale via MediaPipe, d'une gestion des projets, d'un journal d'audit des actions utilisateurs, ainsi que de l'ensemble des fonctionnalités de l'achat et l'IT.
+Ce sprint vise à développer les espaces fonctionnels de l'Employé et de l'Administrateur. L'employé pourra visualiser ses matériels affectés, signaler des incidents, laisser des commentaires et communiquer en temps réel avec l'équipe IT via WebSocket. L'administrateur bénéficiera quant à lui d'une authentification biométrique par reconnaissance faciale via MediaPipe, d'une gestion des projets, d'un journal d'audit des actions utilisateurs et d'une \textbf{mémoire intelligente}, ainsi que de l'ensemble des fonctionnalités de l'achat et l'IT.
 
 \vspace{0.6cm}
 
@@ -573,28 +573,28 @@ Le modèle du domaine ci-dessous formalise les concepts métiers clés et leurs 
 
 % % Classe participantes
 \newpage
-\textbf{Diagrammes de classe participante :}
+\textbf{Diagrammes de classes participantes :}
 
 \vspace{0.2cm}
 
 Les diagrammes de classes participantes ci-dessous modélisent les composants essentiels impliqués dans chacune des fonctionnalités du sprint 2 :
 
 \vspace{0.4cm}
-\noindent Représentation des composants impliqués dans la \textbf{Consulter les articles d'un matéreil} :
+\noindent Représentation des composants impliqués dans la \textbf{consultation des articles d'un matériel} :
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{Sprint 2/Analyse/Diagramme de classe participantes Consulter les articles d'un matériel.drawio.png}
-    \caption{Diagramme de classe participante de « Consulter les articles d'un matériel »}
+    \caption{Diagramme de classes participantes de « Consulter les articles d'un matériel »}
     \label{fig:cp_consulter_articles}
 \end{figure}
 
-\noindent Représentation des composants impliqués dans \textbf{Signaler un incident sur un article} :
+\noindent Représentation des composants impliqués dans le \textbf{Signalement d'un incident sur un article} :
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{Sprint 2/Analyse/Diagramme de classe participantes Signaler un incident sur un article.drawio.png}
-    \caption{Diagramme de classe participante de « Signaler un incident sur un article »}
+    \caption{Diagramme de classes participantes de « Signaler un incident sur un article »}
     \label{fig:cp_commande}
 \end{figure}
 \newpage
@@ -604,7 +604,7 @@ Les diagrammes de classes participantes ci-dessous modélisent les composants es
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{Sprint 2/Analyse/Diagramme de classe participantes Ajouter un projet.drawio.png}
-    \caption{Diagramme de classe participante de « Ajouter un projet »}
+    \caption{Diagramme de classes participantes de « Ajouter un projet »}
     \label{fig:cp_ajouter_projet}
 \end{figure}
 
@@ -612,17 +612,17 @@ Les diagrammes de classes participantes ci-dessous modélisent les composants es
 \hspace{0.5cm}{\fontsize{12}{16}\selectfont \textbf{{4.3. Conception}}}
 
 \vspace{0.4cm}
-Cette section presente les artefacts de conception du deuxème sprint, comprenant :
+Cette section présente les artéfacts de conception du deuxième sprint, comprenant :
 
 \begin{itemize}[leftmargin=1cm, itemsep=4pt, label=\textbullet]
 
   \item Les diagrammes de classes conception.
 
-  \item Les diagrammes de sequence conception.
+  \item Les diagrammes de séquence conception.
 
 \end{itemize}
 
-\textbf{Diagrammes de classe conception :}
+\textbf{Diagrammes de classes conception :}
 
 \vspace{0.2cm}
 Schéma des composants implémentant \textbf{La Consultation des articles d'un matériel affecté à un employé} :
@@ -630,7 +630,7 @@ Schéma des composants implémentant \textbf{La Consultation des articles d'un m
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{Sprint 2/Conception/Classe conception/Diagramme de classe de conception Consulter les articles d'un matériel.drawio.png}
-    \caption{Diagramme de classe conception de « Consulter les articles d'un matériel »}
+    \caption{Diagramme de classes conception de « Consulter les articles d'un matériel »}
     \label{fig:cp_consulter_articles}
 \end{figure}
 
@@ -639,7 +639,7 @@ Schéma des composants implémentant \textbf{Le Signalement d'un incident sur un
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{Sprint 2/Conception/Classe conception/Diagramme de classe de conception Signaler un incident sur un article.drawio.png}
-    \caption{Diagramme de classe conception de « Signaler un incident sur un article »}
+    \caption{Diagramme de classes conception de « Signaler un incident sur un article »}
     \label{fig:cp_signaler_incident}
 \end{figure}
 
@@ -648,7 +648,7 @@ Schéma des composants implémentant \textbf{L'ajout d'un projet} :
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{Sprint 2/Conception/Classe conception/Diagramme de classe conception Ajouter un projet.drawio.png}
-    \caption{Diagramme de classe conception de « Ajouter un projet »}
+    \caption{Diagramme de classes conception de « Ajouter un projet »}
     \label{fig:cp_ajouter_projet}
 \end{figure}
 
@@ -750,7 +750,7 @@ En clôture de ce sprint, une revue a été tenue avec l'équipe AsteelFlash Tun
     \begin{itemize}
         \item Module de consultation des matériels affectés aux employés et des commentaires sur matériel
         \item Module de signalement et consultation des incidents
-        \item Module de communication en temps réel avec l'équipe IT
+        \item Module de communication en temps réel entre l'employé et l'équipe IT
         \item Module de gestion des projets (ajout, modification, suppression)
         \item Journal d'audit des actions utilisateurs
         \item Mémoire intelligente du système
@@ -787,4 +787,4 @@ La communication en temps réel avec WebSocket a abouti avec succès. & \\
 
 \vspace{0.3cm}
 
-Ce chapitre a couvert l'intégralité de la Release 1, structurée en deux sprints complémentaires. Le Sprint 1 a posé les fondations techniques du projet à travers l'étude des technologies et la mise en place de l'environnement de développement. Le Sprint 2 a quant à lui permis de livrer les modules Employé et Admin, intégrant notamment la consultation des matériels affectés aux employés, le signalement des incidents, la communication en temps réel via WebSocket, ainsi que la gestion des projets, le journal d'audit et la consultation du mémoire intelligente pour l'admin afin de suivre l'état global du système. Le chapitre suivant traitera la Release 2, qui englobera le Sprint 3 dédié au Module Achat et le Sprint 4 consacré au Module IT.
+Ce chapitre a couvert l'intégralité de la Release 1, structurée en deux sprints complémentaires. Le Sprint 1 a posé les fondations techniques du projet à travers l'étude des technologies et la mise en place de l'environnement de développement. Le Sprint 2 quant à lui a permis de livrer les modules Employé et Admin, intégrant notamment la consultation des matériels affectés aux employés, le signalement des incidents, la communication en temps réel via WebSocket, ainsi que la gestion des projets, le journal d'audit et la consultation du mémoire intelligente pour l'admin afin de suivre l'état global du système. Le chapitre suivant traitera la Release 2, qui englobera le Sprint 3 dédié au Module Achat et le Sprint 4 consacré au Module IT.
