@@ -21,7 +21,7 @@
 
 \vspace{0.4cm}
 
-Avant de se lancer dans le développement, il est indispensable de bien cerner ce que l'application doit faire et pour qui elle le fait. Ce chapitre est justement consacré à cette étape de cadrage, nous y identifions les différents profils d'utilisateurs qui interagiront avec la solution, nous listons les fonctionnalités attendues, et nous organisons l'ensemble du travail à travers un backlog produit structuré en user stories. Cette démarche nous a permis d'avoir une vision claire des priorités et de planifier les sprints de développement de manière cohérente avec les besoins réels du terrain.
+Avant de se lancer dans le développement, il est indispensable de bien cerner ce que l'applica-tion doit faire et pour qui elle le fait. Ce chapitre est justement consacré à cette étape de cadrage, nous y identifions les différents profils d'utilisateurs qui interagiront avec la solution, nous listons les fonctionnalités attendues, et nous organisons l'ensemble du travail à travers un backlog produit structuré en user stories. Cette démarche nous a permis d'avoir une vision claire des priorités et de planifier les sprints de développement de manière cohérente avec les besoins réels du terrain.
 
 \vspace{0.6cm}
 
@@ -38,16 +38,14 @@ L'application AssetFlow est destinée à plusieurs types d'utilisateurs, chacun 
 \begin{itemize}[leftmargin=1.5cm, itemsep=6pt, label=\textbullet]
 
   \item \textbf{L'Employé} :\\[0.1cm]
-  C'est l'utilisateur final de l'application. Son interaction avec le système reste volontairement simple : il peut consulter les matériels qui lui ont été affectés, accéder aux détails de chaque article (numéro de série, état, etc.), signaler un incident lorsqu'il constate un dysfonctionnement sur l'un d'eux et communiuqer en temps réel avec l'équipe IT. Finalement, ils peuven laisser ou supprimer un commentaire sur un matériel précis qui lui sont affecté.
+  C'est l'utilisateur final de l'application. Son interaction avec le système reste volontairement simple : il peut consulter les matériels qui lui ont été affectés, accéder aux détails de chaque article (numéro de série, état, etc.), signaler un incident lorsqu'il constate un dysfonctionnement sur l'un d'eux et communiuqer en temps réel avec l'équipe IT. Finalement, ils peuvent laisser ou supprimer un commentaire sur un matériel précis qui lui sont affecté.
 
   \item \textbf{L'Équipe IT} :\\[0.1cm]
-  Ce profil est dédié à la gestion opérationnelle et technique du parc informatique. L’équipe IT prend en charge l’affectation des matériels aux employés et aux projets, le suivi des incidents signalés ainsi que le contrôle de l’état du stock et des seuils minimaux. Elle traite également les demandes internes liées aux équipements et peut initier des demandes d’achat auprès de l’équipe des achats lorsque cela est nécessaire, tout en consultant et analysant les offres fournisseurs reçues. Elle dispose d’un outil OCR lui permettant d’extraire automatiquement les informations nécessaires contenues dans les documents PDF  afin de faciliter leur exploitation. En plus, elle peut communiquer en temps réel avec les employés.
+  Ce profil est dédié à la gestion opérationnelle et technique du parc informatique. Le service IT prend en charge l’affectation des matériels aux employés et aux projets, le suivi des incidents signalés ainsi que le contrôle de l’état du stock et des seuils minimaux. Ce dernier traite également les incidents internes liées aux équipements et peut initier des demandes d’achat auprès de l’équipe des achats lorsque cela est nécessaire, tout en consultant et analysant les offres fournisseurs reçues. Il dispose d’un outil OCR lui permettant d’extraire automatiquement les informations nécessaires contenues dans les documents PDF  afin de faciliter leur exploitation. Finalement, un agent IT peut communiquer en temps réel avec les employés.
    \item \textbf{L'Équipe Achat} :\\[0.1cm]
-Ce profil est dédié à la gestion des aspects commerciaux et logistiques du parc. L’équipe des achats prend en charge les fournisseurs, suit les commandes passées pour chaque matériel, et traite les demandes d’achat émises par l’équipe IT en y attachant les offres correspondantes. Elle dispose également d’un outil de web scraping lui permettant de collecter automatiquement des articles depuis des sites marchands spécialisés afin de faciliter la comparaison des prix et des références disponibles sur le marché. Finalement, elle peut communiquer en temps réel avec l’équipe IT. Elle communique également avec un agent d’intelligence artificielle composé de plusieurs sous-agents : un agent orchestrateur chargé de coordonner les interactions, un agent de recherche web permettant de rechercher des informations et des offres fournisseurs en ligne, et un agent de base de données proposant des actions pour interroger et manipuler les données du système.
-
+  Ce profil est dédié à la gestion des aspects commerciaux et logistiques du parc. L’équipe des achats prend en charge les fournisseurs, suit les commandes passées pour chaque matériel et traite les demandes d’achat émises par l’équipe IT en y associant les offres correspondantes. Elle dispose également d’un outil de web scraping permettant de collecter automatiquement des articles depuis des sites marchands spécialisés afin de faciliter la comparaison des prix et des références disponibles sur le marché. Enfin, elle peut communiquer en temps réel avec l’équipe IT ainsi qu’avec un agent d’intelligence artificielle chargé d’assister les utilisateurs dans la recherche d’informations et des offres fournisseurs sur le web et l’interaction avec les données du système.
   \item \textbf{L'Administrateur} :\\[0.1cm]
-  L'administrateur est le gestionnaire global de la plateforme. Il dispose de l'ensemble des droits accordés à l'équipe IT et à l'équipe des achats, ce qui lui confère une vision transversale et complète de toutes les activités de l'application. Il peut ainsi gérer les projets et s'authentifier avec la reconnaissance faciale pour plus de sécurité sur l'espace admin.Finalement, il peut aussi consulter un journal d'audit afin de consulter les actions effectuées par les utilisateurs.
-
+L’administrateur est le gestionnaire global de la plateforme. Il dispose de l’ensemble des droits accordés à l’équipe IT et à l’équipe des achats, ce qui lui confère une vision transversale et complète de toutes les activités de l’application. Il peut ainsi gérer les projets et s’authentifier via la reconnaissance faciale pour renforcer la sécurité de l’espace administrateur. Il a également la possibilité de consulter un journal d’audit afin de suivre les actions effectuées par les utilisateurs, ainsi qu’une mémoire intelligente lui offrant une vue globale et structurée de l’état du système et les relations entre les entités.
 \end{itemize}
 
 \vspace{0.6cm}
@@ -88,7 +86,7 @@ Cette section détaille les fonctionnalités que l'application doit offrir à ch
   \item Communiquer en temps réel avec les employés.
   \item Saisir et supprimer des commentaires sur un matériel précis.
   \item Consulter les commentaires saisis par les employés sur un matériel précis et les classer en positif , négatif et neutre avec sentiment analysis.
-  \item Consulter l'historique d'un matériel.
+  \item Consulter l'historique d'un article d'un matériel.
   
 \end{itemize}
 
@@ -104,7 +102,7 @@ Cette section détaille les fonctionnalités que l'application doit offrir à ch
   \item Lancer un web scraping sur un matériel pour collecter automatiquement les articles disponibles depuis des sites marchands spécialisés.
   \item Consulter un tableau de bord de statistiques sur les matériels et les demandes d'achats.
   \item Communiquer en temps réel avec le service IT.
-  \item Communiquer avec un agent AI pour lui aider à agir sur la base de donnée ou chercher des informations sur le web.
+  \item Communiquer avec un agent AI pour lui aider à agir sur la base de données ou chercher des informations sur le web.
 \end{itemize}
 
 \vspace{0.3cm}
@@ -115,8 +113,8 @@ Cette section détaille les fonctionnalités que l'application doit offrir à ch
   \item Accéder à l'ensemble des fonctionnalités de l'équipe IT et de l'équipe des achats.
   \item Gérer les projets.
   \item Peut s'authentifier via reconnaissance faciale.
-  \item Peut enregistrer son visage pour l'authentification.
-  \item Consulter un journal d'audit des action critiques.
+  \item Peut enregistrer son visage pour l'authentification faciale.
+  \item Consulter un journal d'audit des actions critiques.
   \item Consulter une mémoire intelligente portant des informations sur le système.
 \end{itemize}
 
@@ -308,7 +306,7 @@ En tant que membre de l'équipe IT, je veux consulter et traiter les incidents s
 \hspace{0.04\textwidth}%
 \begin{minipage}[t]{0.30\textwidth}
 \begin{tcolorbox}[uscard=green]
-En tant que membre de l'équipe IT, je veux consulter l'historique d'un matériel afin de connaitre son cycle de vie.\end{tcolorbox}
+En tant que membre de l'équipe IT, je veux consulter l'historique d'un article d'un matériel afin de connaitre son cycle de vie.\end{tcolorbox}
 \end{minipage}%
 \hspace{0.04\textwidth}%
 \begin{minipage}[t]{0.30\textwidth}
@@ -399,7 +397,7 @@ En tant que membre de l'équipe achat, je veux lancer un web scraping sur un mat
 \hspace{0.04\textwidth}%
 \begin{minipage}[t]{0.30\textwidth}
 \begin{tcolorbox}[uscard=orange]
-En tant que membre de l'équipe achat, je veux consulter un tableau de bord de statistiques afin de suivre l'état de stock.
+En tant que membre de l'équipe achat, je veux consulter un tableau de bord de statistiques afin de suivre l'état du stock.
 \end{tcolorbox}
 \end{minipage}
 \hspace{0.04\textwidth}%
@@ -458,7 +456,7 @@ En tant que membre de l’équipe achat, je veux utiliser un agent IA intelligen
 \noindent%
 \begin{minipage}[t]{0.30\textwidth}
 \begin{tcolorbox}[uscard=violet]
-En tant qu'admin, je veux accéder à toutes les fonctionnalités de l'équipe IT afin de superviser la gestion complète du parc informatique.
+En tant qu’admin, je veux accéder à toutes les fonctionnalités de l’équipe IT afin de disposer des mêmes permissions et niveaux d’accès que cette équipe.
 \end{tcolorbox}
 \end{minipage}%
 \hspace{0.04\textwidth}%
@@ -480,7 +478,7 @@ En tant qu'admin, je veux accéder à toutes les fonctionnalités de l'équipe a
 \noindent%
 \begin{minipage}[t]{0.30\textwidth}
 \begin{tcolorbox}[uscard=violet]
-  En tant qu'admin, je veux pouvoir m'authentifier via la reconnaissance faciale afin d'accéder au panneau d'administration de manière sécurisée et sans saisir mon mot de passe.
+  En tant qu'admin, je veux pouvoir m'authentifier via la reconnaissance faciale afin d'accéder au panneau d'administration de manière sécurisée et sans saisir un mot de passe.
 \end{tcolorbox}
 \end{minipage}
 \hspace{0.04\textwidth}%
@@ -958,135 +956,135 @@ En tant qu'admin, je veux consulter une mémoire intelligente afin d'avoir une v
   & Moyenne \\
 
 \cline{2-5}
-& US 92 & Exporter stocks au format PDF ou Excel
+& US 91 & Exporter stocks au format PDF ou Excel
   &\quad En tant que membre de l'équipe IT ou Admin, je veux exporter la liste des stocks au format PDF ou Excel afin de pouvoir analyser et partager les données d'inventaire en dehors de l'application.
   & Faible \\
 \cline{2-5}
-& US 93 & Envoyer et recevoir messages en temps réel (IT)
+& US 92 & Envoyer et recevoir messages en temps réel (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux envoyer et recevoir des messages en temps réel afin de communiquer instantanément avec les employés.
   & Faible \\
 \cline{2-5}
-& US 94 & Savoir si un message a été vu (IT)
+& US 93 & Savoir si un message a été vu (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux savoir si mon message a été vu afin de confirmer que l'employé en a pris connaissance.
   & Moyenne \\
 \cline{2-5}
-& US 95 & Voir quand un employé est en train d'écrire
+& US 94 & Voir quand un employé est en train d'écrire
   &\quad En tant que membre de l'équipe IT ou Admin, je veux voir quand un employé est en train d'écrire afin d'anticiper sa réponse.
   & Moyenne \\
 \cline{2-5}
-& US 96 & Voir statut en ligne/hors ligne d'un employé
+& US 95 & Voir statut en ligne/hors ligne d'un employé
   &\quad En tant que membre de l'équipe IT ou Admin, je veux voir le statut en ligne/hors ligne d'un employé afin de savoir s'il est disponible.
   & Moyenne \\
 \cline{2-5}
-& US 97 & Consulter historique des messages (IT)
+& US 96 & Consulter historique des messages (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter l'historique des messages afin de retrouver les échanges précédents.
   & Moyenne \\
 \cline{2-5}
-& US 98 & Voir liste des projets actifs
+& US 97 & Voir liste des projets actifs
   &\quad En tant que membre de l'équipe IT ou Admin, je veux voir la liste des projets actifs (non terminés) avec leur statut et priorité afin de choisir le projet destinataire du matériel.
   & Moyenne \\
 \cline{2-5}
-& US 99 & Filtrer projets par nom ou responsable
+& US 98 & Filtrer projets par nom ou responsable
   &\quad En tant que membre de l'équipe IT ou Admin, je veux filtrer les projets par nom ou responsable afin de trouver rapidement le projet souhaité.
   & Moyenne \\
 \cline{2-5}
-& US 100 & Sélectionner matériel et articles à affecter au projet
+& US 99 & Sélectionner matériel et articles à affecter au projet
   &\quad En tant que membre de l'équipe IT ou Admin, je veux sélectionner un matériel disponible et choisir les articles individuels à affecter afin de contrôler précisément quels équipements physiques sont assignés au projet.
   & Moyenne \\
 \cline{2-5}
-& US 101 & Résumé en temps réel avant confirmation
+& US 100 & Résumé en temps réel avant confirmation
   &\quad En tant que membre de l'équipe IT ou Admin, je veux voir un résumé en temps réel (matériel, articles, projet) afin de vérifier l'affectation avant de la confirmer.
   & Moyenne \\
 \cline{2-5}
-& US 102 & Voir affectations actives par projet
+& US 101 & Voir affectations actives par projet
   &\quad En tant que membre de l'équipe IT ou Admin, je veux voir la liste des affectations actives par projet afin d'identifier rapidement les équipements à récupérer.
   & Moyenne \\
 \cline{2-5}
-& US 103 & Révoquer une affectation de projet
+& US 102 & Révoquer une affectation de projet
   &\quad En tant que membre de l'équipe IT ou Admin, je veux révoquer une affectation d'un projet afin de récupérer les équipements lorsqu'un projet est terminé ou suspendu.
   & Moyenne \\
 \cline{2-5}
-& US 104 & Consulter matériels affectés (IT)
+& US 103 & Consulter matériels affectés (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter tous les matériels qui me sont affectés afin de suivre facilement mes équipements.
   & Moyenne \\
 \cline{2-5}
-& US 105 & Consulter articles affectés (IT)
+& US 104 & Consulter articles affectés (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter tous les articles qui me sont affectés pour un matériel précis afin de suivre précisément l'état de ce matériel.
   & Moyenne \\
 \cline{2-5}
-& US 106 & Signaler incident sur article (IT)
+& US 105 & Signaler incident sur article (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux signaler un incident sur un article afin qu'il soit réparé par l'équipe IT.
   & Moyenne \\
 \cline{2-5}
-& US 107 & Consulter incidents sur article (IT)
+& US 106 & Consulter incidents sur article (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter les incidents sur un article afin de savoir son état traité ou non.
   & Moyenne \\
 \cline{2-5}
-& US 108 & Consulter fiche équipement via QR code (IT)
+& US 107 & Consulter fiche équipement via QR code (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter la fiche des détails d'un article via un QR code afin de le consulter via mobile.
   & Moyenne \\
 \cline{2-5}
-& US 109 & Consulter mes demandes d'achat (IT)
+& US 108 & Consulter mes demandes d'achat (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter mes demandes d'achat.
   & Moyenne \\
 \cline{2-5}
-& US 110 & Créer une demande d'achat (IT)
+& US 109 & Créer une demande d'achat (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux créer une demande d'achat.
   & Moyenne \\
 \cline{2-5}
-& US 111 & Consulter détails d'une demande d'achat (IT)
+& US 110 & Consulter détails d'une demande d'achat (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter les détails d'une demande d'achat.
   & Moyenne \\
 \cline{2-5}
-& US 112 & Supprimer une demande d'achat (IT)
+& US 111 & Supprimer une demande d'achat (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux supprimer une demande d'achat.
   & Moyenne \\
 \cline{2-5}
-& US 113 & Modifier une demande d'achat (IT)
+& US 112 & Modifier une demande d'achat (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux modifier une demande d'achat.
   & Moyenne \\
 \cline{2-5}
-& US 114 & Chercher une demande achat (IT)
+& US 113 & Chercher une demande achat (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux chercher une demande achat.
   & Moyenne \\
 \cline{2-5}
-& US 115 & Filtrer demandes achat par état (IT)
+& US 114 & Filtrer demandes achat par état (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux filtrer les demandes achat par état.
   & Moyenne \\
 \cline{2-5}
-& US 116 & Consulter offres attachées à une demande d'achat (IT)
+& US 115 & Consulter offres attachées à une demande d'achat (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter les offres attachées à une demande d'achat.
   & Moyenne \\
 \cline{2-5}
-& US 117 & Consulter le PDF de l'offre (IT)
+& US 116 & Consulter le PDF de l'offre (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter le pdf de l'offre.
   & Moyenne \\
 \cline{2-5}
-& US 118 & Écrire un commentaire sur un matériel (IT)
+& US 117 & Écrire un commentaire sur un matériel (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux écrire un commentaire sur un matériel afin de donner mon avis.
   & Faible \\
 \cline{2-5}
-& US 119 & Supprimer un commentaire (IT)
+& US 118 & Supprimer un commentaire (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux supprimer un commentaire.
   & Faible \\
 \cline{2-5}
-& US 120 & Consulter mes commentaires (IT)
+& US 119 & Consulter mes commentaires (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter les commentaires que j'ai rédigé.
   & Faible \\
 \cline{2-5}
-& US 121 & Consulter les statistiques (IT)
+& US 120 & Consulter les statistiques (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter les statistiques afin de suivre les métriques.
   & Moyenne \\
 \cline{2-5}
-& US 122 & Filtrer statistiques par date (IT)
+& US 121 & Filtrer statistiques par date (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux filtrer les statistiques par date afin de faciliter la consultation des statistiques.
   & Moyenne \\
 \cline{2-5}
-& US 123 & Télécharger statistiques (IT)
+& US 122 & Télécharger statistiques (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux télécharger les statistiques sous format svg, pdf, csv.
   & Faible \\
 \cline{2-5}
-& US 124 & Consulter l'historique d'un matériel (IT)
+& US 123 & Consulter l'historique d'un matériel (IT)
   &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter l'historique d'un matériel afin de suivre son état et ses modifications.
   & Moyenne \\
 \hline
@@ -1095,27 +1093,27 @@ En tant qu'admin, je veux consulter une mémoire intelligente afin d'avoir une v
 % SPRINT 5 — Intégration AI & Auth & Déploiement
 % ══════════════════════════════════════
 \multirow{4}{=}{\centering\textbf{Sprint 5\\[4pt] Intégration AI \& Auth \& Déploiement}}
-& US 125 & Consulter liste des offres fournisseurs
+& US 124 & Consulter liste des offres fournisseurs
   & \quad En tant que membre de l'équipe IT, je veux voir la liste des offres fournisseurs soumises pour une demande d'achat, afin de pouvoir les consulter et comparer avant de faire mon choix.
   & Moyenne \\
 \cline{2-5}
-& US 126 & Lancer analyse OCR sur PDF d'une offre
+& US 125 & Lancer analyse OCR sur PDF d'une offre
   & \quad En tant que membre de l'équipe IT, je veux lancer une analyse OCR sur le PDF d'une offre, afin d'extraire automatiquement les informations de la facture sans avoir à les lire entièrement.
   & Haute \\
 \cline{2-5}
-& US 127 & Consulter résultats OCR extraits
+& US 126 & Consulter résultats OCR extraits
   & \quad En tant que membre de l'équipe IT, je veux consulter les résultats OCR extraits (prix, délai, garantie, frais de livraison, lignes de commande), afin d'avoir une vue structurée des données de chaque offre.
   & Moyenne \\
 \cline{2-5}
-& US 128 & Persistance des résultats OCR
+& US 127 & Persistance des résultats OCR
   & \quad En tant que membre de l'équipe IT, je veux retrouver les résultats OCR d'une offre déjà analysée lorsque je reviens sur la page, afin de ne pas avoir à relancer l'analyse à chaque visite.
   & Moyenne \\
 \cline{2-5}
-& US 129 & Corriger manuellement les données OCR
+& US 128 & Corriger manuellement les données OCR
   & \quad En tant que membre de l'équipe IT, je veux corriger ou compléter manuellement les informations extraites par l'OCR, afin de garantir l'exactitude des données avant de confirmer mon choix.
   & Moyenne \\
 \cline{2-5}
-& US 130 & Confirmer le choix d'une offre
+& US 129 & Confirmer le choix d'une offre
   & \quad En tant que membre de l'équipe IT, je veux sélectionner et confirmer une seule offre parmi les propositions reçues, afin d'enregistrer définitivement mon choix dans le système.
   & Moyenne \\
 \cline{2-5}
@@ -1123,109 +1121,107 @@ En tant qu'admin, je veux consulter une mémoire intelligente afin d'avoir une v
   & \quad En tant qu'équipe Scrum, je dois utiliser le modèle Llama 4 via l'API Groq pour transformer le texte Markdown extrait par Mistral OCR en données JSON structurées, afin de rendre les informations des factures exploitables par l'interface utilisateur.
   & Haute \\
 \cline{2-5}
-& US 131 & Accéder à un assistant IA
+& US 130 & Accéder à un assistant IA
   & \quad En tant que membre de l'équipe IT, je veux accéder à un assistant IA via un bouton flottant sur la page des offres, afin de pouvoir poser des questions sur les offres sans quitter la page.
   & Moyenne \\
 \cline{2-5}
-& US 132 & Assistant IA analyse automatique des offres
+& US 131 & Assistant IA analyse automatique des offres
   & \quad En tant que membre de l'équipe IT, je veux que l'assistant IA analyse automatiquement les données OCR de toutes les offres disponibles, afin d'obtenir des recommandations basées sur des informations concrètes extraites des factures.
   & Haute \\
 \cline{2-5}
-& US 133 & Poser des questions à l'assistant IA
+& US 132 & Poser des questions à l'assistant IA
   & \quad En tant que membre de l'équipe IT, je veux pouvoir poser des questions à l'assistant sur les offres (budget, délai, garantie), afin d'obtenir une aide à la décision personnalisée selon mes critères.
   & Moyenne \\
 \cline{2-5}
-& US 134 & Être alerté des interruptions des services IA (Circuit Breaker)
+& US 133 & Être alerté des interruptions des services IA (Circuit Breaker)
   & \quad En tant que membre de l'équipe IT, je veux être informé des interruptions des services OCR, chatbot et sentiment afin de comprendre le problème.
   & Moyenne \\
 \cline{2-5}
-& US 135 & Badge recommandation sur l'offre
+& US 134 & Badge recommandation sur l'offre
   & \quad En tant que membre de l'équipe IT, je veux que l'offre recommandée par l'assistant soit visuellement marquée d'un badge "RECOMMANDÉ" sur sa carte, afin de l'identifier immédiatement parmi toutes les offres.
   & Moyenne \\
 \cline{2-5}
-& US 136 & Persistance historique conversation
+& US 135 & Persistance historique conversation
   & \quad En tant que membre de l'équipe IT, je veux retrouver l'historique de ma conversation et la recommandation en cours lorsque je reviens sur la page, afin de ne pas perdre le contexte de mes échanges avec l'assistant.
   & Moyenne \\
 \cline{2-5}
-& US 137 & Suppression automatique après confirmation
+& US 136 & Suppression automatique après confirmation
   & \quad En tant que membre de l'équipe IT, je veux que l'historique du chat et la recommandation soient automatiquement supprimés après confirmation de mon choix d'offre, afin de ne pas conserver des données obsolètes.
   & Moyenne \\
 \cline{2-5}
-& US 138 & Enregistrement du visage
+& US 137 & Enregistrement du visage
   & \quad En tant qu'admin, je veux accéder à une page dédiée pour enregistrer mon visage afin de pouvoir utiliser la reconnaissance faciale comme méthode de connexion alternative.
   & Haute \\
 \cline{2-5}
-& US 139 & Captures multiples du visage
+& US 138 & Captures multiples du visage
   & \quad En tant qu'admin, je veux effectuer plusieurs captures de mon visage (5 frames) afin d'obtenir un profil facial moyenné et plus robuste aux variations légères de position.
   & Moyenne \\
 \cline{2-5}
-& US 140 & Détection visage en temps réel
+& US 139 & Détection visage en temps réel
   & \quad En tant qu'admin, je veux voir en temps réel si mon visage est bien détecté par la caméra afin de savoir quand je peux lancer la capture.
   & Haute \\
 \cline{2-5}
-& US 141 & Confirmation avant sauvegarde
+& US 140 & Confirmation avant sauvegarde
   & \quad En tant qu'admin, je veux confirmer l'enregistrement avant la sauvegarde afin d'éviter d'enregistrer un profil de mauvaise qualité.
   & Faible \\
 \cline{2-5}
-& US 142 & Authentification par reconnaissance faciale
+& US 141 & Authentification par reconnaissance faciale
   & \quad En tant qu'admin, je veux être authentifié uniquement si mon visage correspond au profil enregistré afin de garantir qu'aucune autre personne ne peut accéder au panneau admin via cette méthode.
   & Haute \\
 \cline{2-5}
-& US 143 & Réenregistrement du visage
+& US 142 & Réenregistrement du visage
   & \quad En tant qu'admin, je veux pouvoir réenregistrer mon visage à tout moment afin de mettre à jour mon profil si les conditions de capture initiales étaient mauvaises.
   & Moyenne \\
 \cline{2-5}
-& US 144 & Consulter commentaires par matériel
+& US 143 & Consulter commentaires par matériel
   & \quad En tant que membre de l'équipe IT, je veux consulter tous les commentaires par matériel.
   & Moyenne \\
 \cline{2-5}
-& US 145 & Supprimer un commentaire
+& US 144 & Supprimer un commentaire
   & \quad En tant que membre de l'équipe IT, je veux supprimer un commentaire afin d'éliminer les commentaires toxiques ou qui ont un contenu inapproprié.
   & Moyenne \\
 \cline{2-5}
-& US 146 & Chercher commentaires par matériel
+& US 145 & Chercher commentaires par matériel
   & \quad En tant que membre de l'équipe IT, je veux chercher les commentaires par matériel afin de consulter un matériel donné.
   & Moyenne \\
 \cline{2-5}
-& US 147 & Voir analyse de sentiments
+& US 146 & Voir analyse de sentiments
   & \quad En tant que membre de l'équipe IT, je veux voir le résultat de l'analyse de sentiments sur un matériel.
   & Moyenne \\
 \cline{2-5}
-& US 148 & Filtrer commentaires par type d'acteur
+& US 147 & Filtrer commentaires par type d'acteur
   & \quad En tant que membre de l'équipe IT, je veux filtrer les commentaires par type d'acteur (employé, achat, IT) afin de faciliter la recherche.
   & Moyenne \\
 \cline{2-5}
-% ── Nouvelles US Agent IA Achat ──────────────────────────────────────
-& US 149 & Interroger l'agent IA sur la base de données
+& US 148 & Interroger l'agent IA sur la base de données
   & \quad En tant que membre de l'équipe Achat, je veux demander à l'agent IA des informations de ma base de données afin d'obtenir rapidement des réponses sur les données métier sans accéder manuellement aux données.
   & Haute \\
 \cline{2-5}
-& US 150 & Recherches web via l'agent IA
+& US 149 & Recherches web via l'agent IA
   & \quad En tant que membre de l'équipe Achat, je veux que l'agent IA me réalise des recherches web afin de consulter des offres disponibles sur le marché.
   & Haute \\
 \cline{2-5}
-& US 151 & Notification seuil atteint par l'agent IA
+& US 150 & Notification seuil atteint par l'agent IA
   & \quad En tant que membre de l'équipe Achat, je veux que l'agent IA me notifie sur les matériaux qui ont atteint le seuil afin de prendre les actions nécessaires.
   & Haute \\
 \cline{2-5}
-& US 152 & Proposition de commande automatique par l'agent IA
+& US 151 & Proposition de commande automatique par l'agent IA
   & \quad En tant que membre de l'équipe Achat, je veux que l'agent IA me propose de commander automatiquement un matériel existant dont le stock est inférieur au seuil défini, afin d'assurer le réapprovisionnement.
   & Haute \\
 \cline{2-5}
-& US 153 & Approuver ou refuser une commande proposée par l'agent IA
+& US 152 & Approuver ou refuser une commande proposée par l'agent IA
   & \quad En tant que membre de l'équipe Achat, je veux pouvoir approuver ou refuser une commande proposée par l'agent IA afin de valider les décisions de réapprovisionnement.
   & Haute \\
 \cline{2-5}
-% ── Fin nouvelles US ─────────────────────────────────────────────────
-& US 154 & Déconnexion
+& US 153 & Déconnexion
   & \quad En tant qu'utilisateur, je veux me déconnecter afin de sécuriser mon compte après utilisation.
   & Faible \\
 \cline{2-5}
-& US 155 & Création de compte
+& US 154 & Création de compte
   & \quad En tant qu'utilisateur, je veux créer un compte afin d'accéder à la plateforme.
   & Moyenne \\
 \cline{2-5}
-& US 156 & Connexion à l'application
+& US 155 & Connexion à l'application
   & \quad En tant qu'utilisateur, je veux me connecter à l'application afin d'accéder à mon espace.
   & Moyenne \\
 \cline{2-5}

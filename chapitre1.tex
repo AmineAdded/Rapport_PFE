@@ -21,7 +21,7 @@
 
 \vspace{0.4cm}
 
-Ce chapitre constitue la base sur laquel repose l'ensemble de notre travail. Dans ce chapitre, nous présenterons dans un premier temps l'organisme d'accueil, AsteelFlash Tunisie, en décrivant l'activité de l'entreprise, son organisation, ainsi que son environnement informatique. Ensuite, nous exposerons la problématique de l'entreprise dans la gestion de son parc informatique tout  en analysant les limites des pratiques actuelles. Enfin, nous présenterons la solution  qui sera développée pour répondre au besoin de l'entreprise, ainsi que la méthodologie  qui sera adoptée pour mener à bien ce projet.
+Ce chapitre constitue la base sur laquel repose l'ensemble de notre travail. Dans ce chapitre, nous présenterons dans un premier temps l'organisme d'accueil AsteelFlash Tunisie en décrivant l'activité de l'entreprise, son organisation, ainsi que son environnement informatique. Ensuite, nous exposerons la problématique de l'entreprise dans la gestion de son parc informatique tout  en analysant les limites des pratiques actuelles. Enfin, nous présenterons la solution  qui sera développée pour répondre au besoin de l'entreprise, ainsi que la méthodologie  qui sera adoptée pour mener à bien ce projet.
 \vspace{0.6cm}
 
 \phantomsection
@@ -104,7 +104,7 @@ Cette approche manuelle présente de nombreuses lacunes qui affectent directemen
   \item \textbf{Erreurs humaines} : La saisie manuelle dans des fichiers Excel engendre fréquemment des données incorrectes ou obsolètes, compromettant la fiabilité des informations sur le parc informatique.
   \item \textbf{Absence de traçabilité} : Le suivi des équipements affectés aux utilisateurs et aux projets reste insuffisant, rendant difficile la détection des matériels non retournés ou mal attribués.
   \item \textbf{Absence d'alertes automatiques} : Aucun mécanisme ne signale lorsqu'un stock descend en dessous d'un seuil critique, ce qui peut entraîner des ruptures non anticipées.
-  \item \textbf{Communication fragmentée} : Les échanges entre le service IT et l'équipe des achats se font sans plateforme commune, générant des délais et des risques de perte d'information.
+  \item \textbf{Communication fragmentée} : Les échanges entre le service IT et l'équipe achat se font sans plateforme commune, générant des délais et des risques de perte d'information.
   \item \textbf{Traitement manuel des offres et incidents} : L'absence d'automatisation dans le traitement des offres fournisseurs et des incidents signalés par les employés ralentit considérablement les délais de réponse.
 \end{itemize}
 
@@ -212,7 +212,7 @@ Dans le cadre de ce projet, les rôles Scrum ont été définis comme suit :
 \begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
   \item \textbf{Product Owner} : Chargé de définir les priorités fonctionnelles et de gérer le backlog produit, ce rôle a été assuré par \textbf{Monsieur Ramzi Hosni}, notre encadrant en entreprise chez AsteelFlash Tunisie.
   \item \textbf{Scrum Master} : Garant du bon déroulement des cérémonies Scrum et facilitateur pour lever les obstacles rencontrés par l'équipe, ce rôle a été tenu par \textbf{Madame Anissa Chalouah}, notre encadrante académique à l'ISET de Bizerte.
-  \item \textbf{Équipe de développement} : Composée des deux développeurs que nous sommes, nous avons pris en charge l'intégralité des tâches techniques, de la conception à l'implémentation et aux tests des fonctionnalités.
+  \item \textbf{Équipe de développement} : Composée des deux développeurs que nous sommes, nous avons pris en charge l'intégralité des tâches techniques, de la conception à l'implé-mentation et aux tests des fonctionnalités.
 \end{itemize}
 
 \begin{figure}[H]
@@ -280,7 +280,7 @@ Les outils suivants ont été utilisés tout au long du cycle de développement 
   \hspace{0.3cm}
   \begin{minipage}[t]{0.78\textwidth}
     \vspace{0pt}
-    Éditeur de code léger et polyvalent, employé pour le développement Python/Flask et la gestion des fichiers de configuration, grâce à sa légèreté et à ses nombreuses extensions.
+    Éditeur de code léger et polyvalent, employé pour le développement des applications web et la gestion des fichiers de configuration, grâce à sa légèreté et à ses nombreuses extensions.
   \end{minipage}
 
   \item \textbf{Postman} :\\[0.2cm]
@@ -302,7 +302,7 @@ Les outils suivants ont été utilisés tout au long du cycle de développement 
   \hspace{0.3cm}
   \begin{minipage}[t]{0.78\textwidth}
     \vspace{0pt}
-    Employé pour la conception des diagrammes UML , en raison de sa simplicité d'utilisation et de sa gratuité.
+    Employé pour la conception des diagrammes UML, en raison de sa simplicité d'utilisation et de sa gratuité.
   \end{minipage}
 
   \item \textbf{Stitch} :\\[0.2cm]
@@ -381,7 +381,7 @@ Les outils suivants ont été utilisés tout au long du cycle de développement 
   \hspace{0.3cm}
   \begin{minipage}[t]{0.78\textwidth}
     \vspace{0pt}
-    RedisInsight – la meilleure interface graphique d'administration de Redis. Redis CloudEntièrement géré et intégré avec Google Cloud, Azure et AWS. Redis SoftwareLogiciel auto-géré avec conformité et fiabilité de niveau entreprise. 
+    RedisInsight – est une interface graphique d’administration de Redis permettant de visualiser, gérer et analyser les données de manière intuitive. 
   \end{minipage}
 
 \end{itemize}
@@ -442,7 +442,7 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
   \hspace{0.3cm}
   \begin{minipage}[t]{0.78\textwidth}
     \vspace{0pt}
-    Langage utilisé pour le développement du module OCR et des traitements intelligents, en raison de sa richesse en bibliothèques d'intelligence artificielle et de traitement de données.
+    Langage utilisé pour le développement du module OCR et Web scraping et des traitements intelligents, en raison de sa richesse en bibliothèques d'intelligence artificielle et de traitement de données.
   \end{minipage}
 \vspace{0pt}
     \item \textbf{Javascript} :\\[0.2cm]
@@ -502,7 +502,7 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
   \hspace{0.3cm}
   \begin{minipage}[t]{0.78\textwidth}
     \vspace{0pt}
-    Base de données légère utilisée pour les besoins spécifiques du module Python/Flask, en raison de sa simplicité de déploiement et de sa rapidité d'accès aux données locales.
+    C'est un système de gestion de base de données relationnelle léger, autonome et basé sur un fichier unique, ne nécessitant pas de serveur dédié pour fonctionner.
   \end{minipage}
 
    \item \textbf{WebSocket} :\\[0.2cm]
@@ -524,7 +524,7 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
   \hspace{0.3cm}
   \begin{minipage}[t]{0.78\textwidth}
     \vspace{0pt}
-    Redis est un magasin de structure de données clé/valeur en mémoire open source rapide. Redis propose un ensemble de structures de données en mémoire polyvalentes qui vous permet de créer facilement un large éventail d'applications personnalisées. 
+    Redis est une base de données NoSQL en mémoire, rapide et performante, utilisée principalement pour le cache, la gestion de sessions, le traitement en temps réel et le stockage de données clé-valeur. 
   \end{minipage}
 
        \item \textbf{Keeycloack} :\\[0.2cm]
@@ -535,7 +535,7 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
   \hspace{0.3cm}
   \begin{minipage}[t]{0.78\textwidth}
     \vspace{0pt}
-    Keycloak prend en charge divers protocoles tels qu'OpenID , OAuth version 2.0 et SAML et offre des fonctionnalités telles que la gestion des utilisateurs, l'authentification à deux facteurs , la gestion des permissions et des rôles, la création de services de jetons.
+    Keycloak prend en charge divers protocoles tels qu'OpenID , OAuth version 2.0 et SAML et offre des fonctionnalités telles que la gestion des utilisateurs, l'authentification à deux facteurs , la gestion des permissions et des rôles ainsi que la création de services de jetons.
   \end{minipage}
 
   \item \textbf{MediaPipe} :\\[0.2cm]
@@ -625,15 +625,19 @@ Sortie structurée
 
 \vspace{0.2cm}
 
-Les tests que nous avons réalisés sur des échantillons de documents réels d'AsteelFlash (factures fournisseurs en euros, bons de livraison multilingues, fiches techniques PDF) ont révélé des différences significatives entre les deux solutions.
+Les tests que nous avons réalisés sur des échantillons de documents sur internet (factures fournisseurs en euros, bons de livraison multilingues, fiches techniques PDF) ont révélé des différences significatives entre les deux solutions.
 
 \textbf{PaddleOCR} s'est révélé performant sur des documents simples et bien numérisés, mais a présenté plusieurs limitations bloquantes pour notre cas d'usage industriel. Outre la confusion systématique du symbole \textbf{€} avec un \textbf{E} majuscule — erreur critique pour une application de gestion financière de parc informatique — nous avons constaté que la reconnaissance de tableaux complexes nécessitait un paramétrage fastidieux et que le traitement de plusieurs documents simultanés demandait le développement d'une infrastructure de file d'attente dédiée.
 
 \textbf{Mistral OCR}, quant à lui, a démontré une supériorité manifeste sur trois points essentiels pour notre projet :
 
 \begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
-  \item \textbf{Traitement par lots natif} : contrairement à PaddleOCR qui traite les documents un par un, Mistral OCR permet d'analyser plusieurs PDF simultanément via son mécanisme de \textit{batch inference}, réduisant considérablement les temps de traitement lors des imports massifs de factures \cite{ref_mistral_docs}.
-  
+\item \textbf{Scalabilité native} : contrairement à PaddleOCR qui traite 
+les documents un par un, Mistral OCR supporte nativement le traitement 
+par lots via son mécanisme de \textit{batch inference} \cite{ref_mistral_docs}. 
+Bien que notre implémentation actuelle traite chaque offre individuellement, 
+cette capacité constitue un avantage architectural majeur pour une évolution 
+vers l'import massif de factures sans refonte de l'infrastructure.  
   \item \textbf{Précision monétaire} : la reconnaissance fiable des symboles de devise (€ , \textdollar , £) est cruciale pour notre module d'analyse des offres fournisseurs. Mistral OCR, grâce à son architecture multimodale, comprend le contexte financier et préserve l'intégrité des montants, là où PaddleOCR nécessiterait un post-traitement lourd et des règles de correction spécifiques \cite{ref_mistral_fr}.
   
   \item \textbf{Aucun fine-tuning requis} : PaddleOCR, bien que puissant, exige un entraînement spécifique sur des jeux de données métier pour atteindre une précision optimale \cite{ref_paddle_fr}. Mistral OCR, déjà entraîné sur une diversité de documents industriels, offre une qualité de sortie immédiatement exploitable, accélérant ainsi le développement et réduisant la dette technique.
@@ -680,7 +684,7 @@ Les tests que nous avons réalisés sur des échantillons de documents réels d'
 
 \vspace{0.4cm}
 
-L'architecture de l'application \textbf{AssetFlow} a été conçue de telle sorte qu'elle assure la séparation des responsabilités, la maintenabilité optimale, et la flexibilité d'extension à long terme . L'architecture de l'application est structurée en deux grands blocs, le frontend développé en \textbf{Blazor} et le backend développé en suivant la bonne pratique de la \textbf{Clean Architecture}.
+L'architecture de l'application \textbf{AssetFlow} a été conçue de telle sorte qu'elle assure la séparation des responsabilités, la maintenabilité, et la flexibilité d'extension à long terme . L'architecture de l'application est structurée en deux grands blocs, le frontend développé en \textbf{Blazor} et le backend développé en suivant la bonne pratique de la \textbf{Clean Architecture}.
 
 \vspace{0.4cm}
 
@@ -727,10 +731,11 @@ L'organisation du projet frontend se présente comme suit :
   la gestion des états, la validation des données et la communication avec les services. 
   Elle joue le rôle d’intermédiaire entre la View et les services.
 
-  \item \textbf{Services (Services/ + DTOs)} : Cette couche regroupe les services responsables 
-  des appels HTTP vers les API REST du backend ainsi que les \textbf{DTOs} utilisés pour 
-  transporter les données. \textbf{Contrairement au MVVM classique, il n’existe pas de Model côté frontend, 
-  les données étant manipulées via des DTOs.}
+  \item \textbf{Services (Services/ + DTOs)} : Cette couche regroupe les services 
+responsables des appels HTTP vers les API REST du backend. \textbf{Les DTOs jouent 
+ici le rôle du Model} : ils transportent les données entre le backend et le ViewModel, 
+sans contenir de logique métier. Cette approche est cohérente avec la Clean Architecture 
+du backend, où les modèles de domaine ne sont jamais exposés directement au frontend.
 
 \end{itemize}
 
@@ -783,7 +788,7 @@ Le projet backend est structuré en quatre projets distincts :
 
 \vspace{0.3cm}
 
-On a opté pour la mise en œuvre de Clean Architecture coté  backend et l’architecture en couches coté frontend Blazor pour les raisons suivantes :
+On a opté pour la mise en œuvre de Clean Architecture coté  backend et l’architecture MVVM coté frontend Blazor pour les raisons suivantes :
 
 \begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
 
@@ -795,7 +800,7 @@ On a opté pour la mise en œuvre de Clean Architecture coté  backend et l’ar
 
   \item \textbf{Facilité de maintenance et d'évolution} : Pour l’addition d’une nouvelle fonctionnalité, on n’a qu’à ajouter une nouvelle interface dans l’application métier, l’implémenter dans l’infrastructure, et l’exposer dans WebAPI, sans avoir besoin de modifier les autres couches.
 
-  \item \textbf{Réutilisabilité des services côté frontend} : L'architecture en couches du frontend Blazor centralise tous les appels HTTP dans des classes de service dédiées (\texttt{Services/}). Ainsi, plusieurs pages peuvent consommer le même service sans duplication de code, ce qui réduit la redondance et simplifie les mises à jour.
+  \item \textbf{Réutilisabilité des services côté frontend} : L'architecture MVVM du frontend Blazor centralise tous les appels HTTP dans des classes de service dédiées (\texttt{Services/}). Ainsi, plusieurs pages peuvent consommer le même service sans duplication de code, ce qui réduit la redondance et simplifie les mises à jour.
 
 \end{itemize}
 
@@ -807,4 +812,4 @@ On a opté pour la mise en œuvre de Clean Architecture coté  backend et l’ar
 
 \vspace{0.3cm}
 
-Ce premier chapitre nous a permis de poser les fondations de notre projet en présentant l'organisme d'accueil AsteelFlash Tunisie, en analysant les limites du système existant et en exposant la solution applicative que nous proposons. Nous avons également défini la méthodologie Scrum adoptée pour piloter le développement, décrit l'environnement technique mis en place, et présenté l'architecture globale de l'application AssetFlow. Le chapitre suivant sera consacré à l'analyse détaillée des besoins fonctionnels et non fonctionnels, ainsi qu'à la modélisation UML du système.
+Ce premier chapitre nous a permis de poser les fondations de notre projet en présentant l'organisme d'accueil AsteelFlash Tunisie, en analysant les limites du système existant et en exposant la solution applicative que nous proposons. Nous avons également défini la méthodologie Scrum adoptée pour piloter le développement, décrit l'environnement technique mis en place, et présenté l'architecture globale de l'application AssetFlow. Le chapitre suivant sera consacré à l'analyse détaillée des besoins fonctionnels et non fonctionnels, ainsi que la présentation du Product Backlog.

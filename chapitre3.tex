@@ -253,7 +253,7 @@ exploration a débuté par la découverte de \textbf{Kaggle} pour l'entraînemen
 modèles, puis s'est poursuivie par une analyse de l'architecture interne
 de PaddleOCR (détection et reconnaissance de texte). Un modèle personnalisé a ensuite
 été fine-tuné sur un dataset public et testé afin d'évaluer ses performances pour
-notre cas d'usage spécifique : la lecture de factures.
+notre cas d'usage spécifique : la lecture de offres fournisseurs PDF.
 
 \vspace{0.3cm}
 
@@ -267,7 +267,7 @@ notre cas d'usage spécifique : la lecture de factures.
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.75\textwidth]{paddleocr_result.png}
-\caption{Résultats de reconnaissance de PaddleOCR}
+\caption{Résultats d'analyse d'une offre fournisseur avec PaddleOCR}
 \label{fig:paddleocr_result}
 \end{figure}
 
@@ -300,7 +300,7 @@ avant de démarrer le développement des modules métier.
 
 \vspace{0.3cm}
 
-Après avoir terminé ce sprint notre environnement de travail devient prêt afin de pouvoir
+Après avoir terminé ce sprint, notre environnement de travail devient prêt afin de pouvoir
 réaliser les sprints suivants avec succès.
 
 % ── 6. Sprint Rétrospective
@@ -346,7 +346,7 @@ des bases techniques solides pour les sprints suivants. & \\
 
 \vspace{0.4cm}
 
-Ce sprint vise à développer les espaces fonctionnels de l'Employé et de l'Administrateur. L'employé pourra visualiser ses matériels affectés, signaler des incidents, laisser des commentaires et communiquer en temps réel avec l'équipe IT via WebSocket. L'administrateur bénéficiera quant à lui d'une authentification biométrique par reconnaissance faciale via MediaPipe, d'une gestion des projets, d'un journal d'audit des actions utilisateurs et d'une \textbf{mémoire intelligente}, ainsi que de l'ensemble des fonctionnalités de l'achat et l'IT.
+Ce sprint vise à développer les espaces fonctionnels de l'Employé et de l'Administrateur. L'employé pourra visualiser ses matériels affectés, signaler des incidents, laisser des commentaires et communiquer en temps réel avec l'équipe IT. L'administrateur bénéficiera quant à lui d'une authentification faciale, d'une gestion des projets, d'un journal d'audit des actions utilisateurs et d'une mémoire intelligente, ainsi que de l'ensemble des fonctionnalités de l'équipe achat et le service IT.
 
 \vspace{0.6cm}
 
@@ -415,8 +415,8 @@ Le tableau ci-dessous présente le Backlog du Sprint 2 :
 
 % ── Matériels affectés Employé
 & \centering \textbf{Consulter matériels affectés}
-  & \multirow{5}{=}{- Développer la page des matériels affectés à l'employé avec la page de signalement d'incidents \\ - Implémenter la consultation de la fiche via QR code \\ - Développer la consultation des incidents d'un article}
-  & \multirow{5}{*}{5j} \\
+  & \multirow{5}{=}{- Développer la page des matériels affectés à l'employé avec la page de signalement d'incidents \\ - Implémenter la consultation de la fiche de détails d'un article via QR code \\ - Développer la consultation des incidents d'un article ainsi que la logique de signalement d'un incident}
+  & \multirow{5}{*}{4j} \\
 \cline{2-2}
 & \centering \textbf{Consulter articles affectés} & & \\
 \cline{2-2}
@@ -424,13 +424,13 @@ Le tableau ci-dessous présente le Backlog du Sprint 2 :
 \cline{2-2}
 & \centering \textbf{Consulter incidents sur un article} & & \\
 \cline{2-2}
-& \centering \textbf{Consulter fiche via QR code} & & \\
+& \centering \textbf{Consulter fiche détails d'un article via QR code} & & \\
 \cline{2-4}
 
 % ── Messagerie temps réel
 & \centering \textbf{Voir agents IT disponibles}
-  & \multirow{6}{=}{- Développer la liste des agents IT disponibles avec statut en ligne/hors ligne \\ - Implémenter la messagerie temps réel via SignalR \\ - Développer l'indicateur de frappe en cours \\ - Implémenter les accusés de réception (message vu) \\ - Développer la consultation de l'historique des échanges}
-  & \multirow{6}{*}{5j} \\
+  & \multirow{6}{=}{- Développer la liste des agents IT disponibles avec statut en ligne/hors ligne \\ - Implémenter la messagerie temps réel via SignalR \\ - Développer l'indicateur de frappe en cours \\ - Implémenter les accusés de réception (message vu) \\ - Développer la consultation de l'historique des échanges \\ - Implémenter la logique d'envoie d'un message vocal}
+  & \multirow{6}{*}{4j} \\
 \cline{2-2}
 & \centering \textbf{Envoyer / recevoir messages} & & \\
 \cline{2-2}
@@ -470,6 +470,12 @@ Le tableau ci-dessous présente le Backlog du Sprint 2 :
   & Développer la vue du journal d'audit & \multirow{2}{*}{2j} \\
 \cline{3-3}
 & & Implémenter le traçage des actions utilisateurs côté backend & \\
+\cline{2-4}
+% ── Mémoire intelligente Admin
+& \multirow{3}{=}{\centering \textbf{Utiliser la mémoire intelligente}}
+  & Développer la logique de la mémoire intelligente & \multirow{2}{*}{2j} \\
+\cline{3-3}
+& & Implémenter l'interface de graphe interactif visualisant les relations entre matériels, utilisateurs, incidents et projets & \\
 \hline
 
 \end{longtable}
@@ -486,11 +492,11 @@ Le tableau ci-dessous présente le Backlog du Sprint 2 :
 
 \vspace{0.4cm}
 
-Cette section détaille les livrables fonctionnels de notre deuxième sprint. Nous avons produit un diagramme des cas d'utilisation accompagné de ses diagrammes de séquence système correspondants.
+Cette section détaille les livrables fonctionnels de notre deuxième sprint. Nous avons produit un diagramme de cas d'utilisation accompagné de ses diagrammes de séquence système correspondants.
 
 \vspace{0.3cm}
 
-Ce document synthétise les exigences fonctionnelles pour le sprint 2, servant de référence claire à l'équipe de développement. Il inclut \textbf{un diagramme des cas d'utilisation} illustrant les interactions entre les acteurs (utilisateurs, systèmes) et les fonctionnalités principales :
+Ce document synthétise les exigences fonctionnelles pour le sprint 2, servant de référence claire à l'équipe de développement. Il inclut \textbf{des diagrammes de cas d'utilisation} illustrant les interactions entre les acteurs (utilisateurs, systèmes) et les fonctionnalités principales :
 
 \vspace{0.5cm}
 
@@ -504,7 +510,7 @@ Ce document synthétise les exigences fonctionnelles pour le sprint 2, servant d
 
 \vspace{0.4cm}
 
-Le diagramme de séquence ci-dessous explique la communication entre systéme et l'employé durant \textbf{La consultation des articles d'un matériel affecté à l'employé} :
+Le diagramme de séquence ci-dessous explique la communication entre le systéme et l'employé durant \textbf{La consultation des articles d'un matériel affecté à l'employé} :
 
 \begin{figure}[H]
     \centering
@@ -516,7 +522,7 @@ Le diagramme de séquence ci-dessous explique la communication entre systéme et
 
 \vspace{0.5cm}
 
-Le diagramme de séquence ci-dessous décrit les interactions entre l'employé et système pour \textbf{Signaler un incident sur un article} :
+Le diagramme de séquence ci-dessous décrit les interactions entre l'employé et le système pour \textbf{Signaler un incident sur un article} :
 
 \begin{figure}[H]
     \centering
@@ -691,7 +697,7 @@ Ces diagrammes de séquence modélisent les interactions système pour \textbf{A
 
 \vspace{0.2cm}
 
-Cette section présente les résultats concrets du sprint à travers des captures d'écran de la plateforme, en mettant en évidence les fonctionnalités réalisées ainsi que l'expérience utilisateur obtenue.
+Cette section présente les résultats concrets du sprint 2 à travers des captures d'écran de la plateforme, en mettant en évidence les fonctionnalités réalisées ainsi que l'expérience utilisateur obtenue.
 
 \vspace{0.3cm}
 
@@ -710,7 +716,7 @@ La figure suivante illustre l'interface de Signalement d'incident sur un article
 \end{figure}
 \vspace{0.2cm}
 
-Aperçu de l'interface de journal d'audit, permettant à l'administrateur de consulter les actions des utilisateurs :
+Aperçu de l'interface du journal d'audit, permettant à l'administrateur de consulter les actions des utilisateurs :
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{Interface de journal d'audit pour l'Admin.png}
@@ -787,4 +793,4 @@ La communication en temps réel avec WebSocket a abouti avec succès. & \\
 
 \vspace{0.3cm}
 
-Ce chapitre a couvert l'intégralité de la Release 1, structurée en deux sprints complémentaires. Le Sprint 1 a posé les fondations techniques du projet à travers l'étude des technologies et la mise en place de l'environnement de développement. Le Sprint 2 quant à lui a permis de livrer les modules Employé et Admin, intégrant notamment la consultation des matériels affectés aux employés, le signalement des incidents, la communication en temps réel via WebSocket, ainsi que la gestion des projets, le journal d'audit et la consultation du mémoire intelligente pour l'admin afin de suivre l'état global du système. Le chapitre suivant traitera la Release 2, qui englobera le Sprint 3 dédié au Module Achat et le Sprint 4 consacré au Module IT.
+Ce chapitre a couvert l'intégralité de la Release 1, structurée en deux sprints complémentaires. Le Sprint 1 a posé les fondations techniques du projet à travers l'étude des technologies et la mise en place de l'environnement de développement. Le Sprint 2, quant à lui, a permis de livrer les modules Employé et Admin, intégrant notamment la consultation des matériels affectés aux employés, le signalement des incidents, la communication en temps réel via WebSocket, ainsi que la gestion des projets, le journal d'audit et la consultation du mémoire intelligente pour l'admin afin de suivre l'état global du système. Le chapitre suivant traitera la Release 2, qui englobera le Sprint 3 dédié au Module Achat et le Sprint 4 consacré au Module IT.
