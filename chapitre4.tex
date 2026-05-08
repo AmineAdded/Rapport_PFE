@@ -68,13 +68,7 @@ La Release 2 est structurée en deux sprints comme illustré ci-dessous :
 
 \vspace{0.4cm}
 
-Ce sprint est dédié au développement du module Achat de l'application
-AssetFlow. L'objectif est de mettre en place les fonctionnalités propres à l'équipe
-achat : gestion des équipements et traitement des demandes d'achat émises par l'équipe
-IT, avec la possibilité d'y attacher des offres fournisseurs au format PDF. Le sprint
-couvre également le développement d'un tableau de bord de statistiques, d'une
-fonctionnalité de web scraping pour la recherche automatique de matériels, ainsi qu'un
-système de messagerie en temps réel avec l'équipe IT.
+Ce sprint est dédié au développement du module Achat de l’application AssetFlow. L’objectif est de mettre en place les fonctionnalités propres à l’équipe achat : gestion des équipements et traitement des demandes d’achat émises par l’équipe IT, avec la possibilité d’y attacher des offres fournisseurs au format PDF. Le sprint couvre également le développement d’un tableau de bord de statistiques, d’une fonctionnalité de web scraping pour la recherche automatique de matériels, ainsi qu’un système de messagerie en temps réel avec l’équipe IT. Enfin, une fonctionnalité d’assistant intelligent sera intégrée afin de permettre à l’équipe achat de communiquer avec un agent IA capable de consulter les données de la base de données, tout en effectuant des recherches d’informations sur le web.
 
 \vspace{0.6cm}
 
@@ -179,7 +173,7 @@ Le tableau ci-dessous présente le Backlog du Sprint 3 :
 
 % ── Gestion des fournisseurs
 & \centering \textbf{Création d'un fournisseur}
-  & \multirow{8}{=}{- Implémenter le CRUD du fournisseur \\ - Implémenter la logique d'accès aux ressources et pages selon le rôle \\ - Développer la logique d'export et de recherche} & \multirow{8}{*}{3j} \\
+  & \multirow{8}{=}{- Implémenter le CRUD du fournisseur \\ - Implémenter la logique d'accès aux ressources et pages selon le rôle \\ - Développer la logique d'export et de recherche des fournisseurs} & \multirow{8}{*}{3j} \\
 \cline{2-2}
 & \centering \textbf{Modification d'un fournisseur} & & \\
 \cline{2-2}
@@ -196,7 +190,7 @@ Le tableau ci-dessous présente le Backlog du Sprint 3 :
 & \multirow{3}{=}{\centering \textbf{Traitement des demandes d'achat}}
   & Développer la vue des demandes d'achat avec filtrage par statut & \multirow{3}{*}{3j} \\
 \cline{3-3}
-& & Implémenter l'upload et la liaison de fichiers PDF d'offres à une demande & \\
+& & Implémenter l'upload des offres PDF à une demande & \\
 \cline{3-3}
 & & Développer la consultation et suppression des offres jointes & \\
 \cline{3-3}
@@ -219,7 +213,7 @@ Le tableau ci-dessous présente le Backlog du Sprint 3 :
 \cline{3-3}
 & & Gérer les pannes du service de scraping via Circuit Breaker & \\
 \cline{3-3}
-& & Etre notifié dans la plateforme quand les résultats du web scraping sont prêtes & \\
+& & Etre notifié dans la plateforme quand les résultats du web scraping sont prêts & \\
 \cline{2-4}
 
 % ── Statistiques
@@ -361,9 +355,9 @@ Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe ac
     \label{fig:seq_consulter_articles}
 \end{figure}
 
-% ── d. Gérer les articles d'un matériel ──
+% ── d. Consulter les articles d'un matériel ──
 \newpage
-\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{d. \quad Gérer les articles d'un matériel}}
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{d. \quad Consulter les articles d'un matériel}}
 
 \vspace{0.4cm}
 
@@ -374,7 +368,7 @@ La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de l
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{Sprint 3/Spécification de besoins/Use case/Use case Sprint 2 Gérer les articles d'un matériel.drawio.png}
-    \caption{Diagramme de cas d'utilisation — Gérer les articles d'un matériel}
+    \caption{Diagramme de cas d'utilisation — Consulter les articles d'un matériel}
     \label{fig:usecase_articles_materiel}
 \end{figure}
 
@@ -451,11 +445,10 @@ Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe ac
 
 La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de la fonctionnalité \textbf{Chercher les matériels via web scraping}, décomposant le cas d'utilisation global en sous-fonctionnalités et illustrant les relations d'extension associées :
 
-\vspace{0.2cm}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{Sprint 3/Spécification de besoins/Use case/Use case Sprint 2 Chercher les matériels via web scraping.drawio.png}
+    \includegraphics[width=0.8\textwidth]{Sprint 3/Spécification de besoins/Use case/Use case Sprint 2 Chercher les matériels via web scraping.drawio.png}
     \caption{Diagramme de cas d'utilisation — Chercher les matériels via web scraping}
     \label{fig:usecase_scraping}
 \end{figure}
@@ -531,7 +524,7 @@ Le modèle du domaine ci-dessous formalise les concepts métiers clés et leurs 
 
 % Classe participantes
 \newpage
-\textbf{Diagrammes de classe participante :}
+\textbf{Diagrammes de classes participantes :}
 
 \vspace{0.2cm}
 
@@ -544,7 +537,7 @@ Les diagrammes de classes participantes ci-dessous modélisent les composants es
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{Sprint 3/Analyse/Diagramme de classe participantes Messagerie en temps réel.drawio.png}
-    \caption{Diagramme de classe participante de « Messagerie en temps réel »}
+    \caption{Diagramme de classes participantes de « Messagerie en temps réel »}
     \label{fig:cp_messagerie}
 \end{figure}
 
@@ -553,7 +546,7 @@ Les diagrammes de classes participantes ci-dessous modélisent les composants es
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{Sprint 3/Analyse/Diagramme de classes participantes Ajouter une nouvelle commande.drawio.png}
-    \caption{Diagramme de classe participante de « Ajouter une nouvelle commande »}
+    \caption{Diagramme de classes participantes de « Ajouter une nouvelle commande »}
     \label{fig:cp_commande}
 \end{figure}
 
@@ -563,7 +556,7 @@ Les diagrammes de classes participantes ci-dessous modélisent les composants es
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{Sprint 3/Analyse/Diagramme de classes participantes modifier le numéro de série d'un article.drawio.png}
-    \caption{Diagramme de classe participante de « Modifier le numéro de série d'un article »}
+    \caption{Diagramme de classes participantes de « Modifier le numéro de série d'un article »}
     \label{fig:cp_serie}
 \end{figure}
 
@@ -572,7 +565,7 @@ Les diagrammes de classes participantes ci-dessous modélisent les composants es
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{Sprint 3/Analyse/Diagramme de classes participantes Consulter demandes achat.drawio.png}
-    \caption{Diagramme de classe participante de « Consulter les demandes d'achat »}
+    \caption{Diagramme de classes participantes de « Consulter les demandes d'achat »}
     \label{fig:cp_demandes}
 \end{figure}
 
@@ -582,7 +575,7 @@ Les diagrammes de classes participantes ci-dessous modélisent les composants es
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{Sprint 3/Analyse/Diagramme de classes participantes web scraping back+front.drawio.png}
-    \caption{Diagramme de classe participante de « Recherche via Web Scraping »}
+    \caption{Diagramme de classes participantes de « Recherche via Web Scraping »}
     \label{fig:cp_scraping}
 \end{figure}
 
@@ -595,7 +588,7 @@ initial En attente jusqu'au statut final Refusée ou Traitée, en incluant les v
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{Sprint 3/Analyse/Etat de transition demande d'achat.drawio.png}
-    \caption{Diagramme de classe conception de « Traiter une demande d'achat »}
+    \caption{Diagramme état transition de « Traiter une demande d'achat »}
     \label{fig:et_demandeAchat}
 \end{figure}
 
@@ -604,7 +597,7 @@ initial En attente jusqu'au statut final Refusée ou Traitée, en incluant les v
 \hspace{0.5cm}{\fontsize{12}{16}\selectfont \textbf{{4.3. Conception}}}
 
 \vspace{0.4cm}
-Cette section presente les artefacts de conception du 3éme sprint, comprenant :
+Cette section présente les artéfacts de conception du 3éme sprint, comprenant :
 
 \begin{itemize}[leftmargin=1cm, itemsep=4pt, label=\textbullet]
 
