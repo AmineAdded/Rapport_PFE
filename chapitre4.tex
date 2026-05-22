@@ -154,10 +154,10 @@ Le tableau ci-dessous présente le Backlog du Sprint 3 :
 \cline{2-4}
 
 % Envoie d'une notification via Power automate en cas de rupture de stock
-& \multirow{3}{=}{\centering \textbf{Envoie d'une notification en cas de rupture de stock}}
+& \multirow{3}{=}{\centering \textbf{Réception d'une notification hebdomadaire concenrnant l'état du stock}}
   & Configurer Power Automate & \multirow{2}{*}{2j} \\
 \cline{3-3}
-& & Implémenter la logique d'envoie de notifications en cas de rupture de stock & \\
+& & Implémenter la logique d'envoie de notifications hebdomadaire chaque jour à 8h du matin & \\
 \cline{2-4}
 
 % ── Gestion des commades
@@ -197,6 +197,8 @@ Le tableau ci-dessous présente le Backlog du Sprint 3 :
 & & Implémenter la recherche dans les demandes d'achat & \\
 \cline{3-3}
 & & Implémenter l'export des demandes d'achat en PDF et Excel & \\
+\cline{3-3}
+& & Configurer Power Automate pour l'envoie de notifications dans le canal Equipe Achat lors de la création d'une demande & \\
 \cline{2-4}
 
 % ── Web Scraping
@@ -217,12 +219,11 @@ Le tableau ci-dessous présente le Backlog du Sprint 3 :
 \cline{2-4}
 
 % ── Statistiques
-& \multirow{3}{=}{\centering \textbf{Consultation du tableau de bord statistiques}}
-  & Intégrer ApexCharts et implémenter les graphes du module Achat & \multirow{3}{*}{1j} \\
+& \multirow{1}{=}{\centering \textbf{Consultation du tableau de bord statistiques}}
+  & Intégrer ApexCharts et implémenter les graphes du module Achat & \multirow{2}{*}{1j} \\
 \cline{3-3}
-& & Développer le filtrage des statistiques par période & \\
 \cline{3-3}
-& & Connecter les indicateurs aux données réelles de la base & \\
+& & Connecter les indicateurs aux données de la base & \\
 \cline{2-4}
 \hline
 
@@ -258,7 +259,7 @@ Ce document synthétise les exigences fonctionnelles pour le sprint 3, servant d
 \end{figure}
 % a. Communiquer en temps réel avec IT
 \newpage
-\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{a. \quad Communiquer en temps réel avec IT}}
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{Communiquer en temps réel avec IT}}
 
 \vspace{0.4cm}
 
@@ -275,7 +276,7 @@ Le diagramme de séquence ci-dessous explique la communication entre le systéme
 
 \newpage
 % b. Consulter les statistiques
-\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{b. \quad Consulter les statistiques}}
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{Consulter les statistiques}}
 
 \vspace{0.4cm}
 
@@ -291,7 +292,7 @@ Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe ac
 \end{figure}
 
 % ── c. Gérer les commandes ──
-\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{c. \quad Gérer les commandes}}
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{a. \quad Gérer les commandes}}
 
 \vspace{0.4cm}
 
@@ -384,7 +385,7 @@ Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe ac
 \newpage
 
 % ── e. Gérer les fournisseurs ──
-\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{e. \quad Gérer les fournisseurs}}
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{b. \quad Gérer les fournisseurs}}
 
 \vspace{0.4cm}
 
@@ -401,7 +402,7 @@ La figure ci-dessous présente le diagramme de cas d'utilisation détaillé de l
 
 \newpage
 % ── f. Gérer les demandes d'achats ──
-\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{f. \quad Gérer les demandes d'achats}}
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{c. \quad Gérer les demandes d'achats}}
 
 \vspace{0.4cm}
 
@@ -439,7 +440,7 @@ Le diagramme de séquence ci-dessous décrit les interactions entre l'équipe ac
 
 
 % ── g. Chercher les matériels via web scraping ──
-\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{g. \quad Chercher les matériels via web scraping}}
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{d. \quad Chercher les matériels via web scraping}}
 
 \vspace{0.4cm}
 
@@ -474,7 +475,7 @@ Ce diagramme de séquence décrit les interactions entre l'équipe achat et le s
 \end{figure}
 
 % ── h. Gérer les matériels ──
-\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{h. \quad Gérer les matériels}}
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{e. \quad Gérer les matériels}}
 
 \vspace{0.4cm}
 
