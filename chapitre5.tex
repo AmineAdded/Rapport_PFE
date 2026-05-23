@@ -175,8 +175,6 @@ Le tableau ci-dessous présente le Backlog du Sprint 5 :
 \cline{3-3}
 & & Implémenter la capture de 5 frames pour générer un profil facial moyenné et robuste & \\
 \cline{3-3}
-& & Développer la confirmation avant sauvegarde et la possibilité de réenregistrement & \\
-\cline{3-3}
 & & Implémenter l'authentification par correspondance faciale au profil enregistré & \\
 \cline{3-3}
 & & Intégrer la reconnaissance faciale comme méthode de connexion alternative pour l'admin & \\
@@ -204,6 +202,8 @@ Le tableau ci-dessous présente le Backlog du Sprint 5 :
 & & Configurer l'environnement de production et préparer les artefacts de déploiement & \\
 \cline{3-3}
 & & Déployer l'application et valider son accessibilité publique & \\
+\cline{3-3}
+& & Automatisation de l'envoi hebdomadaire, via Power Automate, d'une notification sur le canal Teams « Équipe Achat » à 8h concernant l'état du stock. & \\
 \cline{2-4}
 \hline
 
@@ -599,11 +599,7 @@ Aperçu de l'interface de création d'un compte pour un utilisateur :
     \centering
     \includegraphics[width=0.85\textwidth]{Interface de création de compte.png}
     
-    \vspace{0.5cm}
-    
-    \includegraphics[width=0.85\textwidth]{Interface de création de compte dark.png}
-    
-    \caption{Interface de création d'un compte — modes clair et sombre}
+    \caption{Interface de création d'un compte}
     \label{fig:cp_creation_compte}
 \end{figure}
 
@@ -622,6 +618,15 @@ Aperçu de l'interface d'enregistrement du visage pour l'admin, pour qu'il soit 
     \includegraphics[width=1\textwidth]{Interface d'énregistrement de visage.png}
     \caption{Interface d'enregistrement du visage}
     \label{fig:cp_enregistrement_visage}
+\end{figure}
+
+La figure suivante illustre le workflow Power Automate mis en place pour la notification hebdomadaire des alertes de stock. Ce flux, uniquement testable après déploiement de l'application, interroge automatiquement le backend via une requête HTTP pour récupérer la liste des matériels dont le stock est inférieur au seuil minimum, puis publie un message récapitulatif dans le canal Teams de l'équipe Achat. Il est déclenché chaque jour à 8h du matin sans aucune intervention humaine, garantissant une surveillance continue du stock.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{Wrokflow Notif Hebdomadaire.png}
+    \caption{Workflow Power Automate — Notification quotidienne des alertes de stock}
+    \label{fig:cp_workflow_stock}
 \end{figure}
 
 % ── 5. Sprint Review ──
@@ -649,7 +654,6 @@ En clôture de ce sprint, une revue a été tenue avec l'équipe AsttelFlash Tun
 \end{enumerate}
 
 % ── 6. Sprint Rétrospective ──
-\newpage
 \phantomsection
 \addcontentsline{toc}{subsection}{II.6 Sprint Rétrospective}
 \hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{6. Sprint Rétrospective}}

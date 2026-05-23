@@ -154,7 +154,7 @@ Le tableau ci-dessous présente le Backlog du Sprint 3 :
 \cline{2-4}
 
 % Envoie d'une notification via Power automate en cas de rupture de stock
-& \multirow{3}{=}{\centering \textbf{Réception d'une notification hebdomadaire concenrnant l'état du stock}}
+& \multirow{3}{=}{\centering \textbf{Réception d'une notification hebdomadaire}}
   & Configurer Power Automate & \multirow{2}{*}{2j} \\
 \cline{3-3}
 & & Implémenter la logique d'envoie de notifications hebdomadaire chaque jour à 8h du matin & \\
@@ -203,9 +203,7 @@ Le tableau ci-dessous présente le Backlog du Sprint 3 :
 
 % ── Web Scraping
 & \multirow{8}{=}{\centering \textbf{Recherche des matériels via Web scraping}}
-  & Développer le backend Flask du scraper & \multirow{8}{*}{4j} \\
-\cline{3-3}
-& & Collecter et configurer les sources de scraping (sites cibles) & \\
+  & Collecter et configurer les sources de scraping (sites cibles) &  \multirow{8}{*}{4j} \\
 \cline{3-3}
 & & Implémenter le déclenchement du scraping depuis l'interface & \\
 \cline{3-3}
@@ -259,7 +257,6 @@ Ce document synthétise les exigences fonctionnelles pour le sprint 3, servant d
 \end{figure}
 % a. Communiquer en temps réel avec IT
 \newpage
-\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{Communiquer en temps réel avec IT}}
 
 \vspace{0.4cm}
 
@@ -275,8 +272,6 @@ Le diagramme de séquence ci-dessous explique la communication entre le systéme
 \vspace{0.5cm}
 
 \newpage
-% b. Consulter les statistiques
-\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{Consulter les statistiques}}
 
 \vspace{0.4cm}
 
@@ -897,14 +892,14 @@ Le tableau ci-dessous présente le Backlog du Sprint 4 :
 \cline{3-3}
 & & Développer la résolution globale de tous les incidents actifs d'un article en une action & \\
 \cline{3-3}
-& & Implémenter la logique backend de gestion des statuts d'incidents en temps réel & \\
+& & Implémenter l'envoi automatique d'une notification Microsoft Teams à l'utilisateur ayant signalé l'incident après sa résolution  & \\
 \cline{2-4}
 
 % ── Consultation du stock
 & \multirow{5}{=}{\centering \textbf{Consultation du stock}}
   & Développer la page de consultation du stock avec KPI globaux & \multirow{5}{*}{2j} \\
 \cline{3-3}
-& & Implémenter la recherche d'un matériel par nom, référence ou catégorie & \\
+& & Mettre un article en état Disponible ou Hors Service & \\
 \cline{3-3}
 & & Développer la configuration du seuil minimum d'un matériel & \\
 \cline{3-3}

@@ -18,5 +18,5 @@
     }
   ],
   "latex-workshop.latex.recipe.default": "XeLaTeX",
-  "latex-workshop.latex.autoBuild.run": "never"
+  "latex-workshop.latex.autoBuild.run": "onFileChange"
 }
