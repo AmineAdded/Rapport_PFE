@@ -38,14 +38,14 @@ L'application AssetFlow est destinée à plusieurs types d'utilisateurs, chacun 
 \begin{itemize}[leftmargin=1.5cm, itemsep=6pt, label=\textbullet]
 
   \item \textbf{L'Employé} :\\[0.1cm]
-  C'est l'utilisateur final de l'application. Son interaction avec le système reste volontairement simple : il peut consulter les matériels qui lui ont été affectés, accéder aux détails de chaque article (numéro de série, état, etc.), signaler un incident lorsqu'il constate un dysfonctionnement sur l'un d'eux et communiuqer en temps réel avec l'équipe IT. Finalement, ils peuvent laisser ou supprimer un commentaire sur un matériel précis qui lui sont affecté.
+  C'est l'utilisateur final de l'application. Son interaction avec le système reste volontairement simple : il peut consulter les matériels qui lui ont été affectés, accéder aux détails de chaque article (numéro de série, état, etc.), signaler un incident lorsqu'il constate un dysfonctionnement sur l'un d'eux et communiquer en temps réel avec l'équipe IT. Finalement, ils peuvent laisser ou supprimer un commentaire sur un matériel précis qui lui sont affecté.
 
   \item \textbf{L'Équipe IT} :\\[0.1cm]
   Ce profil est dédié à la gestion opérationnelle et technique du parc informatique. Le service IT prend en charge l’affectation des matériels aux employés et aux projets, le suivi des incidents signalés ainsi que le contrôle de l’état du stock et des seuils minimaux. Ce dernier traite également les incidents internes liées aux équipements et peut initier des demandes d’achat auprès de l’équipe des achats lorsque cela est nécessaire, tout en consultant et analysant les offres fournisseurs reçues. Il dispose d’un outil OCR lui permettant d’extraire automatiquement les informations nécessaires contenues dans les documents PDF  afin de faciliter leur exploitation. Finalement, un agent IT peut communiquer en temps réel avec les employés.
    \item \textbf{L'Équipe Achat} :\\[0.1cm]
   Ce profil est dédié à la gestion des aspects commerciaux et logistiques du parc. L’équipe des achats prend en charge les fournisseurs, suit les commandes passées pour chaque matériel et traite les demandes d’achat émises par l’équipe IT en y associant les offres correspondantes. Elle dispose également d’un outil de web scraping permettant de collecter automatiquement des articles depuis des sites marchands spécialisés afin de faciliter la comparaison des prix et des références disponibles sur le marché. Enfin, elle peut communiquer en temps réel avec l’équipe IT ainsi qu’avec un agent d’intelligence artificielle chargé d’assister les utilisateurs dans la recherche d’informations et des offres fournisseurs sur le web et l’interaction avec les données du système.
   \item \textbf{L'Administrateur} :\\[0.1cm]
-L’administrateur est le gestionnaire global de la plateforme. Il dispose de l’ensemble des droits accordés à l’équipe IT et à l’équipe des achats, ce qui lui confère une vision transversale et complète de toutes les activités de l’application. Il peut ainsi gérer les projets et s’authentifier via la reconnaissance faciale pour renforcer la sécurité de l’espace administrateur. Il a également la possibilité de consulter un journal d’audit afin de suivre les actions effectuées par les utilisateurs, ainsi qu’une mémoire intelligente lui offrant une vue globale et structurée de l’état du système et les relations entre les entités.
+L'administrateur est le gestionnaire global de la plateforme. Il dispose de l'ensemble des droits accordés à l'équipe IT et à l'équipe des achats, ce qui lui confère une vision transversale et complète de toutes les activités de l'application. Il peut ainsi gérer les projets et s'authentifier via la reconnaissance faciale pour renforcer la sécurité de l'espace administrateur. Il a également la possibilité de consulter un journal d'audit afin de suivre les actions effectuées par les utilisateurs, ainsi qu'une mémoire intelligente qui récupère les données du système et les visualise sous forme de graphe de relations entre les différentes entités (matériels, utilisateurs, projets, incidents), lui offrant ainsi une vue globale et structurée de l'état du système.
 \end{itemize}
 
 \vspace{0.6cm}
@@ -102,7 +102,7 @@ Cette section détaille les fonctionnalités que l'application doit offrir à ch
   \item Lancer un web scraping sur un matériel pour collecter automatiquement les articles disponibles depuis des sites marchands spécialisés.
   \item Consulter un tableau de bord de statistiques sur les matériels et les demandes d'achats.
   \item Communiquer en temps réel avec le service IT.
-  \item Communiquer avec un agent AI pour lui aider à agir sur la base de données ou chercher des informations sur le web.
+  \item Communiquer avec un agent AI pour l'aider à agir sur la base de données ou chercher des informations sur le web.
 \end{itemize}
 
 \vspace{0.3cm}
@@ -115,7 +115,7 @@ Cette section détaille les fonctionnalités que l'application doit offrir à ch
   \item Peut s'authentifier via reconnaissance faciale.
   \item Peut enregistrer son visage pour l'authentification faciale.
   \item Consulter un journal d'audit des actions critiques.
-  \item Consulter une mémoire intelligente portant des informations sur le système.
+  \item Consulter une mémoire intelligente qui affiche l'état global du système ainsi que les liens entre ses différents éléments (matériels, utilisateurs, projets, incidents).
 \end{itemize}
 
 \vspace{0.6cm}
@@ -347,7 +347,7 @@ En tant que membre de l'équipe IT, je veux analyser les commentaires avec senti
 \hspace{0.04\textwidth}%
 \begin{minipage}[t]{0.30\textwidth}
 \begin{tcolorbox}[uscard=green]
-En tant que membre de l'équipe IT, je veux recevoir des notifications dans la plateforme sur les affectations avec des dates expirées ou en train d'expirer afin de prendre les actions nécessaiers.
+En tant que membre de l'équipe IT, je veux recevoir des notifications dans la plateforme sur les affectations avec des dates expirées ou en train d'expirer afin de prendre les actions nécessaires.
 \end{tcolorbox}
 \end{minipage}%
 \hspace{0.04\textwidth}%
@@ -541,16 +541,16 @@ En tant qu'admin, je veux consulter une mémoire intelligente afin d'avoir une v
   &\quad En tant qu'équipe Scrum, nous voulons découvrir Kaggle et PaddleOCR afin de comprendre le fonctionnement des modèles d'intelligence artificielle et leur intégration dans notre projet.
   & Haute \\
 \cline{2-5}
-& TS 3 & Analyse interne PaddleOCR
-  &\quad En tant qu'équipe Scrum, nous voulons analyser le fonctionnement interne de PaddleOCR (détection + reconnaissance) afin de comprendre son architecture et optimiser son intégration.
+& TS 3 & Analyse interne PaddleOCR et MistralOCR
+  &\quad En tant qu'équipe Scrum, nous voulons analyser le fonctionnement interne de PaddleOCR et MistralOCR (détection + reconnaissance) afin de comprendre leurs architectures.
   & Moyenne \\
 \cline{2-5}
 & TS 4 & Fine-tuning PaddleOCR
   &\quad En tant qu'équipe Scrum, nous voulons fine-tuner PaddleOCR avec un dataset public afin d'améliorer la précision du modèle pour notre cas d'usage spécifique.
   & Haute \\
 \cline{2-5}
-& TS 5 & Test modèle PaddleOCR
-  &\quad En tant qu'équipe Scrum, nous voulons tester le modèle personnalisé de PaddleOCR afin d'identifier ses performances et ses limites dans différents scénarios d'utilisation.
+& TS 5 & Test modèle PaddleOCR et MistralOCR
+  &\quad En tant qu'équipe Scrum, nous voulons tester le modèle personnalisé de PaddleOCR et le modèle MistralOCR afin d'identifier leurs performances et leurs limites dans différents scénarios d'utilisation.
   & Moyenne \\
 \cline{2-5}
 & TS 6 & Application ASP.NET + PaddleOCR
@@ -775,7 +775,7 @@ En tant qu'admin, je veux consulter une mémoire intelligente afin d'avoir une v
   & Moyenne \\
 \cline{2-5}
 & US 48 & Supprimer une offre
-  &\quad En tant que membre de l'équipe achat ou Admin, je veux supprimer une offre afin de la remplacer par une autre s'elle est mis par accident.
+  &\quad En tant que membre de l'équipe achat ou Admin, je veux supprimer une offre afin de la remplacer par une autre si elle est mise par accident.
   & Moyenne \\
 \cline{2-5}
 & US 49 & Etre notifié de nouvelle demandes achats
@@ -1069,7 +1069,7 @@ En tant qu'admin, je veux consulter une mémoire intelligente afin d'avoir une v
   & Faible \\
 \cline{2-5}
 & US 119 & Consulter mes commentaires (IT)
-  &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter les commentaires que j'ai rédigé.
+  &\quad En tant que membre de l'équipe IT ou Admin, je veux consulter les commentaires que j'ai rédigés.
   & Faible \\
 \cline{2-5}
 & US 120 & Consulter les statistiques (IT)
@@ -1231,8 +1231,6 @@ En tant qu'admin, je veux consulter une mémoire intelligente afin d'avoir une v
 \hline
 
 \end{longtable}
-
-\newpage
 \begin{figure}[H]
 \centering
 \includegraphics[width=1\textwidth]{releases_diagram.png}
@@ -1248,8 +1246,7 @@ En tant qu'admin, je veux consulter une mémoire intelligente afin d'avoir une v
 
 Ce chapitre a présenté les acteurs du système et formalisé leurs besoins 
 sous forme de User Stories, aboutissant à un Product Backlog structuré en trois releases 
-et cinq sprints. Le chapitre suivant traitera la première release, couvrant la mise en place 
-de l'environnement technique et le développement du module Employé et Admin.
+et cinq sprints. Le chapitre suivant traitera la première release, couvrant le développement du module Employé et Admin.
 
 
 

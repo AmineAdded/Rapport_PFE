@@ -74,7 +74,7 @@ La Release 1 est structurée en deux sprints comme illustré ci-dessous :
 
 Ce premier sprint vise à mettre en place l'environnement technique
 (Visual Studio, .NET, SSMS) et à maîtriser les frameworks retenus : Blazor, ASP.NET
-et Clean Architecture. Il inclut également une phase d'exploration du \textbf{OCR} via PaddleOCR, ainsi que la conception des maquettes de l'application.
+et Clean Architecture. Il inclut également une phase d'exploration du \textbf{OCR} via PaddleOCR et MistralOCR, ainsi que la conception des maquettes de l'application.
 L'objectif est de disposer d'une base technique solide pour démarrer le développement
 des modules métier.
 
@@ -124,7 +124,7 @@ Le tableau ci-dessous présente le Backlog de notre premier sprint :
 % ── Installer l'environnement
 \multirow{18}{=}{\textbf{Sprint 1}}
 & \multirow{3}{=}{\centering \textbf{Installer l'environnement du travail}}
-  & Installer Visual Studio 2022 & \multirow{3}{*}{1j} \\
+  & Installer Visual Studio 2026 & \multirow{3}{*}{1j} \\
 \cline{3-3}
 & & Installer le .NET Framework & \\
 \cline{3-3}
@@ -143,14 +143,14 @@ Le tableau ci-dessous présente le Backlog de notre premier sprint :
 \cline{2-4}
 
 % ── PaddleOCR / IA
-& \multirow{6}{=}{\centering \textbf{Explorer PaddleOCR }}
+& \multirow{6}{=}{\centering \textbf{Explorer PaddleOCR et MistralOCR }}
   & Découvrir Kaggle et PaddleOCR & \multirow{4}{*}{11j} \\
 \cline{3-3}
-& & Analyser l'architecture interne de PaddleOCR (détection + reconnaissance) & \\
+& & Analyser l'architecture interne de PaddleOCR et MistralOCR (détection + reconnaissance) & \\
 \cline{3-3}
 & & Fine-tuner PaddleOCR avec un dataset public & \\
 \cline{3-3}
-& & Tester le modèle personnalisé et évaluer ses performances & \\
+& & Tester le modèle personnalisé de PaddleOCR et évaluer ses performances contre MistralOCR & \\
 \cline{2-4}
 
 % ── Maquettes
@@ -183,7 +183,7 @@ Sprint 1, à travers des captures d'écran illustrant chacune des tâches accomp
 \vspace{0.3cm}
 
 La première étape a consisté à mettre en place l'environnement de
-développement. Cela comprend l'installation de \textbf{Visual Studio 2022},
+développement. Cela comprend l'installation de \textbf{Visual Studio 2026},
 du \textbf{framework .NET} et de \textbf{Microsoft SQL Server Management Studio 22 (SSMS)},
 qui constituent les outils de base nécessaires au développement de l'application AssetFlow.
 
@@ -191,27 +191,21 @@ qui constituent les outils de base nécessaires au développement de l'applicati
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.75\textwidth]{install_dotnet.png}
+\includegraphics[width=0.7\textwidth]{install_dotnet.png}
 \caption{Installation du framework .NET}
 \label{fig:install_dotnet}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.75\textwidth]{install_vs.png}
-\caption{Installation de Visual Studio 2022}
-\label{fig:install_vs}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.75\textwidth]{install_ssms.png}
-\caption{Installation de SQL Server Management Studio 18}
+\includegraphics[width=0.7\textwidth]{install_ssms.png}
+\caption{Installation de SQL Server Management Studio 22}
 \label{fig:install_ssms}
 \end{figure}
 
 \vspace{0.5cm}
 
+\newpage
 % ── 4.2 Maîtriser Blazor / ASP.NET
 \hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{4.2. Maîtriser le développement avec Blazor et ASP.NET}}
 
@@ -243,34 +237,41 @@ l'architecture backend finale d'AssetFlow.
 \vspace{0.5cm}
 
 % ── 4.3 Explorer PaddleOCR
-\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{4.3. Explorer OCR via PaddleOCR}}
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{4.3. Explorer OCR via PaddleOCR et MistralOCR}}
 
 \vspace{0.3cm}
 
-En parallèle, nous avons exploré \textbf{PaddleOCR}, un moteur de
-reconnaissance optique de caractères. Cette
-exploration a débuté par la découverte de \textbf{Kaggle} pour l'entraînement de
-modèles, puis s'est poursuivie par une analyse de l'architecture interne
-de PaddleOCR (détection et reconnaissance de texte). Un modèle personnalisé a ensuite
-été fine-tuné sur un dataset public et testé afin d'évaluer ses performances pour
-notre cas d'usage spécifique : la lecture de offres fournisseurs PDF.
+En parallèle, nous avons exploré deux solutions de reconnaissance optique de caractères :
+\textbf{MistralOCR} et \textbf{PaddleOCR}. MistralOCR a été évalué directement,
+sans fine-tuning, afin de mesurer ses capacités hors-boîte pour notre cas d'usage.
+Pour PaddleOCR, cette exploration a débuté par la découverte de \textbf{Kaggle} pour
+l'entraînement de modèles, puis s'est poursuivie par une analyse de l'architecture
+interne de PaddleOCR (détection et reconnaissance de texte). Un modèle personnalisé a
+ensuite été fine-tuné sur un dataset public et testé afin d'évaluer ses performances
+pour notre cas d'usage spécifique : la lecture de offres fournisseurs PDF.
 
 \vspace{0.3cm}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.75\textwidth]{paddleocr_training.png}
+\includegraphics[width=0.7\textwidth]{paddleocr_training.png}
 \caption{Entraînement du modèle PaddleOCR sur Kaggle}
 \label{fig:paddleocr_training}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.75\textwidth]{paddleocr_result.png}
+\includegraphics[width=0.7\textwidth]{paddleocr_result.png}
 \caption{Résultats d'analyse d'une offre fournisseur avec PaddleOCR}
 \label{fig:paddleocr_result}
 \end{figure}
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{Analyse avec MistralOCR.png}
+\caption{Résultats d'analyse d'une offre fournisseur avec MistralOCR}
+\label{fig:mistralocr_result}
+\end{figure}
 \vspace{0.5cm}
 
 % ── 4.4 Concevoir les maquettes
@@ -291,8 +292,6 @@ avant de démarrer le développement des modules métier.
 \caption{Maquettes réalisées avec Stitch}
 \label{fig:maquette_stitch}
 \end{figure}
-
-\newpage
 % ── 5. Sprint Review
 \phantomsection
 \addcontentsline{toc}{subsection}{II.5 Sprint Review}
@@ -481,6 +480,7 @@ Le tableau ci-dessous présente le Backlog du Sprint 2 :
 \end{longtable}
 
 % ── 4. Implémentation du sprint ──
+\newpage
 \phantomsection
 \addcontentsline{toc}{subsection}{III.4 Implémentation du sprint}
 \hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{4. Implémentation du sprint}}
@@ -736,7 +736,7 @@ Aperçu de l'interface du journal d'audit, permettant à l'administrateur de con
 
 \vspace{0.2cm}
 
-Aperçu de l'interface de mémoire intelligente, permettant à l'administrateur de consulter l'état global du système :
+Aperçu de l'interface de mémoire intelligente, visualisant les données du système sous forme de graphe de relations entre ses différentes entités (matériels, utilisateurs, incidents ...):
 
 \begin{figure}[H]
     \centering
@@ -764,7 +764,7 @@ En clôture de ce sprint, une revue a été tenue avec l'équipe AsteelFlash Tun
         \item Module de communication en temps réel entre l'employé et l'équipe IT
         \item Module de gestion des projets (ajout, modification, suppression)
         \item Journal d'audit des actions utilisateurs
-        \item Mémoire intelligente du système
+        \item Mémoire intelligente offrant une vue globale de l'état du système et des relations entre ses différentes entités
     \end{itemize}
 \end{enumerate}
 

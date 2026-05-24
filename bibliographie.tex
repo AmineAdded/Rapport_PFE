@@ -1,9 +1,9 @@
 \newpage
 \thispagestyle{plain}
 \phantomsection
-\renewcommand{\bibname}{}
-
 \addcontentsline{toc}{chapter}{Bibliographie et Nétographie}
+\markboth{Bibliographie et Nétographie}{}
+\renewcommand{\bibname}{}
 
 \begin{center}
   \rule{\linewidth}{1.5pt}\\[0.6cm]
@@ -15,33 +15,50 @@
 \patchcmd{\thebibliography}{\chapter*{\bibname}}{}{}{}
 
 \begin{thebibliography}{99}
+\markboth{Bibliographie et Nétographie}{}   % ← AJOUTER ICI
+
+\bibitem{websocket_mdn}
+MDN Web Docs -- WebSockets API : session de communication interactive bidirectionnelle entre navigateur et serveur : consulté le 28/04/2026, url :
+\url{https://developer.mozilla.org/fr/docs/Web/API/WebSockets_API}
+
+\bibitem{redis_ibm}
+IBM -- Redis (REmote DIctionary Server) : consulté le 28/04/2026, url :
+\url{https://www.ibm.com/fr-fr/think/topics/redis}
+
+\bibitem{mediapipe_larevueia}
+La Revue IA -- MediaPipe : le framework en vision par ordinateur proposé par Google : consulté le 28/04/2026, url :
+\url{https://larevueia.fr/mediapipe-le-framework-revolutionnaire-en-vision-par-ordinateur/}
+
+\bibitem{cloudinary}
+Definitions Digital -- Cloudinary : service cloud d'hébergement CDN pour fichiers statiques : consulté le 28/04/2026, url :
+\url{https://definitions-digital.com/definition/cloudinary/}
 
 \bibitem{ref_mistral_ocr}
-Mistral AI -- Présentation officielle de Mistral OCR : performances, vitesse (2\,000 pages/min) et support multilingue : consulté le 28/04/2025, url :
+Mistral AI -- Présentation officielle de Mistral OCR : performances, vitesse (2\,000 pages/min) et support multilingue : consulté le 28/04/2026, url :
 \url{https://mistral.ai/news/mistral-ocr}
 
 \bibitem{ref_mistral_docs}
-Mistral AI -- Documentation officielle : traitement par lots (batch inference), sortie structurée Markdown/JSON et fonctionnalité doc-as-prompt : consulté le 28/04/2025, url :
+Mistral AI -- Documentation officielle : traitement par lots (batch inference), sortie structurée Markdown/JSON et fonctionnalité doc-as-prompt : consulté le 28/04/2026, url :
 \url{https://docs.mistral.ai/studio-api/document-processing/basic_ocr}
 
 \bibitem{ref_mistral_fr}
-Stema Partners -- Mistral OCR : solution française d'IA pour la gestion documentaire, précision 99\%+, multilingue et conforme RGPD : consulté le 28/04/2025, url :
+Stema Partners -- Mistral OCR : solution française d'IA pour la gestion documentaire, précision 99\%+, multilingue et conforme RGPD : consulté le 28/04/2026, url :
 \url{https://www.stemapartners.com/blog/mistral-ocr-ia/}
 
 \bibitem{ref_mistral_korben}
-Korben -- Mistral OCR 3 : analyse technique en français (vitesse, tarification, sortie Markdown/HTML, tableaux complexes) : consulté le 28/04/2025, url :
+Korben -- Mistral OCR 3 : analyse technique en français (vitesse, tarification, sortie Markdown/HTML, tableaux complexes) : consulté le 28/04/2026, url :
 \url{https://korben.info/mistral-ocr-3-api-reconnaissance-documents-pdf.html}
 
 \bibitem{ref_paddle_fr}
-Koncile -- PaddleOCR vs Tesseract : comparatif en français, atouts, limites et fine-tuning : consulté le 28/04/2025, url :
+Koncile -- PaddleOCR vs Tesseract : comparatif en français, atouts, limites et fine-tuning : consulté le 28/04/2026, url :
 \url{https://www.koncile.ai/ressources/paddleocr-analyse-avantages-et-alternatives-open-source}
 
 \bibitem{ref_paddle_readme_fr}
-PaddleOCR -- README officiel en français (GitHub) : fonctionnalités, langues supportées, PP-Structure et déploiement : consulté le 28/04/2025, url :
+PaddleOCR -- README officiel en français (GitHub) : fonctionnalités, langues supportées, PP-Structure et déploiement : consulté le 28/04/2026, url :
 \url{https://github.com/PaddlePaddle/PaddleOCR/blob/main/readme/README_fr.md}
 
 \bibitem{ref_paddle_konfuzio}
-Konfuzio -- PaddleOCR 3.2.0 : revue technique en français, limites de reconnaissance et cas d'usage : consulté le 28/04/2025, url :
+Konfuzio -- PaddleOCR 3.2.0 : revue technique en français, limites de reconnaissance et cas d'usage : consulté le 28/04/2026, url :
 \url{https://konfuzio.com/fr/paddleocr-3-2-0-open-source-ocr-hands-on-review/}
 
 \end{thebibliography}

@@ -629,6 +629,31 @@ La figure suivante illustre le workflow Power Automate mis en place pour la noti
     \label{fig:cp_workflow_stock}
 \end{figure}
 
+\vspace{0.3cm}
+
+% ── 4.5. Déploiement ──
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{{Déploiement de l'application}}}
+
+\vspace{0.3cm}
+La plateforme AssetFlow est déployée sur un ensemble de services cloud gratuits : les bases de données PostgreSQL (pour l'application et pour Keycloak) sont hébergées sur \textbf{Neon}: une solution serverless PostgreSQL offrant haute disponibilité et scalabilité automatique. En ce qui concerne le cache Redis, il est déployé sur \textbf{Upstash} qui fournit un accès Redis serverless, et les images sur \textbf{Cloudinary}. Les services applicatifs — frontend Blazor WebAssembly, backend ASP.NET Core, serveur Keycloak et service de scraping Python — sont déployés sur \textbf{Render} via Docker. Pour contourner la limitation du plan gratuit (cold start après inactivité de 15 minutes des services déployés sur Render), \textbf{UptimeRobot} envoie des pings périodiques afin de maintenir les services actifs en permanence.
+ 
+\vspace{0.3cm}
+ 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{Déploiement(Render).png}\hfill
+\includegraphics[width=0.48\textwidth]{Déploiement(UptimRobot).png}
+ 
+\vspace{0.3cm}
+ 
+\includegraphics[width=0.48\textwidth]{Déploiment(Neon).png}\hfill
+\includegraphics[width=0.48\textwidth]{Déploiment(Upstash).png}
+\caption{Aperçu du déploiement de la plateforme AssetFlow}
+\label{fig:deploiement}
+\end{figure}
+ 
+\vspace{0.3cm}
+
 % ── 5. Sprint Review ──
 \phantomsection
 \addcontentsline{toc}{subsection}{II.5 Sprint Review}
@@ -649,11 +674,12 @@ En clôture de ce sprint, une revue a été tenue avec l'équipe AsttelFlash Tun
         \item Module d'authentification classique
         \item Module de reconnaissance faciale
         \item Module agentic ai qui peut agir et lire depuis la base de données et rechercher des informations sur le web
-        \item Déploiement de l'application chez AsteelFlash Tunisie
+        \item Déploiement de l'application
     \end{itemize}
 \end{enumerate}
 
 % ── 6. Sprint Rétrospective ──
+\newpage
 \phantomsection
 \addcontentsline{toc}{subsection}{II.6 Sprint Rétrospective}
 \hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{6. Sprint Rétrospective}}
@@ -688,4 +714,4 @@ L'ensemble des tâches planifiées ont été livrées dans les délais prévus.
 
 \vspace{0.3cm}
 
-Ce chapitre a présenté la Release 3 de l'application AssetFlow, correspondant au dernier sprint du projet. Il a permis de mettre en évidence les principales fonctionnalités développées, notamment l’analyse des offres basée sur l’OCR, l’intégration d’un agent IA capable de rechercher des offres fournisseurs, de détecter les matériels critiques et de proposer automatiquement des commandes, ainsi que la reconnaissance faciale et les mécanismes d’authentification, contribuant ainsi à renforcer l’intelligence et la sécurité de l’application. Enfin, ce chapitre a également décrit le processus de déploiement de la solution au sein de l’entreprise AsteelFlash Tunisie, marquant l’aboutissement des travaux réalisés.
+Ce chapitre a présenté la Release 3 de l'application AssetFlow, correspondant au dernier sprint du projet. Il a permis de mettre en évidence les principales fonctionnalités développées, notamment l’analyse des offres basée sur l’OCR, l’intégration d’un agent IA capable de rechercher des offres fournisseurs, de détecter les matériels critiques et de proposer automatiquement des commandes, ainsi que la reconnaissance faciale et les mécanismes d’authentification, contribuant ainsi à renforcer l’intelligence et la sécurité de l’application. Enfin, ce chapitre a également décrit le processus de déploiement de la solution, marquant l’aboutissement des travaux réalisés.

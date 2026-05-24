@@ -21,7 +21,7 @@
 
 \vspace{0.4cm}
 
-Ce chapitre constitue la base sur laquel repose l'ensemble de notre travail. Dans ce chapitre, nous présenterons dans un premier temps l'organisme d'accueil AsteelFlash Tunisie en décrivant l'activité de l'entreprise, son organisation, ainsi que son environnement informatique. Ensuite, nous exposerons la problématique de l'entreprise dans la gestion de son parc informatique tout  en analysant les limites des pratiques actuelles. Enfin, nous présenterons la solution  qui sera développée pour répondre au besoin de l'entreprise, ainsi que la méthodologie  qui sera adoptée pour mener à bien ce projet.
+Ce chapitre constitue la base sur laquelle repose l'ensemble de notre travail. Dans ce chapitre, nous présenterons dans un premier temps l'organisme d'accueil AsteelFlash Tunisie en décrivant l'activité de l'entreprise, son organisation, ainsi que son environnement informatique. Ensuite, nous exposerons la problématique de l'entreprise dans la gestion de son parc informatique tout  en analysant les limites des pratiques actuelles. Enfin, nous présenterons la solution  qui sera développée pour répondre au besoin de l'entreprise, ainsi que la méthodologie  qui sera adoptée pour mener à bien ce projet.
 \vspace{0.6cm}
 
 \phantomsection
@@ -87,10 +87,17 @@ La structure organisationnelle de AsteelFlash Tunisie repose sur une hiérarchie
 
 \vspace{0.3cm}
 
-Actuellement, la gestion du parc informatique au sein d’AsteelFlash Tunisie repose essentiellement sur des fichiers Excel tenus manuellement par l’équipe IT, permettant de répertorier les équipements stockés, leurs attributions aux utilisateurs et aux projets, ainsi que l’état de chaque équipement.
-Par ailleurs, les demandes d’achat, les offres des fournisseurs et les incidents potentiels sont gérés de manière fragmentée, sans centralisation ni automatisation.
+L'actuel système de gestion du parc informatique d'AsteelFlash Tunisie repose sur une organisation artisanale et décentralisée. Le fonctionnement peut être décomposé selon les axes suivants :
 
-\vspace{0.4cm}
+\begin{itemize}[leftmargin=1.5cm, itemsep=6pt, label=\textbullet]
+  \item \textbf{Inventaire et Stockage} : Le référencement des équipements (PC, souris, écrans, etc.) est consigné dans un classeur Microsoft Excel unique, maintenu par l'équipe IT. Chaque ligne correspond à un matériel avec ses caractéristiques techniques et son état de fonctionnement.
+
+  \item \textbf{Gestion des Affectations} : Lorsqu'un matériel est attribué à un employé ou à un projet spécifique, l'information est mise à jour manuellement dans le fichier Excel. Il n'existe pas de lien dynamique entre l'utilisateur et l'équipement, la traçabilité reposant uniquement sur la rigueur de saisie de l'agent IT.
+
+  \item \textbf{Processus d'Achat} : Le besoin de réapprovisionnement est détecté par un contrôle visuel régulier des stocks. Une fois le besoin identifié, l'équipe IT communique par e-mail ou messagerie instantanée avec l'équipe Achat. Cette dernière contacte les fournisseurs et reçoit les offres sous format PDF, qui sont ensuite comparées manuellement.
+
+  \item \textbf{Maintenance et Incidents} : Le signalement d'une panne par un employé se fait de manière informelle (appel, passage au bureau IT, e-mail). Le suivi de la résolution n'est pas systématiquement documenté, ce qui rend difficile l'analyse de l'historique d'un article précis.
+\end{itemize} 
 
 \phantomsection
 \addcontentsline{toc}{subsection}{II.2 Critique de l'existant}
@@ -98,15 +105,41 @@ Par ailleurs, les demandes d’achat, les offres des fournisseurs et les inciden
 
 \vspace{0.3cm}
 
-Cette approche manuelle présente de nombreuses lacunes qui affectent directement la fiabilité et l'efficacité du service informatique. Les difficultés se manifestent principalement dans les domaines suivants :
+L'analyse de ce fonctionnement manuel révèle des faiblesses structurelles qui impactent la performance opérationnelle de l'entreprise :
+
+\vspace{0.2cm}
+\hspace{0.5cm}{\fontsize{13}{16}\selectfont \textbf{A. Manque de fiabilité et intégrité des données}}
+
+\vspace{0.2cm}
+
+L'utilisation d'Excel comme base de données centrale expose le service IT à des erreurs de saisie inévitables. L'absence de contrôles d'intégrité (doublons de numéros de série, formats de date incorrects) conduit à une vision faussée du parc, rendant l'inventaire souvent obsolète par rapport à la réalité du terrain.
+
+\vspace{0.2cm}
+\hspace{0.5cm}{\fontsize{13}{16}\selectfont \textbf{B. Rupture de la chaîne de communication}}
+
+\vspace{0.2cm}
+
+La communication entre les services IT et Achat est fragmentée. L'absence d'une plateforme commune entraîne des pertes d'informations et des délais de traitement importants. Par exemple, une offre fournisseur reçue par les achats peut mettre plusieurs jours avant d'être validée techniquement par l'IT faute de centralisation.
+
+\vspace{0.2cm}
+\hspace{0.5cm}{\fontsize{13}{16}\selectfont \textbf{C. Inefficience opérationnelle et réactivité limitée}}
+
+\vspace{0.2cm}
+
+Le traitement manuel des processus est chronophage :
 
 \begin{itemize}[leftmargin=1.5cm, itemsep=4pt, label=\textbullet]
-  \item \textbf{Erreurs humaines} : La saisie manuelle dans des fichiers Excel engendre fréquemment des données incorrectes ou obsolètes, compromettant la fiabilité des informations sur le parc informatique.
-  \item \textbf{Absence de traçabilité} : Le suivi des équipements affectés aux utilisateurs et aux projets reste insuffisant, rendant difficile la détection des matériels non retournés ou mal attribués.
-  \item \textbf{Absence d'alertes automatiques} : Aucun mécanisme ne signale lorsqu'un stock descend en dessous d'un seuil critique, ce qui peut entraîner des ruptures non anticipées.
-  \item \textbf{Communication fragmentée} : Les échanges entre le service IT et l'équipe achat se font sans plateforme commune, générant des délais et des risques de perte d'information.
-  \item \textbf{Traitement manuel des offres et incidents} : L'absence d'automatisation dans le traitement des offres fournisseurs et des incidents signalés par les employés ralentit considérablement les délais de réponse.
+  \item \textbf{Absence d'alertes} : Le service achat subit les ruptures de stock au lieu de les anticiper, car aucun seuil critique n'est automatisé.
+  \item \textbf{Analyse des offres} : La comparaison de plusieurs devis PDF est une tâche fastidieuse sans outil d'extraction automatique (OCR).
+  \item \textbf{Signalement des incidents} : L'employé n'a aucune visibilité sur l'avancement de sa demande, ce qui génère une frustration et une surcharge de sollicitations directes pour les techniciens.
 \end{itemize}
+
+\vspace{0.2cm}
+\hspace{0.5cm}{\fontsize{13}{16}\selectfont \textbf{D. Risques liés à la sécurité et à l'audit}}
+
+\vspace{0.2cm}
+
+Dans le système actuel, il est impossible de retracer avec précision l'historique des modifications (qui a modifié quoi et quand ?). Cette absence de journal d'audit et de gestion fine des droits d'accès pose un problème de sécurité et de responsabilité pour le patrimoine informatique de l'entreprise.
 
 
 \vspace{0.4cm}
@@ -123,20 +156,19 @@ En face de ces insuffisances, nous proposons le développement d’une applicati
   \item \textbf{Gestion centralisée du parc} : Suivi en temps réel des équipements, de leurs affectations
 aux utilisateurs et aux projets, ainsi que de leur état et de leur cycle de vie.
 \item \textbf{Alertes automatiques de réapprovisionnement} : Si un équipement est en dessous du seuil
-critique défini, une alerte est automatiquement envoyée au service IT via Power Automate,
+critique défini, une alerte est automatiquement envoyée au service achat via Power Automate,
 permettant ainsi au service IT de prendre les décisions nécessaires, telles que la demande
 d’achat vers le service Achats.
 \item \textbf{Web scraping à la demande} : L’application offre un service de web scraping qui permet de réaliser une recherche sur internet pour récupérer les offres en fonction des critères demandés.
 \item \textbf{Gestion des incidents}:L’application permet à l’employé de signaler directement au service informatique les problèmes liées à un matériel donnée.
 \item \textbf{Sécurité et modularité} : L’application a été élaborée en prenant en compte la sécurité de l’application en mettant en place un système de sécurité d’authentification, ainsi qu’une modularité pour répondre éventuellement à l’évolution des besoins de l’entreprise.
-\item  \textbf{Ergonomie et expérience utilisateur}:La solution offerte est ergonomic dans sa conception , elle comprend un design moderniste et professionnel, avec la possibilité de choisir entre deux mode clair et , ainsi qu’une interface bilingue pour s'adapter aux exigences  des utilisateurs.
+\item  \textbf{Ergonomie et expérience utilisateur}:La solution offerte est ergonomique dans sa conception , elle comprend un design moderniste et professionnel, avec la possibilité de choisir entre deux modes clair et sombre, ainsi qu’une interface bilingue pour s'adapter aux exigences  des utilisateurs.
 \end{itemize}
 
 Notre solution se démarque par sa capacité d'offrir une vision globale et en temps réel du parc informatique. \textbf{Intuitive, fiable et sécurisée}, elle permettra à AsteelFlash Tunisie de gagner en efficacité opérationnelle, de réduire les erreurs humaines et d'optimiser la prise de décision au sein du service IT.
 
 \vspace{0.6cm}
 
-\newpage
 \phantomsection
 \addcontentsline{toc}{section}{III. Méthodologie de travail}
 {\fontsize{16}{20}\selectfont \textbf{III. Méthodologie de travail}}
@@ -350,7 +382,7 @@ Les outils suivants ont été utilisés tout au long du cycle de développement 
     \vspace{0pt}
     Plateforme exploitée pour l'entraînement du modèle \textbf{PaddleOCR}, en tirant profit de sa puissance de calcul GPU et de ses notebooks collaboratifs accessibles en ligne.
   \end{minipage}
-    \newpage
+
   \item \textbf{Power Automate} :\\[0.2cm]
   \begin{minipage}[t]{0.12\textwidth}
     \vspace{0pt}
@@ -421,8 +453,6 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
     Langage de programmation utilisé avec ASP.NET, reconnu pour sa rigueur typologique, sa lisibilité et ses performances dans le développement d'applications d'entreprise.
   \end{minipage}
 
-    \newpage
-
   \item \textbf{Blazor} :\\[0.2cm]
   \begin{minipage}[t]{0.12\textwidth}
     \vspace{0pt}
@@ -465,7 +495,7 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
   \hspace{0.3cm}
   \begin{minipage}[t]{0.78\textwidth}
     \vspace{0pt}
-    le micro-framework Python Flask a été utilisé en combinaison avec BeautifulSoap afin d’implémenter des fonctionnalités de web scraping. Ces dernières ont été exposées sous forme de services REST, permettant leur intégration et leur consommation par le backend principal.
+    Le micro-framework Python Flask a été utilisé en combinaison avec BeautifulSoap afin d’implémenter des fonctionnalités de web scraping. Ces dernières ont été exposées sous forme de services REST, permettant leur intégration et leur consommation par le backend principal.
   \end{minipage}
   
   \vspace{0.3cm}
@@ -492,8 +522,6 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
     Système de gestion de base de données relationnelle principal, choisi pour sa fiabilité, ses performances et son intégration optimale avec l'écosystème ASP.NET.
   \end{minipage}
 
-  \newpage
-
   \item \textbf{SQLite} :\\[0.2cm]
   \begin{minipage}[t]{0.12\textwidth}
     \vspace{0pt}
@@ -513,7 +541,7 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
   \hspace{0.3cm}
   \begin{minipage}[t]{0.78\textwidth}
     \vspace{0pt}
-    Le protocole WebSocket a été utilisé afin de mettre en place une messagerie en temps réel et de rendre l’ensemble de l’application réactive, permettant ainsi la mise à jour instantanée des données entre les utilisateurs.
+    L'API WebSocket permet d'ouvrir une session de communication interactive bidirectionnelle entre le navigateur de l'utilisateur et un serveur. Avec cette API, il est possible d'envoyer des messages à un serveur et de recevoir des réponses sans avoir à interroger périodiquement le serveur. \cite{websocket_mdn}
   \end{minipage}
 
      \item \textbf{Redis} :\\[0.2cm]
@@ -524,7 +552,7 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
   \hspace{0.3cm}
   \begin{minipage}[t]{0.78\textwidth}
     \vspace{0pt}
-    Redis est une base de données NoSQL en mémoire, rapide et performante, utilisée principalement pour le cache, la gestion de sessions, le traitement en temps réel et le stockage de données clé-valeur. 
+    Redis (REmote DIctionary Server) est un magasin de clés/valeurs NoSQL en mémoire open source, principalement utilisé comme cache applicatif ou base de données à réponse rapide. \cite{redis_ibm}
   \end{minipage}
 
        \item \textbf{Keeycloack} :\\[0.2cm]
@@ -546,7 +574,7 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
   \hspace{0.3cm}
   \begin{minipage}[t]{0.78\textwidth}
     \vspace{0pt}
-    MediaPipe est un framework open-source de Google, intégré à l'initiative Google AI Edge, permettant d'exécuter des modèles de machine learning directement sur l'appareil de l'utilisateur (mobile, navigateur) sans recours au cloud.
+    Proposé par Google en open source, MediaPipe est l'un des frameworks de référence en vision par ordinateur. Il s'agit d'une boîte à outils de plusieurs modèles de vision par ordinateur permettant de réaliser des tâches diverses. \cite{mediapipe_larevueia}
   \end{minipage}
   \item \textbf{Render} :\\[0.2cm]
   \begin{minipage}[t]{0.12\textwidth}
@@ -558,7 +586,7 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
     \vspace{0pt}
     Render est une plateforme cloud moderne permettant de déployer des application web,des API et des bases de données,elle a été utilisé pour déployer les différents compartiments de l'application.
   \end{minipage}
-  \newpage
+
     \item \textbf{Upstash} :\\[0.2cm]
   \begin{minipage}[t]{0.12\textwidth}
     \vspace{0pt}
@@ -589,10 +617,11 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
   \hspace{0.3cm}
   \begin{minipage}[t]{0.78\textwidth}
     \vspace{0pt}
-    Cloudinary est une plateforme cloud dédiée à la gestion des fichiers multimédias comme les images et les vidéos. Nous l’avons utilisée pour stocker et gérer les images de notre application déployée.
+    Cloudinary est un service cloud qui offre une solution d’hébergement CDN (Content Delivery Network) capable d’héberger des fichiers statiques tels que les images, les feuilles de style CSS ou encore les scripts JavaScript. \cite{cloudinary}
   \end{minipage}
 
-          \item \textbf{UptimeRobot} :\\[0.2cm]
+  \newpage
+  \item \textbf{UptimeRobot} :\\[0.2cm]
   \begin{minipage}[t]{0.12\textwidth}
     \vspace{0pt}
     \includegraphics[width=2cm,height=3cm]{logo-uptimerobot.jpeg}
@@ -623,9 +652,8 @@ Les technologies suivantes ont été sélectionnées pour leur adéquation aux b
     \vspace{0pt}
     PostgreSQL est un système de gestion de base de données relationnelle open source reconnu pour sa fiabilité et ses performances. Nous l’avons utilisé pour stocker et gérer les données de notre application déployée.
   \end{minipage}
-  
 
-\newpage
+  \vspace{0.6cm}
 
 \hspace{0.7cm}{\fontsize{13}{16}\selectfont \textbf{3.1. Étude comparative : PaddleOCR vs Mistral OCR}}
 
@@ -697,6 +725,7 @@ Sortie structurée
 \hline
 
 \end{longtable}
+\newpage
 \textbf{Analyse des résultats :}
 
 \vspace{0.2cm}
@@ -737,7 +766,6 @@ vers l'import massif de factures sans refonte de l'infrastructure.
     Mistral OCR est une API de reconnaissance optique de caractères (OCR) avancée, développée par Mistral AI, conçue pour convertir des documents complexes (PDF, images) en texte structuré (Markdown, JSON). Ce modèle multimodal se distingue par sa grande vitesse (jusqu'à 2000 pages/min), sa précision dans l'analyse de mises en page complexes, la reconnaissance de tableaux, de formules et la prise en charge multilingue.
   \end{minipage}
 
-  \newpage
       \item \textbf{Llama 4 Scout} :\\[0.2cm]
   \begin{minipage}[t]{0.12\textwidth}
     \vspace{0pt}
@@ -782,7 +810,6 @@ L'application est basée sur un modèle \textbf{client-serveur} avec un frontend
 
 \vspace{0.4cm}
 
-\newpage
 \phantomsection
 \addcontentsline{toc}{subsection}{V.2 Architecture Frontend}
 \hspace{0.5cm}{\fontsize{14}{18}\selectfont \textbf{2. Architecture Frontend}}
