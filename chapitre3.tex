@@ -74,7 +74,7 @@ La Release 1 est structurée en deux sprints comme illustré ci-dessous :
 
 Ce premier sprint vise à mettre en place l'environnement technique
 (Visual Studio, .NET, SSMS) et à maîtriser les frameworks retenus : Blazor, ASP.NET
-et Clean Architecture. Il inclut également une phase d'exploration du \textbf{OCR} via PaddleOCR et MistralOCR, ainsi que la conception des maquettes de l'application.
+et Clean Architecture. Il inclut également une phase d'exploration du \textbf{OCR} via PaddleOCR et Mistral OCR, ainsi que la conception des maquettes de l'application.
 L'objectif est de disposer d'une base technique solide pour démarrer le développement
 des modules métier.
 
@@ -143,14 +143,14 @@ Le tableau ci-dessous présente le Backlog de notre premier sprint :
 \cline{2-4}
 
 % ── PaddleOCR / IA
-& \multirow{6}{=}{\centering \textbf{Explorer PaddleOCR et MistralOCR }}
+& \multirow{6}{=}{\centering \textbf{Explorer PaddleOCR et Mistral OCR }}
   & Découvrir Kaggle et PaddleOCR & \multirow{4}{*}{11j} \\
 \cline{3-3}
-& & Analyser l'architecture interne de PaddleOCR et MistralOCR (détection + reconnaissance) & \\
+& & Analyser l'architecture interne de PaddleOCR et Mistral OCR (détection + reconnaissance) & \\
 \cline{3-3}
 & & Fine-tuner PaddleOCR avec un dataset public & \\
 \cline{3-3}
-& & Tester le modèle personnalisé de PaddleOCR et évaluer ses performances contre MistralOCR & \\
+& & Tester le modèle personnalisé de PaddleOCR et évaluer ses performances contre Mistral OCR & \\
 \cline{2-4}
 
 % ── Maquettes
@@ -237,12 +237,12 @@ l'architecture backend finale d'AssetFlow.
 \vspace{0.5cm}
 
 % ── 4.3 Explorer PaddleOCR
-\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{4.3. Explorer OCR via PaddleOCR et MistralOCR}}
+\hspace{0.7cm}{\fontsize{12}{16}\selectfont \textbf{4.3. Explorer OCR via PaddleOCR et Mistral OCR}}
 
 \vspace{0.3cm}
 
 En parallèle, nous avons exploré deux solutions de reconnaissance optique de caractères :
-\textbf{MistralOCR} et \textbf{PaddleOCR}. MistralOCR a été évalué directement,
+\textbf{Mistral OCR} et \textbf{PaddleOCR}. Mistral OCR a été évalué directement,
 sans fine-tuning, afin de mesurer ses capacités hors-boîte pour notre cas d'usage.
 Pour PaddleOCR, cette exploration a débuté par la découverte de \textbf{Kaggle} pour
 l'entraînement de modèles, puis s'est poursuivie par une analyse de l'architecture
@@ -269,7 +269,7 @@ pour notre cas d'usage spécifique : la lecture de offres fournisseurs PDF.
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.75\textwidth]{Analyse avec MistralOCR.png}
-\caption{Résultats d'analyse d'une offre fournisseur avec MistralOCR}
+\caption{Résultats d'analyse d'une offre fournisseur avec Mistral OCR}
 \label{fig:mistralocr_result}
 \end{figure}
 \vspace{0.5cm}
